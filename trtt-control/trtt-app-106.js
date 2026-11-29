@@ -208,12 +208,113 @@
     var input = overlay.querySelector(".trtt-google-search-input");
     if (input) setTimeout(function () { input.focus(); }, 120);
   }
-
-  function closeRoom() {
-    var overlay = document.getElementById("trtt-room-overlay-106");
-    if (overlay) {
-      overlay.classList.remove("is-active");
-      document.documentElement.classList.remove("trtt-room-open");
+  function buildRoomContent(id) {
+    var pane=el("section","trtt-cr-pane");
+    pane.dataset.room=id;
+    if(id==="brain") {
+      pane.appendChild(sectionIntro("01 / THE CENTRAL SUN","Muse — My Thinking Partner","Think First, Check Facts — With Me!"));
+      var muse=el("div","trtt-cr-feature");
+      muse.appendChild(el("span","trtt-cr-kicker","MUSE • THINKING PARTNER"));
+      muse.appendChild(el("h4","","Think clearly. Question carefully. Check the facts."));
+      muse.appendChild(el("p","","Muse gives direction. Abu takes the decision. Strong ideas need evidence, not pressure."));
+      pane.appendChild(muse);
+      var ask=el("div","trtt-cr-actions");
+      ask.appendChild(link("👀🤫 Ask Mac - Thinking Room এ প্রশ্ন করো","https://chatgpt.com/"));
+      pane.appendChild(ask);
+      var daily=el("div","trtt-cr-feature");
+      daily.appendChild(el("span","trtt-cr-kicker","DAILY THINKING"));
+      daily.appendChild(el("h4","","আজকের চিন্তা: Sanluri থেকে World - আমি আজ কী শিখলাম?"));
+      daily.appendChild(el("p","","একটি চিন্তা। একটি শিক্ষা। আগামী দিনের জন্য একটি পদক্ষেপ।"));
+      pane.appendChild(daily);
+      var grid=el("div","trtt-cr-grid");
+      card(grid,"01","Capture the idea","Write the thought in one sentence before choosing a solution.");
+      card(grid,"02","Check the facts","Separate what is known, what needs checking, and what is only a guess.");
+      card(grid,"03","Choose the next move","Keep the work small, testable, and useful.");
+      pane.appendChild(grid);
+    } else if(id==="team") {
+      pane.appendChild(sectionIntro("02 / TEAM MAC","Three roles. One direction.","A clear working relationship keeps decisions, publishing, and development aligned."));
+      var grid=el("div","trtt-cr-grid");
+      card(grid,"M","MUSE — DIRECTION","CEO / Direction. Protects the vision and challenges weak decisions.");
+      card(grid,"A","ABU — PUBLISHING","Founder / Publisher. Owns the story, editorial voice, and final publishing decisions.");
+      card(grid,"C","CHATGPT + GEMINI — DEVELOPMENT","Developer partners. Plan, build, review, test, and explain the work.");
+      pane.appendChild(grid);
+      var note=el("div","trtt-cr-note","TEAM RULE: AI is a friend, not a slave. Work together, one task at a time.");
+      pane.appendChild(note);
+    } else if(id==="voyage") {
+      pane.appendChild(sectionIntro("03 / TRAVEL & TECHNOLOGY","Voyage Lab","The travel service desk for the Sanluri to World journey."));
+      var filter=el("input","trtt-cr-search");
+      filter.type="search"; filter.placeholder="Search 21 travel services…"; filter.setAttribute("aria-label","Search travel services");
+      pane.appendChild(filter);
+      var grid=el("div","trtt-cr-tools");
+      SERVICES.forEach(function(s){
+        var a=el("a","trtt-cr-tool");
+        a.href=s[3]; a.target="_blank"; a.rel="noopener noreferrer";
+        a.appendChild(el("span","trtt-cr-tool-icon",s[2]));
+        var info=el("span","trtt-cr-tool-copy");
+        info.appendChild(el("strong","",s[0])); info.appendChild(el("small","",s[1]));
+        a.appendChild(info); grid.appendChild(a);
+      });
+      filter.addEventListener("input",function(){
+        var q=filter.value.toLowerCase();
+        Array.prototype.forEach.call(grid.children,function(item){
+          item.hidden=item.textContent.toLowerCase().indexOf(q)===-1;
+        });
+      });
+      pane.appendChild(grid);
+      pane.appendChild(el("p","trtt-cr-disclosure","Partner links may earn TRTT Voyage a commission at no extra cost to you. Check each provider's current price, terms, and availability before purchase."));
+    } else if(id==="build") {
+      pane.appendChild(sectionIntro("04 / MAKE IT REAL","Build Room","The workshop for the actual TRTT Voyage product and its technical foundations."));
+      var grid=el("div","trtt-cr-grid");
+      card(grid,"</>","Code Workshop","HTML, CSS, and JavaScript. Keep the code readable, scoped, and maintainable.");
+      card(grid,"B","Blogger Studio","The live blog is production. Protect the theme, layout, and published posts.");
+      card(grid,"GH","GitHub Workshop","Review changes in branches and pull requests. Never merge without the publisher.");
+      card(grid,"V","Vercel Workshop","Deploy only after checking build output and the intended project.");
+      pane.appendChild(grid);
+      var links=el("div","trtt-cr-actions");
+      links.appendChild(link("Open TRTT GitHub","https://github.com/Cocvghuj/Cocvghuj-trtt-news-bot"));
+      links.appendChild(link("Open TRTT Blog","https://trttnews24bd.blogspot.com/"));
+      links.appendChild(link("Open TRTT Service Hub","https://cocvghuj-trtt-news-bot.vercel.app/"));
+      pane.appendChild(links);
+    } else if(id==="vault") {
+      pane.appendChild(sectionIntro("05 / KEEP THE CONTEXT","Knowledge Vault","The principles that should survive every redesign, deployment, and new conversation."));
+      var rules=[
+        ["01","No fake news","Publish only information that can be checked."],
+        ["02","No source, no story","Important claims need credible sources."],
+        ["03","Protect production","The 98 published posts and unrelated theme features stay untouched."],
+        ["04","One task at a time","Finish, test, and then move to the next task."],
+        ["05","Own the work","Explain changes clearly; do not hide complexity or invent success."]
+      ];
+      var list=el("div","trtt-cr-rules");
+      rules.forEach(function(r){var row=el("article","trtt-cr-rule");row.appendChild(el("b","",r[0]));var copy=el("div","");copy.appendChild(el("strong","",r[1]));copy.appendChild(el("p","",r[2]));row.appendChild(copy);list.appendChild(row);});
+      pane.appendChild(list);
+    } else if(id==="truth") {
+      pane.appendChild(sectionIntro("06 / EVIDENCE FIRST","Truth Desk","A claim is not a fact just because it sounds convincing."));
+      var steps=el("div","trtt-cr-checklist");
+      ["Find the original source, not only a repost.","Check the publication date and the event date.","Compare with a second independent, credible source.","Separate confirmed facts from claims and opinion.","If evidence is missing, say so or do not publish."].forEach(function(t,i){var row=el("div","trtt-cr-check");var n=el("span","",String(i+1).padStart(2,"0"));row.appendChild(n);row.appendChild(el("p","",t));steps.appendChild(row);});
+      pane.appendChild(steps);
+      pane.appendChild(el("div","trtt-cr-note","TRTT STANDARD: Verify first. Publish second. Correct transparently."));
+    } else if(id==="mission") {
+      pane.appendChild(sectionIntro("07 / FOCUS & DELIVERY","Mission Control","A simple operating board. One active task, one clear next step."));
+      var feature=el("div","trtt-cr-feature");
+      feature.appendChild(el("span","trtt-cr-kicker","CURRENT MISSION"));
+      feature.appendChild(el("h4","","Restore the complete V106 Thinking Room"));
+      feature.appendChild(el("p","","Keep one entrance on the blog and place all eight rooms behind it. Protect the rest of production."));
+      pane.appendChild(feature);
+      var stages=el("div","trtt-cr-grid");
+      card(stages,"01","Understand","Read the existing files and confirm the actual loading path.");
+      card(stages,"02","Build","Change only the approved Thinking Room assets.");
+      card(stages,"03","Review","Check the diff, accessibility, responsive layout, and asset version.");
+      card(stages,"04","Release","Publisher reviews and merges. Then verify the live blog.");
+      pane.appendChild(stages);
+    } else if(id==="private") {
+      pane.appendChild(sectionIntro("08 / YOUR QUIET SPACE","Private Corner","A quieter place for personal writing, memories, and the journey behind the project."));
+      var grid=el("div","trtt-cr-grid");
+      card(grid,"⌂","My Diary","Open the My Diary posts on TRTT Voyage.");
+      grid.lastChild.appendChild(link("Open My Diary","/search/label/My%20Diary"));
+      card(grid,"♡","For Roksana","A personal corner for the people and reasons behind the journey.");
+      card(grid,"⌖","Sanluri to World","A life journey told with honesty, dignity, and hope.");
+      pane.appendChild(grid);
+      pane.appendChild(el("p","trtt-cr-disclosure","Private notes are not collected or sent anywhere by this room."));
     }
   }
 
