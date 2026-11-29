@@ -15,7 +15,7 @@ from urllib.parse import urlparse
 
 
 SITE_URL = "https://trttvoyage.com"
-LABEL_DIRECTIVE_RE = re.compile(r"<!--\\s*TRTT_LABELS:\\s*(.*?)\\s*-->", re.I | re.S)
+LABEL_DIRECTIVE_RE = re.compile(r"<!--\s*TRTT_LABELS:\s*(.*?)\s*-->", re.I | re.S)
 ALLOWED_TAGS = {
     "article", "header", "footer", "main", "section", "div", "span", "p",
     "h1", "h2", "h3", "h4", "h5", "h6", "ul", "ol", "li", "strong",
