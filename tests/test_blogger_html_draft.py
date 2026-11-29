@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from scripts.create_blogger_html_draft import ArticleInspector, validate_article
+from scripts.create_blogger_html_draft import ArticleInspector, extract_labels, validate_article
 
 
 VALID = """<!-- TRTT MAGIC - 787950 LOCKED -->
@@ -57,6 +57,14 @@ class BloggerHtmlDraftValidationTests(unittest.TestCase):
                 self.assertEqual(title, "Rise From Ashes")
             finally:
                 os.chdir(previous)
+
+    def test_extracts_unique_blogger_labels_from_metadata_comment(self):
+        labels = extract_labels("<!-- TRTT_LABELS: AI News, GitHub, ai news, GitOps -->")
+        self.assertEqual(labels, ["AI News", "GitHub", "GitOps"])
+
+    def test_rejects_multiple_label_directives(self):
+        with self.assertRaisesRegex(RuntimeError, "Only one TRTT_LABELS"):
+            extract_labels("<!-- TRTT_LABELS: News --><!-- TRTT_LABELS: Tech -->")
 
     def test_inspector_rejects_unsafe_css_url(self):
         parser = ArticleInspector()
