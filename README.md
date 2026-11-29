@@ -108,3 +108,11 @@ Third-party projects and services retain their own ownership, licenses, trademar
 **Owner:** Engr. Abu Taher  
 **Brand:** [TRTT Voyage](https://www.trttvoyage.com)  
 **Project motto:** ONE TEAM. ONE VISION. ONE JOURNEY.
+
+
+## Editorial draft handling
+
+- Unpublished HTML news drafts belong in `editorial-drafts/`.
+- The production build explicitly excludes this directory, so an editorial draft is not copied into `dist/` by `npm run build`.
+- Moving a draft into a public content path, adding it to a homepage feed, publishing it to Blogger, or deploying it requires a separate review and approval.
+- News drafts must identify primary sources, separate verified facts from analysis, and avoid claims about TRTT runtime capabilities unless independently tested.
