@@ -4,6 +4,8 @@ const path = require('path');
 const root = __dirname;
 const dist = path.join(root, 'dist');
 
+// Only browser-facing assets are copied. Server functions, private libraries,
+// tests, integration configuration and credentials must never enter static output.
 // Only publish browser-facing assets. Never copy Python source, credentials/config
 // files, partner records, tests, histories, or documentation.
 const PUBLIC_EXTENSIONS = new Set([
@@ -12,6 +14,12 @@ const PUBLIC_EXTENSIONS = new Set([
   '.woff', '.woff2', '.ttf', '.otf',
   '.xml', '.webmanifest'
 ]);
+const PUBLIC_JSON_FILES = new Set(['affiliate-services.json', 'manifest.json']);
+const PUBLIC_TEXT_FILES = new Set(['robots.txt', 'sitemap.txt']);
+const PRIVATE_FILES = new Set(['build.js']);
+const IGNORED_DIRECTORIES = new Set([
+  '.git', '.github', 'dist', 'node_modules', 'tests', 'api', 'lib',
+  'command-center', '__pycache__', '.venv', 'venv', 'logs', 'private', 'data'
 const PUBLIC_JSON_FILES = new Set([
   'affiliate-services.json',
   'manifest.json',
@@ -29,13 +37,12 @@ const IGNORED_DIRECTORIES = new Set([
   'logs', 'private', 'data'
 ]);
 
-if (fs.existsSync(dist)) {
-  fs.rmSync(dist, { recursive: true, force: true });
-}
+if (fs.existsSync(dist)) fs.rmSync(dist, { recursive: true, force: true });
 fs.mkdirSync(dist, { recursive: true });
 
 function isPublicAsset(filePath) {
   const filename = path.basename(filePath).toLowerCase();
+  if (PRIVATE_FILES.has(filename)) return false;
   const relativePath = path.relative(root, filePath).split(path.sep).join('/').toLowerCase();
   if (PRIVATE_FILES.has(filename) || PRIVATE_PATHS.has(relativePath)) return false;
   if (PUBLIC_JSON_FILES.has(filename) || PUBLIC_TEXT_FILES.has(filename)) return true;
@@ -45,15 +52,11 @@ function isPublicAsset(filePath) {
 function copyRecursive(src, dest) {
   const stat = fs.statSync(src);
   if (stat.isDirectory()) {
-    const directoryName = path.basename(src).toLowerCase();
-    if (IGNORED_DIRECTORIES.has(directoryName)) return;
+    if (IGNORED_DIRECTORIES.has(path.basename(src).toLowerCase())) return;
     if (!fs.existsSync(dest)) fs.mkdirSync(dest, { recursive: true });
-    fs.readdirSync(src).forEach(child => {
-      copyRecursive(path.join(src, child), path.join(dest, child));
-    });
+    fs.readdirSync(src).forEach(child => copyRecursive(path.join(src, child), path.join(dest, child)));
     return;
   }
-
   if (!isPublicAsset(src)) return;
   const parent = path.dirname(dest);
   if (!fs.existsSync(parent)) fs.mkdirSync(parent, { recursive: true });
@@ -65,6 +68,7 @@ fs.readdirSync(root).forEach(file => {
   copyRecursive(path.join(root, file), path.join(dist, file));
 });
 
+console.log('Build complete: browser assets copied; server and integration source excluded.');
 const requiredPublicAssets = ['trtt-theme.css', 'trtt-blog-menu.js', 'trtt-voyage-menu.js', 'blog-control.json', 'assets/css/trtt-voyage-site.css', 'blog/trtt-voyage-news-hub.html', 'trtt-voyage-logo.svg'];
 for (const asset of requiredPublicAssets) {
   if (!fs.existsSync(path.join(dist, asset))) {
