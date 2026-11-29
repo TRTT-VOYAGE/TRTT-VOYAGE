@@ -138,28 +138,4 @@ function enableInfiniteScroll(){
    loading=false;
    if(!stopIfDone()&&nearEnd())setTimeout(requestNext,450);
   }
- });
- mo.observe(grid,{childList:true});
- if("IntersectionObserver" in window){
-  observer=new IntersectionObserver(function(entries){
-   if(entries.some(function(e){return e.isIntersecting;}))requestNext();
-  },{root:null,rootMargin:"950px 0px",threshold:0});
-  observer.observe(pager);
- }else{
-  var ticking=false;
-  window.addEventListener("scroll",function(){
-   if(ticking)return;ticking=true;
-   window.requestAnimationFrame(function(){ticking=false;if(nearEnd())requestNext();});
-  },{passive:true});
- }
- pager.addEventListener("click",function(e){
-  if(e.target.closest("#load-more-link")){loading=true;before=grid.querySelectorAll(".index-post").length;}
- });
-}
-
-function start(){
- addCSS();styles();sharpenHeaderLogo();enableInfiniteScroll();
- var wait=0;var timer=setInterval(function(){if(document.body&&document.querySelector(".mobile-menu-toggle")){clearInterval(timer);build();}else if(++wait>30){clearInterval(timer);if(document.body)build();}},250);
-}
-if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start,{once:true});else start();
 })();
