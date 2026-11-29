@@ -1,98 +1,173 @@
-// TRTT News Bot - 787950 Vault FINAL - Marker 787950 LOCKED
-// Browser-safe classic script shared by the website and Blogger publication.
-(function (global) {
-  'use strict';
-  var MARKER_BYTES = Object.freeze([0x37, 0x38, 0x37, 0x39, 0x35, 0x30]);
-  var MARKER_NUMBER = MARKER_BYTES.map(function (byte) {
-    return String.fromCharCode(byte);
-  }).join('');
-  var MARKER = MARKER_NUMBER + ' LOCKED';
-
-  var MENU_TOOLS = Object.freeze([
-    Object.freeze({id:"main-hub",label:"Main Hub",url:"https://cocvghuj-trtt-news-bot.vercel.app/?marker=787950"}),
-    Object.freeze({id:"flightscoutpro",label:"FlightScoutPro",url:"https://www.aviasales.com/?marker=787950"}),
-    Object.freeze({id:"ghost-esim",label:"Ghost-SIM",url:"https://www.airalo.com/?marker=787950"}),
-    Object.freeze({id:"ride-stay",label:"Ride & Stay",url:"https://gettransfer.com/?marker=787950"}),
-    Object.freeze({id:"experience-vault",label:"Experience Vault",url:"https://www.klook.com/?marker=787950"}),
-    Object.freeze({id:"amazon-gear",label:"Amazon Gear",url:"https://amzn.to/4shg6Hn?marker=787950"})
-  ]);
-  var MARKER_LOCK = Object.freeze({value:"787950",hex:"373837393530"});
-  function mountBottomMenu(){
-    if(!global.document||document.getElementById("trtt-787950-bottom-menu"))return;
-    var css=document.createElement("style");
-    css.textContent="#trtt-787950-bottom-menu{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);z-index:2147483646;display:flex;gap:5px;padding:8px;border:1px solid #ff6b8b88;border-radius:16px;background:#17131de8;backdrop-filter:blur(16px);box-shadow:0 0 20px #ff6b8b44;color:white;font:11px system-ui;max-width:calc(100vw - 20px)}#trtt-787950-bottom-menu a{position:relative;min-width:66px;padding:7px 5px;color:white;text-decoration:none;text-align:center;border-radius:9px}#trtt-787950-bottom-menu a:hover{background:#ff6b8b33;box-shadow:0 0 14px #ff6b8b}#trtt-787950-bottom-menu a:after{content:attr(data-tip);position:absolute;bottom:110%;left:50%;transform:translateX(-50%);padding:5px 7px;border-radius:5px;background:#111;white-space:nowrap;opacity:0;pointer-events:none}#trtt-787950-bottom-menu a:hover:after{opacity:1}#trtt-787950-bottom-menu .pulse{animation:trttPulse 2s infinite}@keyframes trttPulse{50%{box-shadow:0 0 15px #ff6b8b}}#trtt-787950-menu-toggle{position:fixed;right:12px;bottom:90px;z-index:2147483647;background:#17131d;color:white;border:1px solid #a55eea;border-radius:20px;padding:6px 9px;font-size:10px}@media(max-width:700px){#trtt-787950-bottom-menu{left:10px;right:10px;bottom:20px;transform:none;justify-content:space-around;gap:1px;padding:6px 3px}#trtt-787950-bottom-menu a{min-width:0;flex:1;font-size:9px;padding:6px 1px}#trtt-787950-menu-toggle{bottom:88px}}#trtt-787950-bottom-menu.eco{box-shadow:none;animation:none}";
-    document.head.appendChild(css);
-    var nav=document.createElement("nav");nav.id="trtt-787950-bottom-menu";nav.setAttribute("aria-label","787950 travel tools");
-    MENU_TOOLS.forEach(function(t){var a=document.createElement("a");a.href=t.url;a.target="_blank";a.rel="sponsored nofollow noopener noreferrer";a.id=t.id==="ghost-esim"?"ghost-esim":"trtt-"+t.id;a.textContent=t.label;a.setAttribute("data-tip",t.label+" · 787950 LOCKED");if(t.id==="main-hub"){a.className="pulse";var badge=document.createElement("span");badge.textContent="787950 LOCKED";badge.style.cssText="display:block;margin-top:2px;color:#ff6b8b;font-size:8px;font-weight:800";a.appendChild(badge);}nav.appendChild(a);});
-    var toggle=document.createElement("button");toggle.id="trtt-787950-menu-toggle";toggle.type="button";toggle.textContent="⇄ Menu side";var side="right";try{side=localStorage.getItem("trtt-menu-side")||"right";}catch(e){}
-    function place(){nav.style.left=side==="left"?"10px":"auto";nav.style.right=side==="right"?"10px":"auto";nav.style.transform="none";}
-    toggle.addEventListener("click",function(){side=side==="right"?"left":"right";try{localStorage.setItem("trtt-menu-side",side);}catch(e){}place();});
-    document.body.appendChild(nav);document.body.appendChild(toggle);place();
-    if(navigator.getBattery)navigator.getBattery().then(function(battery){function eco(){if(battery&&battery.level<=0.20&&!battery.charging){nav.classList.add("eco");}else{nav.classList.remove("eco");}}eco();battery.addEventListener("levelchange",eco);battery.addEventListener("chargingchange",eco);}).catch(function(){});
-  }
-
-  var TRTT_787950_VAULT_FINAL = Object.freeze({
-    marker: MARKER,
-    menuTools: MENU_TOOLS,
-    markerHex: "373837393530",
-    protocol: "Revenue Protection Protocol",
-    version: "FINAL",
-    blog1: "trttnews24bd.blogspot.com",
-    blog2: "flightscoutpro.blogspot.com",
-    showroom: "cocvghuj-trtt-news-bot.vercel.app",
-    allowedDomains: Object.freeze(["trttnews24bd.blogspot.com", "trttnews24bd.com", "www.trttnews24bd.com", "cocvghuj-trtt-news-bot.vercel.app"]),
-    affiliate: Object.freeze({
-      marker: Number(MARKER_NUMBER),
-      aviasales: "https://aviasales.tpo.lv/Fb8U9yav?marker=787950",
-      klook: "https://klook.tpo.lv/TWKnemhz?marker=787950",
-      airalo: "https://airalo.tpo.lv/ZZoQC7Mz?marker=787950",
-      gettransfer: "https://gettransfer.tpo.lv/1u8zRU5s?marker=787950",
-      amazon: "https://amzn.to/4shg6Hn?marker=787950"
-    }),
-    signature: Object.freeze({ name:'Signature',g:'#ff2e63',k:'#FFC300',p:'#AF7AC5' }),
-    status: "ACTIVE",
-    validated: true,
-    answerApi: "https://cocvghuj-trtt-news-bot.vercel.app/api/answer"
-  });
-  global.TRTT_787950_VAULT_FINAL = TRTT_787950_VAULT_FINAL;
-  global.TRTT_787950_VAULT = TRTT_787950_VAULT_FINAL;
-
-  function mountVault() {
-    if (!global.document || document.getElementById('trtt-787950-vault-ui')) return;
-    var host = (global.location && global.location.hostname || '').toLowerCase();
-    if (TRTT_787950_VAULT_FINAL.allowedDomains.indexOf(host) === -1) return;
-    mountBottomMenu();
-    var style = document.createElement('style');
-    style.textContent = '#trtt-787950-vault-ui{font:15px/1.5 system-ui,sans-serif;max-width:760px;margin:24px auto;padding:20px;border:1px solid #d9deea;border-radius:16px;background:#fff;color:#172033;box-sizing:border-box}#trtt-787950-vault-ui *{box-sizing:border-box}#trtt-787950-vault-ui h2{margin:0 0 8px;font-size:22px}#trtt-787950-vault-ui .rv-signature{display:flex;gap:8px;margin:12px 0}#trtt-787950-vault-ui .rv-signature span{height:5px;flex:1;border-radius:8px}#trtt-787950-vault-ui textarea{width:100%;min-height:100px;padding:12px;border:1px solid #cbd2e1;border-radius:10px;font:inherit}#trtt-787950-vault-ui button{margin-top:10px;padding:11px 18px;border:0;border-radius:9px;background:#172b4d;color:white;font-weight:700;cursor:pointer}#trtt-787950-vault-ui button:disabled{opacity:.6;cursor:wait}#trtt-787950-vault-ui .rv-answer{margin-top:14px;padding:12px;background:#f4f6fa;border-radius:10px;white-space:pre-wrap;min-height:44px}';
-    document.head.appendChild(style);
-    var section = document.createElement('section');
-    section.id = 'trtt-787950-vault-ui';
-    section.innerHTML = '<h2>787950 LOCKED · TRTT Answer Desk</h2><div class="rv-signature" aria-hidden="true"><span style="background:#ff2e63"></span><span style="background:#FFC300"></span><span style="background:#AF7AC5"></span></div><label for="rv-ai-question"><strong>Ask your travel question</strong></label><textarea id="rv-ai-question" placeholder="Type your question here…" maxlength="4000"></textarea><button id="rv-ai-ask" type="button">Ask AI</button><div class="rv-answer" id="rv-ai-answer" aria-live="polite">Your answer will appear here.</div><div class="rv-status">Marker 787950 LOCKED · Dual-AI Answer Engine</div>';
-    (document.querySelector('main') || document.body).appendChild(section);
-    var ask = section.querySelector('#rv-ai-ask');
-    var question = section.querySelector('#rv-ai-question');
-    var answer = section.querySelector('#rv-ai-answer');
-    ask.addEventListener('click', async function () {
-      var prompt = question.value.trim();
-      if (!prompt) { answer.textContent = 'Please enter a question first.'; return; }
-      ask.disabled = true;
-      answer.textContent = 'Checking your question…';
-      try {
-        var response = await fetch(TRTT_787950_VAULT_FINAL.answerApi, {
-          method: 'POST', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ question: prompt })
-        });
-        var data = await response.json();
-        if (!response.ok) throw new Error(data.error || 'Answer service unavailable.');
-        answer.textContent = data.answer || data.output_text || data.text || JSON.stringify(data, null, 2);
-      } catch (error) {
-        answer.textContent = 'Unable to get an answer right now: ' + error.message;
-      } finally { ask.disabled = false; }
-    });
-  }
-  if (global.document) {
-    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mountVault, { once: true });
-    else mountVault();
-  }
-  console.log("787950 Vault FINAL Loaded - Marker 787950 LOCKED");
-})(typeof window !== 'undefined' ? window : globalThis);
+/* Roksana Nila Future Vault — Golapi #ff2e63 / Kathali #FFC300 / Piaji #AF7AC5 */
+(function(){
+'use strict';
+var RV_ALLOWED_HOSTS=Object.freeze({
+  'trttnews24bd.blogspot.com':true,
+  'trttnews24bd.com':true,
+  'www.trttnews24bd.com':true
+});
+var RV_CURRENT_HOST=String(window.location.hostname||'').toLowerCase();
+if(!Object.prototype.hasOwnProperty.call(RV_ALLOWED_HOSTS,RV_CURRENT_HOST)){
+  var rvExisting=document.getElementById('rv-future-mounted')||document.getElementById('RoksanaFinalVault');
+  if(rvExisting)rvExisting.remove();
+  var rvExistingStyle=document.getElementById('rv-future-style');
+  if(rvExistingStyle)rvExistingStyle.remove();
+  var rvLockWarning=document.createElement('div');
+  rvLockWarning.id='rv-domain-lock';
+  rvLockWarning.textContent='♡ PERSONAL STORY — this Vault is unavailable on this domain.';
+  rvLockWarning.setAttribute('role','alert');
+  rvLockWarning.style.cssText='margin:16px auto;padding:14px 18px;max-width:680px;border:1px solid #AF7AC5;border-radius:12px;background:#15111e;color:#fff;font:600 13px system-ui,sans-serif;text-align:center';
+  (document.body||document.documentElement).appendChild(rvLockWarning);
+  return;
+}
+if(window.__ROKSANA_FUTURE_VAULT__)return;
+window.__ROKSANA_FUTURE_VAULT__=true;
+var C={g:'#ff2e63',k:'#FFC300',p:'#AF7AC5'};
+var THEMES=[{name:'Signature',g:'#ff2e63',k:'#FFC300',p:'#AF7AC5'}];
+var R=[
+['✦','Welcome Studio','START HERE',C.k,'Your entry point to the Roksana Nila universe.'],
+['🌹','Golapi Archive','COLLECTION',C.g,'Bold, warm and unmistakable. Golapi signature: #ff2e63.'],
+['👑','Kathali Treasury','COLLECTION',C.k,'Radiant, confident and timeless. Kathali signature: #FFC300.'],
+['💜','Piaji Gallery','COLLECTION',C.p,'Elegant, imaginative and distinctive. Piaji signature: #AF7AC5.'],
+['💎','The Crown Room','FEATURED',C.k,'A curated home for featured pieces and favorite moments.'],
+['📖','Roksana Journal','STORIES',C.p,'A quiet editorial space for notes, memories and stories.'],
+['▧','Memory Gallery','GALLERY',C.g,'A visual gallery for photographs and keepsakes.'],
+['✧','Signature Edit','CURATED',C.k,'A considered mix of the three signature colors.'],
+['⌘','Secret Garden','COMING SOON',C.p,'Reserved for future private content. This is not password protection.'],
+['✉','Notes & Letters','MESSAGES',C.g,'A space for letters and thoughtful messages.'],
+['◈','Help & Guide','SUPPORT',C.k,'Explore rooms and discover the meaning behind the Vault.'],
+['♡','About Roksana','THE STORY',C.p,'A personal identity built around Golapi, Kathali and Piaji.']
+];
+var css=[
+'#rv-future-mounted .rv-lock-status{display:inline-block;margin-left:8px;padding:4px 7px;border:1px solid #AF7AC5;border-radius:999px;color:#fff;font-size:9px;font-weight:800;letter-spacing:.04em;vertical-align:middle}',
+'#rv-future-mounted{--g:#ff2e63;--k:#FFC300;--p:#AF7AC5;width:min(1180px,calc(100% - 20px));margin:22px auto 36px;color:#f8f5fb;font-family:Inter,system-ui,sans-serif}',
+'#rv-future-mounted *{box-sizing:border-box}',
+'#rv-future-mounted .app{overflow:hidden;border:1px solid #af7ac744;border-radius:25px;background:radial-gradient(ellipse at 8% 0%,#ff2e632b,transparent 34%),radial-gradient(ellipse at 100% 10%,#af7ac72b,transparent 32%),linear-gradient(145deg,#0b0911,#15111e 55%,#090710);box-shadow:0 28px 90px #0009}',
+'#rv-future-mounted .top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 21px;border-bottom:1px solid #ffffff14;background:#090710aa}',
+'#rv-future-mounted .brand{font-size:11px;font-weight:900;letter-spacing:.17em;color:#fff}',
+'#rv-future-mounted .gem{display:inline-grid;place-items:center;width:28px;height:28px;margin-right:9px;border-radius:9px;background:linear-gradient(135deg,var(--g),var(--k),var(--p));color:#160e19}',
+'#rv-future-mounted .time{font-size:10px;color:#a99fb4}',
+'#rv-future-mounted .layout{display:grid;grid-template-columns:205px 1fr;min-height:650px}',
+'#rv-future-mounted .side{padding:23px 13px;border-right:1px solid #ffffff12;background:#08070d66}',
+'#rv-future-mounted .side small{display:block;padding:0 10px 10px;color:#81778d;font-size:9px;font-weight:900;letter-spacing:.2em}',
+'#rv-future-mounted .nav{display:grid;gap:5px}',
+'#rv-future-mounted .nav button{padding:11px 10px;border:1px solid transparent;border-radius:10px;background:transparent;color:#bdb4c8;text-align:left;font-size:11px;cursor:pointer}',
+'#rv-future-mounted .nav button:hover,#rv-future-mounted .nav button.active{border-color:#ffc30044;background:#af7ac71c;color:#fff}',
+'#rv-future-mounted .side .note{margin:25px 4px;padding:13px;border:1px solid #af7ac744;border-radius:12px;color:#aaa1b4;font-size:10px;line-height:1.7}',
+'#rv-future-mounted .main{min-width:0;padding:clamp(17px,3vw,34px)}',
+'#rv-future-mounted .hero{display:flex;justify-content:space-between;gap:15px;margin:4px 0 25px}',
+'#rv-future-mounted .eyebrow{color:var(--k);font-size:9px;font-weight:900;letter-spacing:.23em}',
+'#rv-future-mounted h1{margin:10px 0;color:#fff;font:700 clamp(29px,4vw,45px)/1.05 Georgia,serif}',
+'#rv-future-mounted .gradient{background:linear-gradient(95deg,#fff,var(--k),var(--p),#ffc1d1);-webkit-background-clip:text;background-clip:text;color:transparent}',
+'#rv-future-mounted .intro{max-width:590px;color:#aaa1b4;font-size:12px;line-height:1.8}',
+'#rv-future-mounted .crown{width:76px;height:76px;flex:none;display:grid;place-items:center;border:1px solid #ffc30055;border-radius:23px;background:linear-gradient(145deg,#ff2e6325,#ffc30020,#af7ac72b);color:var(--k);font-size:34px}',
+'#rv-future-mounted .swatches{display:flex;gap:7px;flex-wrap:wrap;margin-top:15px}',
+'#rv-future-mounted .swatch{padding:7px 10px;border:1px solid #ffffff1c;border-radius:99px;color:#d6cfdd;font-size:9px;font-weight:800;letter-spacing:.08em}',
+'#rv-future-mounted .toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:22px 0 13px}',
+'#rv-future-mounted h2{margin:0;color:#f7f2fa;font:700 18px Georgia,serif}',
+'#rv-future-mounted .hint{margin-top:4px;color:#82798e;font-size:10px}',
+'#rv-future-mounted .search{width:min(260px,48%);padding:10px 12px;border:1px solid #ffffff20;border-radius:10px;background:#0005;color:#fff}',
+'#rv-future-mounted .search input{width:90%;border:0;outline:0;background:transparent;color:#fff;font-size:11px}',
+'#rv-future-mounted .filters{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:13px}',
+'#rv-future-mounted .filter{padding:7px 11px;border:1px solid #ffffff1c;border-radius:99px;background:transparent;color:#aaa1b4;font-size:9px;cursor:pointer}',
+'#rv-future-mounted .filter.active{border-color:#ffc30066;background:#ffc30016;color:var(--k)}',
+'#rv-future-mounted .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}',
+'#rv-future-mounted .room{min-height:125px;padding:14px;border:1px solid #ffffff1b;border-radius:14px;background:linear-gradient(145deg,#ffffff12,#ffffff04);color:#fff;text-align:left;cursor:pointer;transition:.2s}',
+'#rv-future-mounted .room:hover{transform:translateY(-3px);border-color:var(--rc);background:#ffffff16}',
+'#rv-future-mounted .room[hidden]{display:none}',
+'#rv-future-mounted .ico{display:grid;place-items:center;width:31px;height:31px;margin-bottom:13px;border-radius:9px;background:color-mix(in srgb,var(--rc),transparent 84%);color:var(--rc);font-size:16px}',
+'#rv-future-mounted .room b{display:block;font-size:11px}',
+'#rv-future-mounted .room small{display:block;margin-top:6px;color:#82798e;font-size:8px;font-weight:900;letter-spacing:.15em}',
+'#rv-future-mounted .detail{display:none;margin-top:15px;padding:18px;border:1px solid #ffc30055;border-radius:14px;background:linear-gradient(100deg,#ff2e6318,#af7ac71c,#ffc30012)}',
+'#rv-future-mounted .detail.open{display:block}',
+'#rv-future-mounted .detail h3{margin:0;color:var(--k);font:700 18px Georgia,serif}',
+'#rv-future-mounted .detail p{color:#c9c0d1;font-size:11px;line-height:1.8}',
+'#rv-future-mounted .close{float:right;border:1px solid #ffffff22;border-radius:8px;background:#ffffff0c;color:#fff;padding:6px 9px;cursor:pointer}',
+'#rv-future-mounted .foot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:25px;padding-top:14px;border-top:1px solid #ffffff14;color:#766d81;font-size:9px}',
+'@media(max-width:780px){#rv-future-mounted .layout{grid-template-columns:1fr}#rv-future-mounted .side{display:none}#rv-future-mounted .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}',
+'@media(max-width:520px){#rv-future-mounted{width:calc(100% - 10px)}#rv-future-mounted .top{padding:13px}#rv-future-mounted .main{padding:16px 12px}#rv-future-mounted .crown{width:53px;height:53px;font-size:24px}#rv-future-mounted .toolbar{align-items:stretch;flex-direction:column}#rv-future-mounted .search{width:100%}#rv-future-mounted .room{min-height:116px;padding:11px}}',
+'@media(prefers-reduced-motion:reduce){#rv-future-mounted *{transition:none!important}}'
+].join('\n') + '\n' + [
+'#rv-future-mounted .app{background:radial-gradient(ellipse at 8% 0%,color-mix(in srgb,var(--g),transparent 82%),transparent 34%),radial-gradient(ellipse at 100% 10%,color-mix(in srgb,var(--p),transparent 80%),transparent 32%),linear-gradient(145deg,#0b0911,#15111e 55%,#090710)}',
+'#rv-future-mounted .gem{background:linear-gradient(135deg,var(--g),var(--k),var(--p))}',
+'#rv-future-mounted .eyebrow{color:var(--k)}',
+'#rv-future-mounted .gradient{background-image:linear-gradient(95deg,#fff,var(--k),var(--p),var(--g));-webkit-background-clip:text;background-clip:text;color:transparent}',
+'#rv-future-mounted .crown{border-color:color-mix(in srgb,var(--k),transparent 45%);background:linear-gradient(145deg,color-mix(in srgb,var(--g),transparent 84%),color-mix(in srgb,var(--k),transparent 86%),color-mix(in srgb,var(--p),transparent 82%));color:var(--k)}',
+'#rv-future-mounted .swatch:nth-child(1){color:var(--g)}#rv-future-mounted .swatch:nth-child(2){color:var(--k)}#rv-future-mounted .swatch:nth-child(3){color:var(--p)}',
+'#rv-future-mounted .nav button:hover,#rv-future-mounted .nav button.active{border-color:color-mix(in srgb,var(--k),transparent 55%);background:color-mix(in srgb,var(--p),transparent 87%)}',
+'#rv-future-mounted .side .note{border-color:color-mix(in srgb,var(--p),transparent 55%)}',
+'#rv-future-mounted .filter.active{border-color:color-mix(in srgb,var(--k),transparent 35%);background:color-mix(in srgb,var(--k),transparent 88%);color:var(--k)}',
+'#rv-future-mounted .room,.#rv-future-mounted .ico{transition:color .9s ease,border-color .9s ease,background-color .9s ease,background .9s ease,box-shadow .9s ease,transform .2s ease}',
+'#rv-future-mounted .gem,#rv-future-mounted .eyebrow,#rv-future-mounted .gradient,#rv-future-mounted .crown,#rv-future-mounted .swatch,#rv-future-mounted .filter,#rv-future-mounted .detail,#rv-future-mounted .detail h3{transition:color .9s ease,border-color .9s ease,background .9s ease,background-color .9s ease}',
+'#rv-future-mounted .detail{border-color:color-mix(in srgb,var(--k),transparent 48%);background:linear-gradient(100deg,color-mix(in srgb,var(--g),transparent 89%),color-mix(in srgb,var(--p),transparent 88%),color-mix(in srgb,var(--k),transparent 91%))}',
+'#rv-future-mounted .detail h3{color:var(--k)}',
+'#rv-future-mounted .ai-panel{margin-top:28px;padding:20px;border:1px solid #AF7AC5;border-radius:17px;background:linear-gradient(135deg,#ff2e6314,#FFC3000d,#AF7AC514)}',
+'#rv-future-mounted .ai-panel h2{margin:0 0 7px;color:#FFC300;font:700 20px Georgia,serif}',
+'#rv-future-mounted .ai-panel .ai-intro{margin:0 0 14px;color:#aaa1b4;font-size:11px;line-height:1.7}',
+'#rv-future-mounted .ai-form{display:flex;gap:8px;align-items:stretch}',
+'#rv-future-mounted .ai-question{flex:1;min-width:0;padding:12px;border:1px solid #AF7AC7;border-radius:10px;background:#08070d;color:#fff;font:12px system-ui,sans-serif;outline:none}',
+'#rv-future-mounted .ai-ask{padding:0 17px;border:0;border-radius:10px;background:linear-gradient(120deg,#ff2e63,#AF7AC5);color:#fff;font-weight:900;cursor:pointer}',
+'#rv-future-mounted .ai-ask:disabled{opacity:.55;cursor:wait}',
+'#rv-future-mounted .ai-status{min-height:18px;margin:10px 0;color:#FFC300;font-size:10px}',
+'#rv-future-mounted .ai-results{display:grid;gap:10px}',
+'#rv-future-mounted .ai-result{padding:13px;border:1px solid #ffffff20;border-radius:12px;background:#08070d;color:#e8e1ed}',
+'#rv-future-mounted .ai-result h3{margin:0 0 8px;color:#FFC300;font:700 13px system-ui,sans-serif}',
+'#rv-future-mounted .ai-result p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:11px;line-height:1.75}',
+'#rv-future-mounted .ai-result ul{margin:9px 0 0;padding-left:18px}',
+'#rv-future-mounted .ai-result a{color:#ff8fab;font-size:10px;overflow-wrap:anywhere}',
+'@media(max-width:520px){#rv-future-mounted .ai-form{flex-direction:column}#rv-future-mounted .ai-ask{min-height:42px}}'
+].join('\n') + '\n' + "\n#rv-future-mounted .love-note{margin:4px 0 26px;padding:clamp(18px,3vw,27px);border:1px solid #AF7AC755;border-radius:18px;background:linear-gradient(115deg,#ff2e6317,#AF7AC71b,#FFC30012);box-shadow:inset 0 1px #ffffff12}\n#rv-future-mounted .love-kicker{color:#FFC300;font-size:9px;font-weight:900;letter-spacing:.2em}\n#rv-future-mounted .love-note h2{margin:10px 0 12px;color:#fff;font:700 clamp(20px,2.8vw,27px)/1.25 Georgia,serif}\n#rv-future-mounted .love-note p{max-width:760px;margin:0 0 11px;color:#d3cbd9;font-size:12px;line-height:1.9}\n#rv-future-mounted .love-note span{display:block;margin-top:15px;color:#ff9ab4;font-size:10px;font-weight:800;letter-spacing:.06em}\n#rv-future-mounted .rv-lock-status{border-color:#AF7AC7;color:#f8eaf1}\n";
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function markup(){
+var cards=R.map(function(r,i){return '<button class="room" type="button" data-room="'+i+'" data-cat="'+r[2]+'" style="--rc:'+r[3]+'"><span class="ico">'+r[0]+'</span><b>'+esc(r[1])+'</b><small>'+esc(r[2])+'</small></button>';}).join('');
+return '<section id="RoksanaFinalVault" aria-label="Roksana Nila Future Vault"><div class="app"><header class="top"><div class="brand"><span class="gem">✦</span>ROKSANA NILA / VAULT <span class="rv-lock-status">🔒 Strict Locked</span></div><div class="time">LIVE THEME · 10 SEC · <span id="rv-clock">--:--</span></div></header><div class="layout"><aside class="side"><small>WORKSPACE</small><nav class="nav"><button class="active" data-filter="ALL">⌂　Overview</button><button data-filter="COLLECTION">◈　Collections</button><button data-filter="STORIES">▤　Stories</button><button data-filter="GALLERY">▧　Gallery</button><button data-filter="FEATURED">✧　Featured</button></nav><small style="margin-top:25px">THE SIGNATURE</small><div class="note">GOLAPI · KATHALI · PIAJI<br>Three colors. One identity. A personal world designed to feel timeless.</div></aside><main class="main"><div class="hero"><div><div class="eyebrow">THE NEXT CHAPTER · YOUR COLLECTION</div><h1>Welcome to the<br><span class="gradient">Future Vault.</span></h1><div class="intro">A little digital home for the person I love most. These rooms hold memories, words and colors chosen with care—made to bring a family closer, even when miles lie between us.</div><div class="swatches"><span class="swatch">● GOLAPI</span><span class="swatch">● KATHALI</span><span class="swatch">● PIAJI</span></div></div><div class="crown">♛</div></div><section class="love-note" aria-label="A letter to Roksana Nila"><div class="love-kicker">A LETTER ACROSS DISTANCE</div><h2>To Roksana, my home beyond distance.</h2><p>Five years in Europe have taught me how far a person can travel—and how close the heart can remain. This little corner of the internet is my way of saying that you are part of every journey I take.</p><p>I may not be able to return to Bangladesh right now, but distance cannot make my love smaller. I built this Vault as a digital letter: a place where our family can see the love behind the work, the hope behind the dream, and the person who gives it meaning.</p><p lang="bn">রোকসানা, দূরত্ব আমাদের আলাদা জায়গায় রাখলেও তুমি আমার হৃদয়ের খুব কাছে। এই ছোট্ট Vault তোমার জন্য—আমার ভালোবাসা, স্মৃতি আর পরিবারের প্রতি টান পৃথিবীর সঙ্গে ভাগ করে নেওয়ার একটি ঠিকানা।</p><span>— With love, from Sanluri, Italy</span></section><div class="toolbar"><div><h2>Explore your space</h2><div class="hint">12 thoughtfully designed rooms · Choose one to open</div></div><label class="search">⌕ <input id="rv-search" type="search" placeholder="Search your vault…"></label></div><div class="filters"><button class="filter active" data-filter="ALL">All rooms</button><button class="filter" data-filter="COLLECTION">Collections</button><button class="filter" data-filter="STORIES">Stories</button><button class="filter" data-filter="GALLERY">Gallery</button><button class="filter" data-filter="FEATURED">Featured</button></div><div class="grid">'+cards+'</div><div class="detail" id="rv-detail" aria-live="polite"><button class="close" id="rv-close">CLOSE ×</button><h3 id="rv-title"></h3><p id="rv-desc"></p></div><section class="ai-panel" aria-labelledby="rv-ai-heading"><h2 id="rv-ai-heading">Evidence Answer Engine</h2><p class="ai-intro">One question · Gemini Google Search + OpenRouter web search · independent answers with source links.</p><div class="ai-form"><input class="ai-question" id="rv-ai-question" type="text" maxlength="2000" autocomplete="off" placeholder="Ask a question in any language…" aria-label="Ask the AI Answer Engine"><button class="ai-ask" id="rv-ai-ask" type="button">ASK BOTH AI</button></div><div class="ai-status" id="rv-ai-status" role="status" aria-live="polite">Ready. Your question is sent securely; provider keys stay on the server.</div><div class="ai-results" id="rv-ai-results"></div></section><footer class="foot"><span>CRAFTED FOR ROKSANA NILA</span><span>GOLAPI · KATHALI · PIAJI</span><span>YOUR SPACE, YOUR STORY.</span></footer></main></div></div></section>';
+}
+function mount(){
+if(!document.body||document.getElementById('rv-future-mounted'))return;
+if(!document.getElementById('rv-future-style')){var st=document.createElement('style');st.id='rv-future-style';st.textContent=css;document.head.appendChild(st);}
+var old=document.getElementById('RoksanaFinalVault'),html=markup();
+if(old)old.outerHTML=html;else{var menu=document.getElementById('trtt-final-menu');if(menu&&menu.parentNode)menu.insertAdjacentHTML('afterend',html);else document.body.insertAdjacentHTML('afterbegin',html);}
+var root=document.getElementById('RoksanaFinalVault');if(!root)return;root.id='rv-future-mounted';
+var search=root.querySelector('#rv-search'),detail=root.querySelector('#rv-detail'),active='ALL';
+var themeIndex=0;
+function applyTheme(){var t=THEMES[themeIndex];root.style.setProperty('--g',t.g);root.style.setProperty('--k',t.k);root.style.setProperty('--p',t.p);root.setAttribute('data-theme',t.name);root.querySelectorAll('.room').forEach(function(card,i){card.style.setProperty('--rc',[t.g,t.k,t.p][i%3]);});themeIndex=(themeIndex+1)%THEMES.length;}
+applyTheme();window.setInterval(applyTheme,10000);
+function filter(){var q=search.value.toLowerCase().trim(),n=0;root.querySelectorAll('.room').forEach(function(b){var r=R[+b.dataset.room],ok=(active==='ALL'||r[2]===active||(active==='COLLECTION'&&r[2]==='COLLECTION'))&&(!q||(r.join(' ').toLowerCase().indexOf(q)>-1));b.hidden=!ok;if(ok)n++;});}
+root.addEventListener('click',function(e){var card=e.target.closest('[data-room]');if(card){var r=R[+card.dataset.room];root.querySelector('#rv-title').textContent=r[1];root.querySelector('#rv-title').style.color=r[3];root.querySelector('#rv-desc').textContent=r[4];detail.classList.add('open');return;}var f=e.target.closest('[data-filter]');if(f){active=f.dataset.filter;root.querySelectorAll('[data-filter]').forEach(function(x){x.classList.toggle('active',x.dataset.filter===active);});filter();return;}if(e.target.closest('#rv-close'))detail.classList.remove('open');});
+search.addEventListener('input',filter);
+var aiInput=root.querySelector('#rv-ai-question'),aiButton=root.querySelector('#rv-ai-ask'),aiStatus=root.querySelector('#rv-ai-status'),aiResults=root.querySelector('#rv-ai-results');
+function addText(parent,tag,text,className){var el=document.createElement(tag);if(className)el.className=className;el.textContent=String(text||'');parent.appendChild(el);return el;}
+function renderProvider(label,result,error){
+var card=document.createElement('section');card.className='ai-result';addText(card,'h3',label+(result&&result.model?' · '+result.model:''));
+if(result&&result.answer){addText(card,'p',result.answer);}
+else{addText(card,'p',error||'এই provider থেকে উত্তর পাওয়া যায়নি।');}
+if(result&&Array.isArray(result.sources)&&result.sources.length){
+var list=document.createElement('ul');
+result.sources.forEach(function(source){try{var u=new URL(source.url);if(u.protocol!=='https:')return;var li=document.createElement('li'),a=document.createElement('a');a.href=u.href;a.target='_blank';a.rel='noopener noreferrer';a.textContent=source.title||u.hostname;li.appendChild(a);list.appendChild(li);}catch(_e){}});
+if(list.children.length){addText(card,'h3','Sources');card.appendChild(list);}
+}
+aiResults.appendChild(card);
+}
+async function askBoth(){
+var question=aiInput.value.trim();if(!question){aiStatus.textContent='Please enter a question.';aiInput.focus();return;}
+if(question.length>2000){aiStatus.textContent='Maximum 2,000 characters.';return;}
+aiButton.disabled=true;aiResults.replaceChildren();aiStatus.textContent='Gemini ও OpenRouter-এ প্রশ্ন পাঠানো হচ্ছে…';
+try{
+var response=await fetch('https://cocvghuj-trtt-news-bot.vercel.app/api/answer',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:question})});
+var payload=await response.json().catch(function(){return {};});
+if(!response.ok||!payload.ok){
+if(payload.errors){renderProvider('Gemini · Google Search grounding',payload.results&&payload.results.gemini,payload.errors.gemini);renderProvider('OpenRouter · Web Search',payload.results&&payload.results.openrouter,payload.errors.openrouter);aiStatus.textContent=payload.error||'One or more AI providers failed. See details below.';return;}
+throw new Error(payload.error||('HTTP '+response.status));
+}
+renderProvider('Gemini · Google Search grounding',payload.results&&payload.results.gemini,payload.errors&&payload.errors.gemini);
+renderProvider('OpenRouter · Web Search',payload.results&&payload.results.openrouter,payload.errors&&payload.errors.openrouter);
+aiStatus.textContent='Request complete. Check each answer and its source links before relying on it.';
+}catch(error){aiStatus.textContent='Answer Engine error: '+(error&&error.message?error.message:'Request failed');}
+finally{aiButton.disabled=false;}
+}
+aiButton.addEventListener('click',askBoth);
+aiInput.addEventListener('keydown',function(event){if(event.key==='Enter'){event.preventDefault();askBoth();}});
+var clock=root.querySelector('#rv-clock');function tick(){clock.textContent=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});}tick();window.setInterval(tick,30000);
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount,{once:true});else mount();
+})();
