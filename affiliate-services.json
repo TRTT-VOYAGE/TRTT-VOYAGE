@@ -32,7 +32,7 @@
       "network": "travelpayouts",
       "category": "Transfers",
       "url": "https://kiwitaxi.tpo.lv/tIZcbMOB?marker=787950",
-      "description": "Airport rides"
+      "description": "Airport transfers and city taxis"
     },
     {
       "id": "gettransfer",
@@ -40,7 +40,7 @@
       "network": "travelpayouts",
       "category": "Transfers",
       "url": "https://gettransfer.tpo.lv/1u8zRU5s?marker=787950",
-      "description": "Private driver transfers"
+      "description": "Airport transfers and chauffeured rides"
     },
     {
       "id": "intui",
@@ -48,47 +48,47 @@
       "network": "travelpayouts",
       "category": "Transfers",
       "url": "https://intui.tpo.lv/tiSkz4Yq?marker=787950",
-      "description": "Airport shuttles"
+      "description": "Holiday airport transfers"
     },
     {
       "id": "welcome-pickups",
-      "name": "Welcome Pickups",
-      "network": "travelpayouts",
+      "name": "Welcome Pickups / Trip",
+      "network": "partner-other",
       "category": "Transfers",
       "url": "https://tpo.lv/h3LrTZcS?marker=787950",
-      "description": "City and airport transfers"
+      "description": "Hotel and airport pickups"
     },
     {
       "id": "localrent",
-      "name": "LocalRent",
+      "name": "Localrent",
       "network": "travelpayouts",
-      "category": "Car rental",
+      "category": "Car Rental",
       "url": "https://localrent.tpo.lv/4jd1IRQG?marker=787950",
-      "description": "Local car hire"
+      "description": "Local car rentals"
     },
     {
       "id": "getrentacar",
-      "name": "GetRentACar",
+      "name": "Getrentacar",
       "network": "travelpayouts",
-      "category": "Car rental",
+      "category": "Car Rental",
       "url": "https://getrentacar.tpo.lv/VZe2HcGc?marker=787950",
-      "description": "Car rental offers"
+      "description": "Marketplace for car rentals"
     },
     {
       "id": "economybookings",
       "name": "EconomyBookings",
       "network": "travelpayouts",
-      "category": "Car rental",
+      "category": "Car Rental",
       "url": "https://economybookings.tpo.lv/pyHqRiOo?marker=787950",
-      "description": "Car rental comparison"
+      "description": "Worldwide car rental"
     },
     {
       "id": "qeeq",
       "name": "QEEQ",
       "network": "travelpayouts",
-      "category": "Car rental",
+      "category": "Car Rental",
       "url": "https://qeeq.tpo.lv/HKhCeDhY?marker=787950",
-      "description": "Car rental deals"
+      "description": "Car rentals and travel deals"
     },
     {
       "id": "airalo",
@@ -96,7 +96,7 @@
       "network": "travelpayouts",
       "category": "eSIM",
       "url": "https://airalo.tpo.lv/ZZoQC7Mz?marker=787950",
-      "description": "Travel eSIM"
+      "description": "Global eSIM connectivity"
     },
     {
       "id": "yesim",
@@ -104,7 +104,7 @@
       "network": "travelpayouts",
       "category": "eSIM",
       "url": "https://yesim.tpo.lv/krzFKLpg?marker=787950",
-      "description": "Travel data plans"
+      "description": "Travel eSIM mobile internet"
     },
     {
       "id": "drimsim",
@@ -112,7 +112,7 @@
       "network": "travelpayouts",
       "category": "eSIM",
       "url": "https://drimsim.tpo.lv/Ly7ywlY8?marker=787950",
-      "description": "Pay-as-you-go SIM"
+      "description": "Universal SIM card"
     },
     {
       "id": "saily",
@@ -120,13 +120,13 @@
       "network": "travelpayouts",
       "category": "eSIM",
       "url": "https://saily.tpo.lv/ssekmS4X?marker=787950",
-      "description": "Travel eSIM"
+      "description": "Nord Security global travel eSIM"
     },
     {
       "id": "tiqets",
       "name": "Tiqets",
       "network": "travelpayouts",
-      "category": "Tours",
+      "category": "Attractions & Tours",
       "url": "https://tiqets.tpo.lv/bnx8pnF6?marker=787950",
       "description": "Museum and attraction tickets"
     },
@@ -134,41 +134,74 @@
       "id": "klook",
       "name": "Klook",
       "network": "travelpayouts",
-      "category": "Tours",
+      "category": "Attractions & Tours",
       "url": "https://klook.tpo.lv/TWKnemhz?marker=787950",
-      "description": "Travel activities"
+      "description": "Tours, activities, and transit passes"
     },
     {
       "id": "gocity",
-      "name": "GoCity",
+      "name": "Go City",
       "network": "travelpayouts",
-      "category": "Tours",
+      "category": "City Passes",
       "url": "https://gocity.tpo.lv/QSQw8FwU?marker=787950",
-      "description": "City attraction passes"
+      "description": "Multi-attraction city passes"
     },
     {
       "id": "kkday",
       "name": "KKday",
       "network": "travelpayouts",
-      "category": "Tours",
+      "category": "Tours & Experiences",
       "url": "https://kkday.tpo.lv/JaAfTgGF?marker=787950",
-      "description": "Day trips and experiences"
+      "description": "Curated travel experiences"
     },
     {
       "id": "radical-storage",
       "name": "Radical Storage",
       "network": "travelpayouts",
-      "category": "Luggage",
+      "category": "Luggage Storage",
       "url": "https://radicalstorage.tpo.lv/WkGqxIsD?marker=787950",
-      "description": "Luggage storage"
+      "description": "Luggage storage in major cities"
     },
     {
       "id": "amazon-flight-gear",
       "name": "Amazon Flight Gear",
       "network": "amazon-associates",
-      "category": "Shopping",
-      "url": "https://amzn.to/4shg6Hn",
-      "description": "Travel accessories"
+      "category": "Travel Tech & Luggage",
+      "url": "https://amzn.to/4shg6Hn?marker=787950",
+      "description": "Essential travel and flight gear"
+    },
+    {
+      "id": "travelpayouts-core",
+      "name": "Travelpayouts Core",
+      "network": "travelpayouts",
+      "category": "Affiliate platform",
+      "url": "https://tpo.lv/?marker=787950",
+      "description": "Travel affiliate platform information"
+    },
+    {
+      "id": "booking-hotels",
+      "name": "Booking.com Hotels",
+      "network": "booking",
+      "category": "Hotels",
+      "url": "https://www.booking.com/?aid=787950&marker=787950",
+      "description": "Search accommodation with partner for current availability and prices"
+    },
+    {
+      "id": "aviasales-hotels",
+      "name": "Aviasales Hotels",
+      "network": "hotel-search",
+      "category": "Hotels",
+      "url": "https://www.aviasales.com/hotels/?marker=787950",
+      "description": "Hotel search via Aviasales"
+    },
+    {
+      "id": "airalo-hotels",
+      "name": "Airalo Hotels",
+      "network": "airalo",
+      "category": "Travel connectivity",
+      "url": "https://www.airalo.com/?marker=787950",
+      "description": "Airalo travel connectivity partner link"
     }
-  ]
+  ],
+  "markerHex": "373837393530"
 }

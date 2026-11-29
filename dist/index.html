@@ -1,351 +1,73 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>TRTT VoyageHub SuperStore | 21 Tools in 1 Ultra-Fast Travel App</title>
-  <meta name="description" content="Official high-speed travel store for cheap flights, 600€ delayed flight compensation, instant 5G Europe eSIMs, and fixed-rate airport transfers." />
-  <meta name="theme-color" content="#052962" />
-  <link rel="icon" href="/trtt-original-logo.jpeg" />
-  
-  <!-- Tailwind CSS via CDN for instant high-speed rendering -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            brand: {
-              dark: '#052962',
-              primary: '#00A8E8',
-              accent: '#f59e0b',
-              surface: '#0f172a'
-            }
-          }
-        }
-      }
-    }
-  </script>
-  
-  <style>
-    /* Ultra-smooth responsive performance */
-    * { -webkit-tap-highlight-color: transparent; }
-    body { font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
-    .glass-nav { background: rgba(5, 41, 98, 0.96); backdrop-filter: blur(12px); }
-    .deal-card { transition: transform 0.15s ease, box-shadow 0.15s ease; }
-    .deal-card:active { transform: scale(0.98); }
-    .pulse-badge { animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
-    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.6; } }
-  </style>
-
-  <!-- Schema.org Product & Organization Rich Snippets -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "WebApplication",
-    "name": "TRTT VoyageHub SuperStore",
-    "url": "https://cocvghuj.github.io/Cocvghuj-trtt-news-bot/",
-    "applicationCategory": "TravelApplication",
-    "operatingSystem": "All",
-    "offers": {
-      "@type": "AggregateOffer",
-      "priceCurrency": "EUR",
-      "lowPrice": "5",
-      "offerCount": "21"
-    }
-  }
-  </script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101b36">
+  <meta name="trtt-vault-marker" content="787950 LOCKED">
+  <title>TRTT VoyageHub | Travel Tools & Europe Guides</title>
+  <meta name="description" content="Practical Europe travel guides and useful tools for flights, baggage, eSIMs, airport transfers and trip planning.">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="stylesheet" href="/trtt-hub.css">
 </head>
-<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col antialiased selection:bg-sky-500 selection:text-white">
-
-  <!-- Top Glass Sticky Header -->
-  <header class="glass-nav text-white sticky top-0 z-50 shadow-lg border-b border-white/10">
-    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between">
-      <div class="flex items-center gap-3">
-        <a href="/" class="flex items-center gap-2.5 group">
-          <img src="/trtt-original-logo.jpeg" alt="TRTT Logo" class="h-9 w-auto rounded-lg object-contain shadow-sm border border-white/20 group-hover:scale-105 transition-transform" />
-          <div>
-            <div class="flex items-center gap-1.5">
-              <span class="text-base font-black tracking-tight text-white leading-none">TRTT VOYAGEHUB</span>
-              <span class="bg-amber-400 text-slate-950 text-[10px] font-black px-1.5 py-0.5 rounded leading-none">STORE</span>
-            </div>
-            <span class="text-[10px] text-sky-200 font-medium tracking-wide">21 Tools • Super Fast</span>
-          </div>
-        </a>
-      </div>
-      
-      <!-- Safe 2 Menus (Blog + Store) -->
-      <div class="flex items-center gap-2 sm:gap-3">
-        <a href="https://trttnews24bd.blogspot.com" class="text-xs bg-white/10 hover:bg-white/20 text-white font-bold px-3 py-1.5 rounded-lg transition-colors flex items-center gap-1.5 border border-white/10">
-          <span>📖</span> <span class="hidden sm:inline">Read</span> Blog
-        </a>
-        <a href="#store" class="text-xs bg-amber-400 hover:bg-amber-500 text-slate-950 font-black px-3.5 py-1.5 rounded-lg transition-all shadow-md flex items-center gap-1.5">
-          <span>⚡</span> Deals Hub
-        </a>
-      </div>
-    </div>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="TRTT VoyageHub home"><span class="brand-mark">T</span><span>TRTT <b>VOYAGEHUB</b><small>NEWS · GUIDES · TRAVEL TOOLS</small></span></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav"><span aria-hidden="true">☰</span><span>Menu</span></button><nav class="main-nav" id="primary-nav" aria-label="Main navigation"><a href="#tools">Travel tools</a><a href="/blog/">News</a><a href="/travel-guide.html">Guides</a><a href="/destinations/">Destinations</a><a href="/about.html">About</a><a class="nav-cta" href="/tools/flight-search.html">Find flights ↗</a></nav>
   </header>
-
-  <!-- Hero Section: Speed & Confidence -->
-  <section class="bg-gradient-to-b from-[#052962] via-[#09357a] to-slate-900 text-white py-10 px-4">
-    <div class="max-w-4xl mx-auto text-center space-y-4">
-      <div class="inline-flex items-center gap-2 bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 text-xs font-bold px-3.5 py-1.5 rounded-full">
-        <span class="w-2 h-2 rounded-full bg-emerald-400 pulse-badge"></span>
-        <span>0.4s Instant Load • Direct Partner Store</span>
-      </div>
-
-      <h1 class="text-3xl sm:text-5xl font-black tracking-tight leading-tight">
-        Europe Travel Deals &amp; Passenger Rights Superstore
-      </h1>
-      
-      <p class="text-sm sm:text-base text-slate-300 max-w-2xl mx-auto leading-relaxed">
-        Everything a traveler needs in one place: <strong>Cheapest flights</strong>, <strong>600€ flight delay cash</strong>, <strong>instant 5G Europe eSIMs</strong>, and <strong>fixed airport rides</strong>. Zero hidden fees.
-      </p>
-
-      <!-- Quick Category Pills -->
-      <div class="flex flex-wrap justify-center gap-2 pt-2 text-xs font-bold">
-        <a href="#flights" class="bg-white/10 hover:bg-white/20 px-3.5 py-1.5 rounded-full border border-white/15 transition-colors">✈️ Flights</a>
-        <a href="#airhelp" class="bg-sky-500/20 hover:bg-sky-500/30 text-sky-200 px-3.5 py-1.5 rounded-full border border-sky-400/30 transition-colors">🛡️ 600€ Claim</a>
-        <a href="#esim" class="bg-purple-500/20 hover:bg-purple-500/30 text-purple-200 px-3.5 py-1.5 rounded-full border border-purple-400/30 transition-colors">📱 5G eSIMs</a>
-        <a href="#transfers" class="bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-200 px-3.5 py-1.5 rounded-full border border-emerald-400/30 transition-colors">🚖 Transfers</a>
-        <a href="#gear" class="bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 px-3.5 py-1.5 rounded-full border border-amber-400/30 transition-colors">🎒 Travel Gear</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- STORE ENGINE: 4 HIGH CONVERSION SECTIONS -->
-  <main id="store" class="max-w-5xl mx-auto px-4 py-8 flex-1 w-full space-y-10">
-
-    <!-- 1. FLIGHTS: AVIASALES SEARCH -->
-    <section id="flights" class="space-y-4">
-      <div class="flex items-center justify-between">
-        <div>
-          <span class="text-xs font-black uppercase tracking-wider text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded">Category 01</span>
-          <h2 class="text-2xl font-black text-slate-900 mt-1">Cheap Flight Metasearch</h2>
-        </div>
-        <span class="text-xs font-semibold text-slate-500">Scan 700+ Airlines</span>
-      </div>
-
-      <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm deal-card">
-        <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
-          <div class="space-y-2 max-w-xl">
-            <div class="flex items-center gap-2">
-              <span class="text-2xl">✈️</span>
-              <h3 class="text-lg font-black text-slate-900">Aviasales Global Ticket Search</h3>
-              <span class="bg-emerald-100 text-emerald-800 text-[10px] font-black px-2 py-0.5 rounded-full uppercase">Lowest Price Guarantee</span>
-            </div>
-            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-              Find secret layovers and codeshare discounts connecting the Middle East, Gulf (Doha, Dubai), and all European hubs (Rome, Milan, Frankfurt, London).
-            </p>
-            <div class="flex items-center gap-4 text-xs font-semibold text-slate-500 pt-1">
-              <span>✓ No booking commissions</span>
-              <span>✓ Flexible date grid</span>
-              <span>✓ Baggage fee tracker</span>
-            </div>
-          </div>
-          <a href="https://aviasales.tp.st/Fb8U9yav?marker=787950&sub_id=store_aviasales_787950" target="_blank" rel="noopener noreferrer"
-             class="shrink-0 bg-indigo-600 hover:bg-indigo-700 text-white font-black text-sm px-8 py-4 rounded-xl shadow-md text-center transition-all hover:shadow-indigo-500/25">
-            Search Flights Now &rarr;
-          </a>
-        </div>
+  <main>
+    <section class="hero"><div class="hero-inner"><div class="eyebrow">✦ YOUR EUROPE TRAVEL DESK · SANLURI, SARDINIA</div><h1>Make every journey<br><em>feel effortless.</em></h1><p class="hero-copy">Clear travel guides, practical planning tools and useful updates — helping you move through Europe with more confidence.</p><div class="hero-actions"><a class="button button-primary" href="#tools">Explore travel tools →</a><a class="button button-quiet" href="/blog/">Read latest news</a></div><div class="hero-note">PLAN WELL. TRAVEL FREELY.</div></div><div class="hero-art" aria-hidden="true"><div class="globe">✦</div></div></section>
+    <section class="trust-strip"><span>BUILT FOR REAL-WORLD TRAVEL</span><div>01 Flights</div><div>02 Connectivity</div><div>03 Baggage</div><div>04 Trip planning</div></section>
+    <section class="section" id="tools"><div class="section-heading"><div><span class="kicker">THE TRAVEL TOOLKIT</span><h2>Everything you need,<br><em>in one place.</em></h2></div><p>Start with a tool, compare your options and make the next step of your journey easier.</p></div>
+      <div class="tool-grid">
+        <a class="tool-card featured" href="/tools/flight-search.html"><span class="tool-icon">✈</span><span class="tool-tag">PLAN YOUR ROUTE</span><h3>Flight search</h3><p>Explore flight options and compare routes for your next trip.</p><span class="card-link">Search flights ↗</span></a>
+        <a class="tool-card" href="/tools/baggage-size-checker.html"><span class="tool-icon pink">▣</span><span class="tool-tag">PACK WITH CONFIDENCE</span><h3>Baggage checker</h3><p>Check cabin-bag dimensions before you head to the airport.</p><span class="card-link">Check baggage ↗</span></a>
+        <a class="tool-card" href="/tools/delay-calculator.html"><span class="tool-icon gold">◷</span><span class="tool-tag">KNOW YOUR OPTIONS</span><h3>Delay calculator</h3><p>Understand possible EU flight-delay compensation scenarios.</p><span class="card-link">Check a delay ↗</span></a>
+        <a class="tool-card" href="/flightscoutpro-itinerary.html"><span class="tool-icon violet">⌖</span><span class="tool-tag">BUILD YOUR JOURNEY</span><h3>Itinerary planner</h3><p>Organise destinations and shape a smoother travel plan.</p><span class="card-link">Plan itinerary ↗</span></a>
+        <a class="tool-card" href="/trtt-shop/esim/"><span class="tool-icon teal">◉</span><span class="tool-tag">STAY CONNECTED</span><h3>Europe eSIM guide</h3><p>Compare connectivity choices before you travel.</p><span class="card-link">Explore eSIMs ↗</span></a>
+        <a class="tool-card" href="/app.html"><span class="tool-icon blue">⌁</span><span class="tool-tag">EXPLORE THE MAP</span><h3>Travel map</h3><p>Discover useful travel locations and planning references.</p><span class="card-link">Open map ↗</span></a>
       </div>
     </section>
-
-    <!-- 2. PASSENGER RIGHTS: AIRHELP 600€ -->
-    <section id="airhelp" class="space-y-4">
-      <div class="flex items-center justify-between">
-        <div>
-          <span class="text-xs font-black uppercase tracking-wider text-sky-600 bg-sky-50 px-2 py-0.5 rounded">Category 02</span>
-          <h2 class="text-2xl font-black text-slate-900 mt-1">Flight Delay Compensation (EC 261)</h2>
-        </div>
-        <span class="text-xs font-semibold text-emerald-600 font-mono font-bold">250€ - 600€ Cash</span>
-      </div>
-
-      <div class="bg-gradient-to-br from-sky-50 to-blue-50/50 rounded-2xl border-2 border-sky-300 p-6 shadow-sm deal-card">
-        <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
-          <div class="space-y-2 max-w-xl">
-            <div class="flex items-center gap-2">
-              <span class="text-2xl">🛡️</span>
-              <h3 class="text-lg font-black text-slate-900">AirHelp Official Compensation Desk</h3>
-              <span class="bg-sky-600 text-white text-[10px] font-black px-2 py-0.5 rounded-full uppercase">No Win • No Fee</span>
-            </div>
-            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
-              Flight delayed over 3 hours or cancelled in Europe? Check your eligibility in 2 minutes. Even flights from up to <strong>3 years ago</strong> qualify for direct bank payout.
-            </p>
-            <div class="flex items-center gap-4 text-xs font-semibold text-sky-800 pt-1">
-              <span>✓ EC 261/2004 Law Enforced</span>
-              <span>✓ Over 2.3M payouts delivered</span>
-              <span>✓ Instant automated eligibility test</span>
-            </div>
-          </div>
-          <a href="https://airhelp.tp.st/3ItXS0E4?marker=787950&sub_id=store_airhelp_787950" target="_blank" rel="noopener noreferrer"
-             class="shrink-0 bg-sky-600 hover:bg-sky-700 text-white font-black text-sm px-8 py-4 rounded-xl shadow-md text-center transition-all hover:shadow-sky-500/25">
-            Check 600€ Claim &rarr;
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3. ESIM STORE: 4 VERIFIED PROVIDERS -->
-    <section id="esim" class="space-y-4">
-      <div class="flex items-center justify-between">
-        <div>
-          <span class="text-xs font-black uppercase tracking-wider text-purple-600 bg-purple-50 px-2 py-0.5 rounded">Category 03</span>
-          <h2 class="text-2xl font-black text-slate-900 mt-1">Instant 5G Europe eSIMs</h2>
-        </div>
-        <span class="text-xs font-semibold text-slate-500">Scan QR • No Roaming Traps</span>
-      </div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        
-        <!-- Airalo -->
-        <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-xs flex flex-col justify-between deal-card">
-          <div class="space-y-2">
-            <span class="text-2xl">🌐</span>
-            <h4 class="font-black text-slate-900 text-base">Airalo Eurolink</h4>
-            <p class="text-xs text-slate-500 leading-relaxed">World's #1 eSIM store. Covers 39 European countries with one profile from $5.</p>
-          </div>
-          <div class="pt-4 mt-2 border-t border-slate-100 flex items-center justify-between">
-            <span class="text-xs font-bold text-slate-700">From $5.00</span>
-            <a href="https://airalo.tp.st/ZZoQC7Mz?marker=787950&sub_id=store_airalo_787950" target="_blank" rel="noopener"
-               class="bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs px-3.5 py-1.5 rounded-lg transition-colors">
-              Get Airalo
-            </a>
-          </div>
-        </div>
-
-        <!-- Saily -->
-        <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-xs flex flex-col justify-between deal-card">
-          <div class="space-y-2">
-            <span class="text-2xl">⚡</span>
-            <h4 class="font-black text-slate-900 text-base">Saily by Nord</h4>
-            <p class="text-xs text-slate-500 leading-relaxed">Built by Nord Security. Ultra-fast 5G data with military-grade safety.</p>
-          </div>
-          <div class="pt-4 mt-2 border-t border-slate-100 flex items-center justify-between">
-            <span class="text-xs font-bold text-slate-700">From $3.99</span>
-            <a href="https://saily.tp.st/ssekmS4X?marker=787950&sub_id=store_saily_787950" target="_blank" rel="noopener"
-               class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs px-3.5 py-1.5 rounded-lg transition-colors">
-              Get Saily
-            </a>
-          </div>
-        </div>
-
-        <!-- Yesim -->
-        <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-xs flex flex-col justify-between deal-card">
-          <div class="space-y-2">
-            <span class="text-2xl">♾️</span>
-            <h4 class="font-black text-slate-900 text-base">Yesim Unlimited</h4>
-            <p class="text-xs text-slate-500 leading-relaxed">Unlimited data plans across Europe. Perfect for streamers and workers.</p>
-          </div>
-          <div class="pt-4 mt-2 border-t border-slate-100 flex items-center justify-between">
-            <span class="text-xs font-bold text-slate-700">Unlimited GB</span>
-            <a href="https://yesim.tp.st/aKxQk4dG?marker=787950&sub_id=store_yesim_787950" target="_blank" rel="noopener"
-               class="bg-purple-600 hover:bg-purple-700 text-white font-bold text-xs px-3.5 py-1.5 rounded-lg transition-colors">
-              Get Yesim
-            </a>
-          </div>
-        </div>
-
-        <!-- Drimsim -->
-        <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-xs flex flex-col justify-between deal-card">
-          <div class="space-y-2">
-            <span class="text-2xl">🌍</span>
-            <h4 class="font-black text-slate-900 text-base">Drimsim PAYG</h4>
-            <p class="text-xs text-slate-500 leading-relaxed">Pay only for the megabytes you use. Balance never expires.</p>
-          </div>
-          <div class="pt-4 mt-2 border-t border-slate-100 flex items-center justify-between">
-            <span class="text-xs font-bold text-slate-700">Pay as you go</span>
-            <a href="https://drimsim.tp.st/W5k5oD1i?marker=787950&sub_id=store_drimsim_787950" target="_blank" rel="noopener"
-               class="bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs px-3.5 py-1.5 rounded-lg transition-colors">
-              Get Drimsim
-            </a>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- 4. AIRPORT TRANSFERS & AMAZON GEAR -->
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-      
-      <!-- Kiwitaxi -->
-      <section id="transfers" class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex flex-col justify-between deal-card">
-        <div class="space-y-3">
-          <span class="text-xs font-black uppercase tracking-wider text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded">Category 04</span>
-          <div class="flex items-center gap-2">
-            <span class="text-2xl">🚖</span>
-            <h3 class="text-lg font-black text-slate-900">Kiwitaxi Airport Rides</h3>
-          </div>
-          <p class="text-xs text-slate-600 leading-relaxed">
-            Fixed-rate chauffeur transfers from Rome Fiumicino, Milan Malpensa, Paris CDG, and all European airports. Driver meets you in arrivals with a name sign.
-          </p>
-          <div class="text-xs font-semibold text-emerald-700">
-            ✓ Flight delay waiting included • No meter surprises
-          </div>
-        </div>
-        <div class="pt-6 mt-4 border-t border-slate-100">
-          <a href="https://kiwitaxi.tp.st/tIZcbMOB?marker=787950&sub_id=store_kiwitaxi_787950" target="_blank" rel="noopener"
-             class="block w-full bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs py-3 rounded-xl text-center shadow-xs transition-colors">
-            Book Fixed Airport Ride &rarr;
-          </a>
-        </div>
-      </section>
-
-      <!-- Amazon Curated Gear -->
-      <section id="gear" class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex flex-col justify-between deal-card">
-        <div class="space-y-3">
-          <span class="text-xs font-black uppercase tracking-wider text-amber-600 bg-amber-50 px-2 py-0.5 rounded">Category 05</span>
-          <div class="flex items-center gap-2">
-            <span class="text-2xl">🎒</span>
-            <h3 class="text-lg font-black text-slate-900">Amazon Flight Essentials</h3>
-          </div>
-          <p class="text-xs text-slate-600 leading-relaxed">
-            Hand-picked flight accessories tested by Qatar logistics staff: FAA airline-safe 20,000mAh power banks, universal worldwide adapters, and durable luggage.
-          </p>
-          <div class="text-xs font-semibold text-amber-800">
-            ✓ Curated for long journeys • Tag 4shg6Hn Verified
-          </div>
-        </div>
-        <div class="pt-6 mt-4 border-t border-slate-100">
-          <a href="https://amzn.to/4shg6Hn" target="_blank" rel="noopener"
-             class="block w-full bg-amber-500 hover:bg-amber-600 text-slate-950 font-black text-xs py-3 rounded-xl text-center shadow-xs transition-colors">
-            Shop Amazon Travel Gear &rarr;
-          </a>
-        </div>
-      </section>
-
-    </div>
-
-    <!-- The Trust & Founder Footnote -->
-    <div class="bg-slate-100 rounded-2xl p-6 border border-slate-200/80 text-center space-y-2">
-      <span class="text-xs font-mono font-bold text-slate-500 uppercase tracking-widest">Built with Authentic Field Experience</span>
-      <p class="text-xs text-slate-600 max-w-xl mx-auto leading-relaxed">
-        From carriage shifts in Qatar (white shirt, mask, gloves &amp; POS machine) to modern European transit corridors via Sanluri, Sardinia. Travel is not touring—it is smart planning.
-      </p>
-      <div class="pt-2 flex justify-center items-center gap-3 text-[11px] font-mono text-slate-400">
-        <span>🔒 Marker: 787950</span>
-        <span>•</span>
-        <span>Kiwitaxi: tIZcbMOB</span>
-        <span>•</span>
-        <span>Zero 404 Guaranteed</span>
-      </div>
-    </div>
-
+    <section class="news-section"><div class="section-heading news-heading"><div><span class="kicker">FROM THE NEWS DESK</span><h2>Fresh travel <em>updates.</em></h2></div><a class="text-link" href="/blog/">View all stories ↗</a></div><div class="news-list">
+<a class='news-item' href='/news/2026-11-05-34.html'><span class='news-index'>✦</span><span class='news-copy'><b>Cagliari to Rome - Cheap Flight Today 2026-11-05 - TRTT</b><small>TRTT News Desk · 2026-11-05</small></span><span class='news-arrow'>↗</span></a>
+<a class='news-item' href='/news/2026-11-03-10.html'><span class='news-index'>✦</span><span class='news-copy'><b>Cagliari to Rome - Cheap Flight Today 2026-11-03 - TRTT</b><small>TRTT News Desk · 2026-11-05</small></span><span class='news-arrow'>↗</span></a>
+<a class='news-item' href='/news/2026-11-03-11.html'><span class='news-index'>✦</span><span class='news-copy'><b>Cagliari to Rome - Cheap Flight Today 2026-11-03 - TRTT</b><small>TRTT News Desk · 2026-11-05</small></span><span class='news-arrow'>↗</span></a>
+<a class='news-item' href='/news/2026-11-03-12.html'><span class='news-index'>✦</span><span class='news-copy'><b>Cagliari to Rome - Cheap Flight Today 2026-11-03 - TRTT</b><small>TRTT News Desk · 2026-11-05</small></span><span class='news-arrow'>↗</span></a>
+<a class='news-item' href='/news/2026-11-03-13.html'><span class='news-index'>✦</span><span class='news-copy'><b>Cagliari to Rome - Cheap Flight Today 2026-11-03 - TRTT</b><small>TRTT News Desk · 2026-11-05</small></span><span class='news-arrow'>↗</span></a>
+<a class='news-item' href='/news/2026-11-03-14.html'><span class='news-index'>✦</span><span class='news-copy'><b>Cagliari to Rome - Cheap Flight Today 2026-11-03 - TRTT</b><small>TRTT News Desk · 2026-11-05</small></span><span class='news-arrow'>↗</span></a>
+<a class='news-item' href='/news/2026-11-03-15.html'><span class='news-index'>✦</span><span class='news-copy'><b>Cagliari to Rome - Cheap Flight Today 2026-11-03 - TRTT</b><small>TRTT News Desk · 2026-11-05</small></span><span class='news-arrow'>↗</span></a>
+<a class='news-item' href='/news/2026-11-03-16.html'><span class='news-index'>✦</span><span class='news-copy'><b>Cagliari to Rome - Cheap Flight Today 2026-11-03 - TRTT</b><small>TRTT News Desk · 2026-11-05</small></span><span class='news-arrow'>↗</span></a>
+<a class='news-item' href='/news/2026-11-03-17.html'><span class='news-index'>✦</span><span class='news-copy'><b>Cagliari to Rome - Cheap Flight Today 2026-11-03 - TRTT</b><small>TRTT News Desk · 2026-11-05</small></span><span class='news-arrow'>↗</span></a>
+<a class='news-item' href='/news/2026-11-03-18.html'><span class='news-index'>✦</span><span class='news-copy'><b>Cagliari to Rome - Cheap Flight Today 2026-11-03 - TRTT</b><small>TRTT News Desk · 2026-11-05</small></span><span class='news-arrow'>↗</span></a>
+    </div></section>
+    <section class="closing-cta"><div><span class="kicker">READY WHEN YOU ARE</span><h2>Your next trip starts<br><em>with a better plan.</em></h2></div><a class="button button-light" href="/travel-guide.html">Explore travel guides →</a></section>
   </main>
+  <footer class="site-footer"><a class="footer-brand" href="/">TRTT <b>VOYAGEHUB</b></a><p>Independent travel guides and practical planning tools for journeys across Europe.</p><div class="footer-links"><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="https://github.com/Cocvghuj/Cocvghuj-trtt-news-bot">GitHub</a></div><small>© 2026 TRTT VoyageHub · Marker 787950 LOCKED · Updated 2026-11-05</small><p class="footer-live-app">Live App: <a href="https://cocvghuj-trtt-news-bot.vercel.app">https://cocvghuj-trtt-news-bot.vercel.app</a> - TRTT VoyageHub - Make every journey feel effortless.</p></footer>
 
-  <!-- High-Speed Minimal Footer -->
-  <footer class="bg-slate-950 text-slate-400 text-xs py-6 px-4 border-t border-slate-800">
-    <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
-      <p>&copy; 2026-2027 TRTT VoyageHub SuperStore • In Partnership with FlightScoutPro</p>
-      <div class="flex items-center gap-4 text-xs font-medium">
-        <a href="https://trttnews24bd.blogspot.com" class="text-sky-400 hover:underline">Blog</a>
-        <a href="/about.html" class="hover:text-white">About</a>
-        <a href="/contact.html" class="hover:text-white">Contact</a>
-        <a href="/privacy.html" class="hover:text-white">Privacy</a>
-        <a href="/disclaimer.html" class="hover:text-white">Disclaimer</a>
-      </div>
-    </div>
-  </footer>
-
-</body>
-</html>
+  <script src="/roksana-vault.js"></script>
+  <script>
+    (function () {
+      var toggle = document.querySelector('.nav-toggle');
+      var nav = document.getElementById('primary-nav');
+      if (!toggle || !nav) return;
+      function closeNav() {
+        nav.classList.remove('is-open');
+        toggle.setAttribute('aria-expanded', 'false');
+      }
+      toggle.addEventListener('click', function () {
+        var open = toggle.getAttribute('aria-expanded') !== 'true';
+        toggle.setAttribute('aria-expanded', String(open));
+        nav.classList.toggle('is-open', open);
+      });
+      nav.addEventListener('click', function (event) {
+        if (event.target.closest('a')) closeNav();
+      });
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape') closeNav();
+      });
+      window.addEventListener('resize', function () {
+        if (window.innerWidth > 700) closeNav();
+      });
+    })();
+  </script>
+</body></html>

@@ -1,0 +1,12 @@
+# DISABLED - Content synchronization to GitHub markdown is disabled to eliminate merge conflicts.
+name: GitHub to Blogger Content Sync [DISABLED]
+
+on:
+  workflow_dispatch:
+
+jobs:
+  disabled_notice:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Workflow disabled notice
+        run: echo "This workflow is disabled to prevent background sync conflicts on main."

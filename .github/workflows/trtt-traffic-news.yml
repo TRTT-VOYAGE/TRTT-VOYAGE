@@ -1,0 +1,13 @@
+# DISABLED - Redundant with 'TRTT Master Servant - 3x DAILY'.
+# Disabled to completely eliminate double-posting and schedule race conditions.
+name: TRTT TRAFFIC + NEWS - 3x DAILY [DISABLED]
+
+on:
+  workflow_dispatch:
+
+jobs:
+  disabled_notice:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Workflow disabled notice
+        run: echo "This workflow is disabled because its tasks are handled by TRTT Master Servant - 3x DAILY."

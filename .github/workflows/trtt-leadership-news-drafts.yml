@@ -1,0 +1,15 @@
+# DISABLED - The legacy bilingual draft generator conflicts with the TRTT English-only public-content policy.
+name: TRTT Leadership News Drafts [DISABLED]
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  disabled_notice:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Explain why this workflow is disabled
+        run: echo "This legacy workflow generated English and Bengali drafts. TRTT public content must be English-only. Use a source-verified English-only draft workflow after owner review."

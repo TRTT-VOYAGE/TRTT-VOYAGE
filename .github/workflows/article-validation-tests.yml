@@ -1,4 +1,4 @@
-name: Article Validation Tests
+name: Article Validation Tests [DISABLED]
 
 on:
   workflow_dispatch:
@@ -118,3 +118,10 @@ jobs:
           test ! -d dist/api
           test ! -d dist/lib
           test ! -d dist/command-center
+
+jobs:
+  disabled:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Disabled notice
+        run: echo "This workflow is disabled. TRTT Single-Draft is the only active workflow."

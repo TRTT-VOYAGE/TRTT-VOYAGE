@@ -1,16 +1,18 @@
 {
-  "name": "TRTT VoyageHub - Cheap Flights 19 Euro eSIM",
-  "short_name": "TRTT VoyageHub",
-  "description": "Cheap flights from 19 Euro, eSIM and travel deals",
+  "name": "TRTT VoyageHub — Travel Tools & Guides",
+  "short_name": "TRTT Voyage",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#0f172a",
+  "theme_color": "#11152D",
+  "scope": "/",
+  "background_color": "#FFFFFF",
+  "description": "TRTT Voyage travel tools, destination guides, and useful booking resources.",
   "icons": [
     {
-      "src": "https://cocvghuj-trtt-news-bot.vercel.app/favicon.ico",
-      "sizes": "512x512",
-      "type": "image/png"
+      "src": "/trtt-voyage-logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
     }
   ]
 }

@@ -1,0 +1,16 @@
+# DISABLED - This legacy workflow cross-posted one fixed news payload to both TRTT and FlightScoutPro blogs.
+# Separate workflows and blog IDs are required by the project isolation policy.
+name: TRTT Two-Blog News Draft [DISABLED]
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  disabled_notice:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Explain isolation requirement
+        run: echo "Disabled: TRTT Voyage and FlightScoutPro must use separate draft workflows and isolated Blogger IDs."
