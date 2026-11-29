@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#11152D">
+  <title>GitHub Agentic Workflows Reach General Availability | TRTT Voyage</title>
+  <meta name="description" content="GitHub makes Agentic Workflows generally available, bringing reasoning-based automation into GitHub Actions with layered safeguards.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="GitHub Agentic Workflows Reach General Availability">
+  <meta property="og:description" content="A closer look at AI-powered repository automation, built-in safeguards and what it means for governed GitOps.">
+  <meta property="og:image" content="https://github.blog/wp-content/uploads/2026/10/605360150-74ec2653-4565-4c79-b467-a9d296725e8f.jpg?resize=2064%2C1016">
+  <meta property="og:image:alt" content="GitHub Actions workflow run showing agentic workflow stages">
+  <style>
+    :root{color-scheme:dark;--pink:#E98BAF;--piyaji:#B77991;--gold:#D6A542;--midnight:#11152D;--white:#FFFFFF;--cyan:#67E8F9}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--midnight);color:var(--white);font:16px/1.7 system-ui,-apple-system,Segoe UI,sans-serif}
+    a{color:var(--cyan);text-underline-offset:3px}
+    .wrap{width:min(900px,100% - 32px);margin:auto}
+    header{padding:26px 0;border-bottom:1px solid #B7799144}
+    .brand{font-weight:850;letter-spacing:.08em;color:var(--white);text-decoration:none}
+    .brand span{color:var(--pink)}
+    .tagline{display:block;color:#D8D8E2;font-size:.82rem;letter-spacing:.12em}
+    .eyebrow{color:var(--gold);font-size:.78rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+    main{padding:42px 0 64px}
+    h1{font-size:clamp(2rem,6vw,3.8rem);line-height:1.08;letter-spacing:-.04em;margin:.55em 0}
+    h2{color:var(--pink);font-size:1.45rem;margin-top:2rem}
+    .dek{font-size:1.18rem;color:#E6E3EC;max-width:760px}
+    .meta{color:#D0C9D5;font-size:.9rem;margin:18px 0 26px}
+    figure{margin:28px 0;border:1px solid #B7799166;border-radius:18px;overflow:hidden;background:#080B1B}
+    figure img{display:block;width:100%;height:auto}
+    figcaption{padding:10px 14px;color:#D0C9D5;font-size:.82rem}
+    article{max-width:760px}
+    .facts{border-left:3px solid var(--gold);padding:12px 18px;background:#FFFFFF09;margin:24px 0}
+    li{padding:.2rem 0}
+    .source{padding:18px;border:1px solid #B7799166;border-radius:14px;margin-top:30px}
+    footer{border-top:1px solid #B7799144;padding:22px 0 34px;color:#D0C9D5;font-size:.9rem}
+    .disclosure{color:#D0C9D5;font-size:.9rem}
+  </style>
+</head>
+<body>
+  <header><div class="wrap"><a class="brand" href="https://trttvoyage.com/">TRTT <span>VOYAGE</span></a><span class="tagline">FROM VISION TO GLOBAL BRAND · EXPLORE BEYOND. DISCOVER EVERYTHING.</span></div></header>
+  <main class="wrap">
+    <article>
+      <div class="eyebrow">AI NEWS · GITOPS · DEVELOPER TECHNOLOGY</div>
+      <h1>GitHub Agentic Workflows Reach General Availability</h1>
+      <p class="dek">GitHub is bringing reasoning-based AI automation into GitHub Actions, with built-in safeguards designed to keep agent activity within a controlled engineering workflow.</p>
+      <p class="meta">29 November 2026 · TRTT Voyage Editorial Desk · 5-minute read</p>
+      <figure>
+        <img src="https://github.blog/wp-content/uploads/2026/10/605360150-74ec2653-4565-4c79-b467-a9d296725e8f.jpg?resize=2064%2C1016" alt="GitHub Actions workflow run showing an agentic workflow progressing through activation, agent, detection and safe outputs stages" loading="lazy">
+        <figcaption>Image: GitHub's official illustration of an Agentic Workflow run. Source: GitHub Changelog.</figcaption>
+      </figure>
+
+      <p>AI-assisted software development is moving beyond code suggestions. Teams are beginning to use agents for tasks that require investigation, interpretation and structured follow-through across their repositories.</p>
+
+      <p>On 28 October 2026, GitHub announced that <strong>GitHub Agentic Workflows</strong>, an open-source project from GitHub Next, had reached general availability. The system lets developers describe repository automation in natural-language Markdown files, which are compiled into standard GitHub Actions YAML workflows.</p>
+
+      <h2>What can Agentic Workflows do?</h2>
+      <p>GitHub identifies several reasoning-based use cases, including issue triage, CI failure analysis, documentation updates and test writing. Developers can use GitHub Copilot or bring another supported coding agent to power a workflow.</p>
+      <p>The approach combines natural-language task instructions with the familiar GitHub Actions execution environment. Existing runner groups and policy constraints remain part of that environment.</p>
+
+      <h2>Security is part of the design</h2>
+      <p>GitHub describes a layered safeguard model. Agents access GitHub content through integrity-filter rules, use read-only permissions by default, and run inside a sandboxed container behind the Agent Workflow Firewall. Proposed outputs are validated through a safe-outputs process, while a dedicated threat-detection job scans proposed changes before they are applied.</p>
+      <p>These controls reduce risk, but they do not remove the need for careful configuration. Workflow authors still need to review permissions, tools, network access, generated changes and the trustworthiness of their inputs.</p>
+
+      <div class="facts">
+        <strong>Quick facts</strong>
+        <ul>
+          <li>General availability announced: 28 October 2026</li>
+          <li>Project: GitHub Agentic Workflows (gh-aw)</li>
+          <li>Platform: GitHub Actions</li>
+          <li>Availability: GitHub Free, Team and Enterprise</li>
+          <li>Default GitHub Copilot CLI engine: requires a Copilot licence</li>
+        </ul>
+      </div>
+
+      <h2>What does this mean for GitOps?</h2>
+      <p>GitOps relies on version-controlled changes, repeatable automation and reviewable delivery. Agentic workflows add a reasoning layer for work that is difficult to express as a fixed sequence of commands—for example, investigating why a CI run failed or preparing a documentation update from a code change.</p>
+      <p>They complement deterministic CI/CD rather than replacing it. Builds, tests, linting and deployments should remain reproducible, while an agent can help with investigation and proposed changes. A sensible adoption path is to begin with read-only tasks, validate outputs, and introduce narrowly scoped write permissions only when the workflow has been reviewed.</p>
+
+      <h2>Why TRTT Voyage is following this development</h2>
+      <p>TRTT Voyage is shaping its technology direction around DR-DK Sovereign AI OS, Automated GitOps and AI-Driven Workflows, and a headless AI-powered content pipeline. GitHub's announcement is relevant industry context for that direction: it demonstrates how natural-language agent tasks can be connected to an established automation platform.</p>
+      <p>Our editorial standard is to distinguish industry capability from our own implementation status. A TRTT engine or workflow will be described as operational only after its execution and test evidence have been verified. This article does not claim that any TRTT automation has been activated by this announcement.</p>
+
+      <h2>Availability and cost considerations</h2>
+      <p>GitHub says Agentic Workflows is generally available on GitHub Free, Team and Enterprise. However, the workflow framework's availability does not make every AI engine free. GitHub notes that using the default GitHub Copilot CLI engine requires a Copilot licence. Teams should evaluate model-provider terms and usage costs separately before selecting an engine.</p>
+
+      <h2>Frequently asked questions</h2>
+      <h3>Does Agentic Workflows replace GitHub Actions?</h3>
+      <p>No. It compiles natural-language workflow definitions into standard GitHub Actions YAML and runs within the Actions ecosystem.</p>
+      <h3>Can an agent write to a repository?</h3>
+      <p>GitHub describes read-only permissions as the default. Configured outputs can be validated and applied through the safe-outputs process. Repository write access should remain narrowly scoped and reviewed.</p>
+      <h3>Is the default AI engine free?</h3>
+      <p>No. GitHub states that the default GitHub Copilot CLI engine requires a Copilot licence. Other supported engine choices may have their own terms or costs.</p>
+
+      <div class="source">
+        <strong>Primary source</strong>
+        <p><a href="https://github.blog/changelog/2026-10-29-github-agentic-workflows-generally-available/" rel="noopener noreferrer">GitHub Changelog — GitHub Agentic Workflows generally available (28 October 2026)</a></p>
+        <p><a href="https://github.com/github/gh-aw" rel="noopener noreferrer">GitHub Agentic Workflows open-source repository</a></p>
+      </div>
+      <p class="disclosure">Editorial note: This is an unpublished editorial draft. It is not a live TRTT Voyage article or a statement that TRTT's own engines are operational.</p>
+    </article>
+  </main>
+  <footer><div class="wrap"><strong>TRTT VOYAGE</strong><br>From Vision to Global Brand! Explore Beyond. Discover Everything.<br><a href="https://trttvoyage.com/">trttvoyage.com</a> · ONE TEAM. ONE VISION. ONE JOURNEY.</div></footer>
+</body>
+</html>
