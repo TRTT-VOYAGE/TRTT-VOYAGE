@@ -1,8 +1,10 @@
 import json
+import io
 import os
 import tempfile
 import unittest
 from unittest import mock
+from contextlib import redirect_stdout
 
 import main
 
@@ -595,26 +597,28 @@ class DraftRecoveryTests(unittest.TestCase):
                 side_effect=["<article>first version</article>", "<article>second version</article>"],
             ),
         ):
-            first_outcomes = main.create_drafts_on_blogs(
-                "First AI title",
-                "<p>Fallback</p>",
-                meta,
-                article_data=first_article,
-                photo=photo,
-                topic=topic,
-            )
+            with redirect_stdout(io.StringIO()):
+                first_outcomes = main.create_drafts_on_blogs(
+                    "First AI title",
+                    "<p>Fallback</p>",
+                    meta,
+                    article_data=first_article,
+                    photo=photo,
+                    topic=topic,
+                )
             with mock.patch.object(main, "save_history", side_effect=OSError("disk full")):
                 with self.assertRaisesRegex(OSError, "disk full"):
                     main.record_topic_after_draft(topic, first_outcomes)
 
-            second_outcomes = main.create_drafts_on_blogs(
-                "Regenerated AI title",
-                "<p>Different fallback</p>",
-                meta,
-                article_data=second_article,
-                photo=photo,
-                topic=topic,
-            )
+            with redirect_stdout(io.StringIO()):
+                second_outcomes = main.create_drafts_on_blogs(
+                    "Regenerated AI title",
+                    "<p>Different fallback</p>",
+                    meta,
+                    article_data=second_article,
+                    photo=photo,
+                    topic=topic,
+                )
 
         self.assertEqual(first_outcomes[0]["status"], "created")
         self.assertEqual(second_outcomes[0]["status"], "already_exists")
@@ -688,16 +692,18 @@ class DraftRecoveryTests(unittest.TestCase):
                 ),
                 mock.patch.object(main, "HISTORY_FILE", history_path),
             ):
-                first = main.create_drafts_on_blogs(
-                    "First title", "<p>fallback</p>", meta,
-                    article_data={"content": "First article body"}, photo=photo, topic=topic,
-                )
+                with redirect_stdout(io.StringIO()):
+                    first = main.create_drafts_on_blogs(
+                        "First title", "<p>fallback</p>", meta,
+                        article_data={"content": "First article body"}, photo=photo, topic=topic,
+                    )
                 self.assertFalse(main.record_topic_after_draft(topic, first))
 
-                second = main.create_drafts_on_blogs(
-                    "Regenerated title", "<p>new fallback</p>", meta,
-                    article_data={"content": "Regenerated article body"}, photo=photo, topic=topic,
-                )
+                with redirect_stdout(io.StringIO()):
+                    second = main.create_drafts_on_blogs(
+                        "Regenerated title", "<p>new fallback</p>", meta,
+                        article_data={"content": "Regenerated article body"}, photo=photo, topic=topic,
+                    )
                 self.assertTrue(main.record_topic_after_draft(topic, second))
 
             self.assertEqual([item["status"] for item in first], ["created", "failed"])
@@ -740,10 +746,11 @@ class DraftWorkflowFailClosedTests(unittest.TestCase):
         }
         with (
             mock.patch.object(main, "load_history", return_value=[]),
-            mock.patch.object(main, "fetch_unsplash_photo", return_value={"url": "https://example.com/image.jpg", "author": "Test", "alt": "Test"}),
+            mock.patch.object(main, "fetch_unsplash_photo", return_value={"url": "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=800&h=600&fit=crop&q=80", "author": "Test", "alt": "Test"}),
             mock.patch.object(main, "generate_article_with_metadata", return_value=article_data),
             mock.patch.object(main, "build_enterprise_html", return_value="<p>HTML</p>"),
             mock.patch.object(main, "create_drafts_on_blogs", return_value=[]),
+            mock.patch.object(main, "record_topic_after_draft", return_value=False) as record,
             mock.patch.object(main, "save_history") as save_history,
         ):
             with self.assertRaisesRegex(RuntimeError, "Draft workflow incomplete"):
@@ -753,7 +760,7 @@ class DraftWorkflowFailClosedTests(unittest.TestCase):
     def test_missing_generated_article_raises_instead_of_successful_skip(self):
         with (
             mock.patch.object(main, "load_history", return_value=[]),
-            mock.patch.object(main, "fetch_unsplash_photo", return_value={"url": "https://example.com/image.jpg", "author": "Test", "alt": "Test"}),
+            mock.patch.object(main, "fetch_unsplash_photo", return_value={"url": "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=800&h=600&fit=crop&q=80", "author": "Test", "alt": "Test"}),
             mock.patch.object(main, "generate_article_with_metadata", return_value=None),
         ):
             with self.assertRaisesRegex(RuntimeError, "Article generation returned no validated content"):

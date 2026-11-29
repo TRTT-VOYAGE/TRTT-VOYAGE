@@ -1,12 +1,10 @@
 (function () {
   "use strict";
 
-  var MENU_ID = "trtt-final-menu";
-  var STYLE_ID = "trtt-final-menu-styles";
-  var scriptUrl = document.currentScript && document.currentScript.src
-    ? document.currentScript.src
-    : "https://cocvghuj-trtt-news-bot.vercel.app/trtt-blog-menu.js";
-  var configUrl = new URL("blog-control.json", scriptUrl).href;
+  var script = document.currentScript;
+  var configUrl = script && script.src
+    ? new URL("blog-control.json", script.src).href
+    : "https://cocvghuj-trtt-news-bot.vercel.app/blog-control.json";
 
   function hideLegacyLeftMenu() {
     var candidates = document.querySelectorAll("nav, [id*='menu' i], [class*='menu' i], [id*='nav' i], [class*='nav' i]");
@@ -89,87 +87,41 @@
     brand.textContent = typeof config.brand === "string" ? config.brand : "TRTT VOYAGE";
     bar.appendChild(brand);
 
-    var toggle = document.createElement("button");
-    toggle.className = "trtt-ham";
-    toggle.type = "button";
-    toggle.textContent = "☰";
-    toggle.setAttribute("aria-label", "Open menu");
-    toggle.setAttribute("aria-expanded", "false");
-    toggle.setAttribute("aria-controls", "trtt-main-links");
-    bar.appendChild(toggle);
+    var navs = document.querySelectorAll("#main-menu-nav");
+    if (!navs || !navs.length) return;
 
-    var list = document.createElement("ul");
-    list.className = "trtt-links";
-    list.id = "trtt-main-links";
-    links.forEach(function (item) {
-      if (!item || typeof item.label !== "string") return;
-      var href = safeUrl(item.url);
-      if (!href) return;
-      var li = document.createElement("li");
-      var anchor = document.createElement("a");
-      anchor.href = href;
-      anchor.textContent = item.label;
-      li.appendChild(anchor);
-      list.appendChild(li);
-    });
-    bar.appendChild(list);
-    menu.appendChild(bar);
-    document.body.insertBefore(menu, document.body.firstChild);
-    loadRoksanaVault();
-    hideLegacyLeftMenu();
+    // Prepare every item before changing either menu. On failure, preserve the
+    // current Blogger menu rather than leaving a partially rendered navigation.
+    var preparedItems = config.menu.map(createMenuItem);
 
-    function closeMenu() {
-      menu.classList.remove("open");
-      toggle.setAttribute("aria-expanded", "false");
-      toggle.setAttribute("aria-label", "Open menu");
-    }
-    toggle.addEventListener("click", function () {
-      var expanded = toggle.getAttribute("aria-expanded") === "true";
-      toggle.setAttribute("aria-expanded", String(!expanded));
-      toggle.setAttribute("aria-label", expanded ? "Open menu" : "Close menu");
-      menu.classList.toggle("open", !expanded);
+    Array.prototype.forEach.call(navs, function (nav) {
+      while (nav.firstChild) nav.removeChild(nav.firstChild);
+      preparedItems.forEach(function (item) {
+        nav.appendChild(item.cloneNode(true));
+      });
     });
-    list.querySelectorAll("a").forEach(function (link) {
-      link.addEventListener("click", closeMenu);
-    });
-    document.addEventListener("keydown", function (event) {
-      if (event.key === "Escape") closeMenu();
-    });
-    document.addEventListener("click", function (event) {
-      if (!menu.contains(event.target)) closeMenu();
-    });
-    if (window.MutationObserver) {
-      var observer = new MutationObserver(hideLegacyLeftMenu);
-      observer.observe(document.body, { childList: true, subtree: true });
-    }
   }
 
-  function loadRoksanaVault() {
-    if (document.getElementById("roksana-vault-loader")) return;
-    var script = document.createElement("script");
-    script.id = "roksana-vault-loader";
-    script.async = true;
-    script.src = new URL("roksana-vault.js", scriptUrl).href;
-    script.onerror = function () {
-      if (window.console && console.warn) console.warn("Roksana Vault could not be loaded; check public asset access.");
-    };
-    document.head.appendChild(script);
-  }
-
-  function start() {
-    if (!document.body) return;
-    fetch(configUrl, { cache: "no-store" })
+  function loadMenu() {
+    fetch(configUrl, {
+      method: "GET",
+      mode: "cors",
+      credentials: "omit",
+      cache: "no-store"
+    })
       .then(function (response) {
-        if (!response.ok) throw new Error("Menu config unavailable");
+        if (!response.ok) throw new Error("Menu configuration request failed.");
         return response.json();
       })
-      .then(installMenu)
-      .catch(function () { installMenu(null); });
+      .then(renderMenu)
+      .catch(function () {
+        // Fail closed: keep the Blogger-provided navigation intact.
+      });
   }
 
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", start, { once: true });
+    document.addEventListener("DOMContentLoaded", loadMenu, { once: true });
   } else {
-    start();
+    loadMenu();
   }
 }());

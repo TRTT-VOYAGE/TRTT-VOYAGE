@@ -1,0 +1,11 @@
+name: TRTT Auto Google Index [DISABLED]
+
+on:
+  workflow_dispatch:
+
+jobs:
+  disabled:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Disabled notice
+        run: echo "This workflow is disabled. TRTT Single-Draft is the only active workflow."
