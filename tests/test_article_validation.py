@@ -1,6 +1,10 @@
 import json
+import io
+import os
+import tempfile
 import unittest
 from unittest import mock
+from contextlib import redirect_stdout
 
 import main
 
@@ -231,6 +235,32 @@ class DraftHistoryTests(unittest.TestCase):
         self.assertTrue(recorded)
         save.assert_called_once_with(main.topic_history_key("A topic"))
 
+    def test_save_history_is_atomic_and_idempotent(self):
+        with tempfile.TemporaryDirectory() as directory:
+            history_path = os.path.join(directory, "drafted_history.txt")
+            with open(history_path, "w", encoding="utf-8") as handle:
+                handle.write("legacy-entry\n")
+            with mock.patch.object(main, "HISTORY_FILE", history_path):
+                self.assertTrue(main.save_history("topic-one"))
+                self.assertFalse(main.save_history("topic-one"))
+            with open(history_path, "r", encoding="utf-8") as handle:
+                self.assertEqual(handle.read(), "legacy-entry\ntopic-one\n")
+
+    def test_history_replace_failure_preserves_original_file_and_cleans_temp(self):
+        with tempfile.TemporaryDirectory() as directory:
+            history_path = os.path.join(directory, "drafted_history.txt")
+            with open(history_path, "w", encoding="utf-8") as handle:
+                handle.write("legacy-entry\n")
+            with (
+                mock.patch.object(main, "HISTORY_FILE", history_path),
+                mock.patch.object(main.os, "replace", side_effect=OSError("disk full")),
+            ):
+                with self.assertRaisesRegex(OSError, "disk full"):
+                    main.save_history("topic-one")
+            with open(history_path, "r", encoding="utf-8") as handle:
+                self.assertEqual(handle.read(), "legacy-entry\n")
+            self.assertEqual(os.listdir(directory), ["drafted_history.txt"])
+
     def test_existing_duplicate_counts_as_confirmed_blog_coverage(self):
         outcomes = [
             {"blog_name": "Main", "post_id": "123", "status": "created"},
@@ -351,6 +381,32 @@ class DuplicatePaginationTests(unittest.TestCase):
             self.posts_api = DuplicatePaginationTests.FakePosts(responses)
         def posts(self):
             return self.posts_api
+
+    def test_topic_marker_matches_same_topic_after_title_and_body_change(self):
+        topic_key = main.topic_history_key("The same topic")
+        marker = main.topic_draft_marker(topic_key)
+        service = self.FakeService([
+            {"items": [{"id": "marked-draft", "title": "Old AI title", "content": "<article>old body</article>" + marker}]},
+        ])
+        duplicate = main.find_duplicate_post(
+            service,
+            "blog-1",
+            "New AI title",
+            "completely regenerated body",
+            topic_key=topic_key,
+        )
+        self.assertEqual(duplicate["id"], "marked-draft")
+
+    def test_topic_marker_does_not_match_a_different_topic(self):
+        stored_key = main.topic_history_key("First topic")
+        other_key = main.topic_history_key("Second topic")
+        service = self.FakeService([
+            {"items": [{"id": "marked-draft", "title": "Old AI title", "content": main.topic_draft_marker(stored_key)}]},
+        ])
+        duplicate = main.find_duplicate_post(
+            service, "blog-1", "New AI title", "different body", topic_key=other_key
+        )
+        self.assertIsNone(duplicate)
 
     def test_duplicate_found_on_second_page(self):
         service = self.FakeService([
@@ -481,6 +537,185 @@ class DuplicatePaginationTests(unittest.TestCase):
         self.assertEqual(duplicate["id"], "mixed-body")
 
 
+class DraftRecoveryTests(unittest.TestCase):
+    class FakeRequest:
+        def __init__(self, response):
+            self.response = response
+
+        def execute(self):
+            return self.response
+
+    class FakePosts:
+        def __init__(self):
+            self.items = []
+            self.insert_calls = []
+            self.list_calls = []
+
+        def list(self, **kwargs):
+            self.list_calls.append(kwargs)
+            return DraftRecoveryTests.FakeRequest({"items": list(self.items)})
+
+        def insert(self, blogId, body, isDraft):
+            self.insert_calls.append({"blogId": blogId, "body": body, "isDraft": isDraft})
+            post = {
+                "id": "draft-" + str(len(self.insert_calls)),
+                "title": body["title"],
+                "content": body["content"],
+            }
+            self.items.append(post)
+            return DraftRecoveryTests.FakeRequest(post)
+
+    class FakeService:
+        def __init__(self):
+            self.posts_api = DraftRecoveryTests.FakePosts()
+
+        def posts(self):
+            return self.posts_api
+
+    def test_history_write_failure_reuses_existing_draft_after_regeneration(self):
+        service = self.FakeService()
+        topic = "A topic that must not create a second draft"
+        photo = {"url": "https://example.test/photo.jpg"}
+        meta = {"labels": ["Travel"]}
+        first_article = {"content": "First generated article body"}
+        second_article = {"content": "A completely different regenerated article body"}
+
+        with (
+            mock.patch.object(main, "BLOGGER_CLIENT_ID", "client"),
+            mock.patch.object(main, "BLOGGER_CLIENT_SECRET", "secret"),
+            mock.patch.object(main, "BLOGGER_REFRESH_TOKEN", "refresh"),
+            mock.patch.object(main, "BLOGGER_BLOG_ID", "blog-1"),
+            mock.patch.object(main, "FLIGHTSCOUTPRO_BLOG_ID", None),
+            mock.patch.object(main, "PARTNER_BLOG_IDS", ""),
+            mock.patch.object(main.os.path, "exists", return_value=False),
+            mock.patch.object(main, "Credentials", return_value=object()),
+            mock.patch.object(main, "build", return_value=service),
+            mock.patch.object(main, "get_blog_profile", return_value={"author_location": "Europe"}),
+            mock.patch.object(
+                main,
+                "build_enterprise_html",
+                side_effect=["<article>first version</article>", "<article>second version</article>"],
+            ),
+        ):
+            with redirect_stdout(io.StringIO()):
+                first_outcomes = main.create_drafts_on_blogs(
+                    "First AI title",
+                    "<p>Fallback</p>",
+                    meta,
+                    article_data=first_article,
+                    photo=photo,
+                    topic=topic,
+                )
+            with mock.patch.object(main, "save_history", side_effect=OSError("disk full")):
+                with self.assertRaisesRegex(OSError, "disk full"):
+                    main.record_topic_after_draft(topic, first_outcomes)
+
+            with redirect_stdout(io.StringIO()):
+                second_outcomes = main.create_drafts_on_blogs(
+                    "Regenerated AI title",
+                    "<p>Different fallback</p>",
+                    meta,
+                    article_data=second_article,
+                    photo=photo,
+                    topic=topic,
+                )
+
+        self.assertEqual(first_outcomes[0]["status"], "created")
+        self.assertEqual(second_outcomes[0]["status"], "already_exists")
+        self.assertEqual(second_outcomes[0]["post_id"], "draft-1")
+        self.assertEqual(len(service.posts_api.insert_calls), 1)
+        self.assertTrue(service.posts_api.insert_calls[0]["isDraft"])
+        self.assertIn(
+            main.topic_draft_marker(main.topic_history_key(topic)),
+            service.posts_api.items[0]["content"],
+        )
+
+
+    def test_partial_multi_blog_failure_recovers_without_duplicate_on_successful_blog(self):
+        class PerBlogPosts:
+            def __init__(self):
+                self.items = {}
+                self.insert_attempts = []
+                self.fail_partner_once = True
+
+            def list(self, **kwargs):
+                return DraftRecoveryTests.FakeRequest({
+                    "items": list(self.items.get(kwargs["blogId"], []))
+                })
+
+            def insert(self, blogId, body, isDraft):
+                self.insert_attempts.append(blogId)
+                if blogId == "blog-2" and self.fail_partner_once:
+                    self.fail_partner_once = False
+                    raise OSError("temporary partner API outage")
+                post = {
+                    "id": blogId + "-draft-" + str(len(self.items.get(blogId, [])) + 1),
+                    "title": body["title"],
+                    "content": body["content"],
+                }
+                self.items.setdefault(blogId, []).append(post)
+                return DraftRecoveryTests.FakeRequest(post)
+
+        class PerBlogService:
+            def __init__(self):
+                self.posts_api = PerBlogPosts()
+
+            def posts(self):
+                return self.posts_api
+
+        service = PerBlogService()
+        topic = "Partial multi-blog recovery topic"
+        photo = {"url": "https://example.test/photo.jpg"}
+        meta = {"labels": ["Travel"]}
+
+        with tempfile.TemporaryDirectory() as directory:
+            history_path = os.path.join(directory, "drafted_history.txt")
+            with (
+                mock.patch.object(main, "BLOGGER_CLIENT_ID", "client"),
+                mock.patch.object(main, "BLOGGER_CLIENT_SECRET", "secret"),
+                mock.patch.object(main, "BLOGGER_REFRESH_TOKEN", "refresh"),
+                mock.patch.object(main, "BLOGGER_BLOG_ID", "blog-1"),
+                mock.patch.object(main, "FLIGHTSCOUTPRO_BLOG_ID", "blog-2"),
+                mock.patch.object(main, "PARTNER_BLOG_IDS", ""),
+                mock.patch.object(main.os.path, "exists", return_value=False),
+                mock.patch.object(main, "Credentials", return_value=object()),
+                mock.patch.object(main, "build", return_value=service),
+                mock.patch.object(main, "get_blog_profile", return_value={"author_location": "Europe"}),
+                mock.patch.object(
+                    main, "build_enterprise_html",
+                    side_effect=[
+                        "<article>main first</article>",
+                        "<article>partner first</article>",
+                        "<article>main regenerated</article>",
+                        "<article>partner regenerated</article>",
+                    ],
+                ),
+                mock.patch.object(main, "HISTORY_FILE", history_path),
+            ):
+                with redirect_stdout(io.StringIO()):
+                    first = main.create_drafts_on_blogs(
+                        "First title", "<p>fallback</p>", meta,
+                        article_data={"content": "First article body"}, photo=photo, topic=topic,
+                    )
+                self.assertFalse(main.record_topic_after_draft(topic, first))
+
+                with redirect_stdout(io.StringIO()):
+                    second = main.create_drafts_on_blogs(
+                        "Regenerated title", "<p>new fallback</p>", meta,
+                        article_data={"content": "Regenerated article body"}, photo=photo, topic=topic,
+                    )
+                self.assertTrue(main.record_topic_after_draft(topic, second))
+
+            self.assertEqual([item["status"] for item in first], ["created", "failed"])
+            self.assertEqual([item["status"] for item in second], ["already_exists", "created"])
+            self.assertEqual(second[0]["post_id"], "blog-1-draft-1")
+            self.assertEqual(len(service.posts_api.items["blog-1"]), 1)
+            self.assertEqual(len(service.posts_api.items["blog-2"]), 1)
+            self.assertEqual(service.posts_api.insert_attempts, ["blog-1", "blog-2", "blog-2"])
+            with open(history_path, "r", encoding="utf-8") as handle:
+                self.assertEqual(handle.read(), main.topic_history_key(topic) + "\n")
+
+
 class DraftWorkflowFailClosedTests(unittest.TestCase):
     def test_missing_blogger_oauth_credentials_raise_instead_of_successful_skip(self):
         with (
@@ -511,20 +746,21 @@ class DraftWorkflowFailClosedTests(unittest.TestCase):
         }
         with (
             mock.patch.object(main, "load_history", return_value=[]),
-            mock.patch.object(main, "fetch_unsplash_photo", return_value={"url": "https://example.com/image.jpg", "author": "Test", "alt": "Test"}),
+            mock.patch.object(main, "fetch_unsplash_photo", return_value={"url": "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=800&h=600&fit=crop&q=80", "author": "Test", "alt": "Test"}),
             mock.patch.object(main, "generate_article_with_metadata", return_value=article_data),
             mock.patch.object(main, "build_enterprise_html", return_value="<p>HTML</p>"),
             mock.patch.object(main, "create_drafts_on_blogs", return_value=[]),
             mock.patch.object(main, "record_topic_after_draft", return_value=False) as record,
+            mock.patch.object(main, "save_history") as save_history,
         ):
             with self.assertRaisesRegex(RuntimeError, "Draft workflow incomplete"):
                 main.main()
-        record.assert_called_once_with(main.TOPIC_POOL[0]["topic"], [])
+        save_history.assert_not_called()
 
     def test_missing_generated_article_raises_instead_of_successful_skip(self):
         with (
             mock.patch.object(main, "load_history", return_value=[]),
-            mock.patch.object(main, "fetch_unsplash_photo", return_value={"url": "https://example.com/image.jpg", "author": "Test", "alt": "Test"}),
+            mock.patch.object(main, "fetch_unsplash_photo", return_value={"url": "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=800&h=600&fit=crop&q=80", "author": "Test", "alt": "Test"}),
             mock.patch.object(main, "generate_article_with_metadata", return_value=None),
         ):
             with self.assertRaisesRegex(RuntimeError, "Article generation returned no validated content"):

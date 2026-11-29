@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="MCP connects AI agents to tools and live data, while Agent Skills provide reusable procedural knowledge. Google's November interview explains why open standards matter for agentic software.">
+<title>Open Standards Are Becoming the Operating Layer for AI Agents | TRTT Voyage</title>
+<style>
+:root{color-scheme:dark;--midnight:#11152D;--pink:#E98BAF;--piyaji:#B77991;--gold:#D6A542;--white:#fff;--cyan:#67E8F9}
+*{box-sizing:border-box}body{margin:0;background:#080b16;color:#f5f4f2;font:17px/1.72 Georgia,serif}
+a{color:var(--cyan);text-decoration-thickness:1px;text-underline-offset:3px}
+.shell{max-width:980px;margin:auto;padding:28px 22px 72px}
+.brand{border:1px solid #d6a54255;border-radius:20px;overflow:hidden;background:var(--midnight)}
+.brand img{display:block;width:100%;height:auto}
+.kicker{margin:30px 0 8px;color:var(--pink);font:700 12px/1.4 Arial,sans-serif;letter-spacing:3px;text-transform:uppercase}
+h1{font:800 clamp(34px,6vw,62px)/1.04 Arial,sans-serif;letter-spacing:-1.8px;margin:12px 0 18px;color:var(--white)}
+h1 span{color:var(--gold)}
+.deck{font:21px/1.5 Arial,sans-serif;color:#d9e3ec;max-width:800px}
+.meta{font:13px Arial,sans-serif;color:#b8c0ce;margin:22px 0 30px}
+.rule{height:1px;background:linear-gradient(90deg,var(--pink),var(--gold),var(--cyan));border:0;margin:30px 0}
+h2{font:700 27px/1.2 Arial,sans-serif;color:var(--gold);margin:38px 0 12px}
+h3{font:700 19px Arial,sans-serif;color:var(--cyan)}
+p{margin:14px 0}
+.quick{padding:20px 24px;border-left:4px solid var(--gold);background:#171c32;border-radius:0 12px 12px 0}
+.quick strong{color:var(--pink)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:22px 0}
+.tile{padding:18px;border:1px solid #67e8f944;border-radius:14px;background:#11182b}
+.tile b{display:block;color:var(--cyan);font:700 15px Arial,sans-serif;margin-bottom:7px}
+.note{font:14px/1.6 Arial,sans-serif;color:#c5ccda}
+.sources li{margin:12px 0}
+footer{margin-top:42px;padding-top:22px;border-top:1px solid #d6a54266;color:#bbc2d0;font:13px/1.6 Arial,sans-serif}
+@media(max-width:640px){.shell{padding:14px 14px 48px}.grid{grid-template-columns:1fr}body{font-size:16px}.deck{font-size:18px}}
+</style>
+</head>
+<body>
+<main class="shell">
+<div class="brand"><img src="../../assets/brand/the-ashes-fall-king-master.svg" alt="TRTT Voyage — The Ashes Fall King master eagle identity"></div>
+<div class="kicker">AI • Open Source • Developer Infrastructure</div>
+<h1>AI Agents Need More Than Models. <span>They Need Open Standards.</span></h1>
+<p class="deck">MCP gives agents a shared way to connect with tools and live data. Agent Skills give them reusable instructions for doing work consistently. A November interview on Google's Open Source Blog explains why the two standards are increasingly being developed side by side.</p>
+<div class="meta">TRTT VOYAGE NEWS DESK · 29 NOVEMBER 2026 · VERIFIED SOURCE-BASED EXPLAINER</div>
+<div class="quick">
+<strong>Quick Facts</strong>
+<ul>
+<li>Google's Open Source Blog published the interview on 11 November 2026.</li>
+<li>The article describes MCP as the connection layer for tools and data, and Agent Skills as the procedural-knowledge layer.</li>
+<li>Google says Agent Skills was donated to the Linux Foundation's Agentic AI Foundation (AAIF) alongside MCP.</li>
+<li>The stated goal is more portable agent capabilities and less vendor-specific fragmentation—not a guarantee that every agent or tool is automatically compatible.</li>
+</ul>
+</div>
+<h2>Why this matters now</h2>
+<p>An AI model can reason, but useful software agents also need access to information and a reliable way to perform bounded actions. When every product builds a separate connector and instruction format, developers face repeated integration work and organisations risk becoming tied to one vendor's ecosystem.</p>
+<p>In an interview published by Google's Open Source Blog, Kurtis Van Gent of Google Cloud and Daryl Ducharme of Google's Open Source Programs Office describe two complementary building blocks: the Model Context Protocol (MCP) and Agent Skills. The interview says Anthropic donated the Agent Skills specification to the Linux Foundation's Agentic AI Foundation, where it is being co-maintained with participation from Google, Anthropic, OpenAI and the wider ecosystem.</p>
+<h2>Two standards, two different jobs</h2>
+<div class="grid">
+<div class="tile"><b>MCP — Connect</b><p>MCP standardises how an agent discovers and invokes tools or connects to live data sources. Think of it as the interface between an agent and the systems it is allowed to use.</p></div>
+<div class="tile"><b>Agent Skills — Guide</b><p>Agent Skills package procedural knowledge: instructions, reference material and scripts that teach an agent how to complete a particular kind of task.</p></div>
+</div>
+<p>The Google interview describes the two as complementary rather than competing. MCP makes tools accessible; Skills provide task-specific operating knowledge. Together, they can help teams distribute a repeatable workflow without embedding every instruction into one enormous prompt.</p>
+<h2>The practical idea: progressive disclosure</h2>
+<p>One challenge highlighted in the interview is “tool bloat”: as agents gain access to many MCP servers, loading every tool description and every instruction into the context window can become inefficient. Agent Skills address this with progressive disclosure. An agent can start with a short skill description and load the full instructions, references or scripts only when a task requires them.</p>
+<p>Google's interview also describes an example from its database work: MCP provides a list of safe database actions, while bundled Skills provide the steps for tasks such as provisioning an instance or configuring database authentication. This is an example reported by Google, not a claim that every database integration works this way today.</p>
+<h2>Where GitHub's agentic workflows fit</h2>
+<p>There is a related development in repository automation. GitHub announced general availability of GitHub Agentic Workflows on 28 October 2026. GitHub says teams can describe reasoning-based repository tasks in Markdown; the tooling compiles those definitions into standard GitHub Actions workflows. Its examples include issue triage, CI failure analysis, documentation updates and test writing.</p>
+<p>GitHub also documents safeguards: agents are read-only by default, run in a sandboxed container behind the Agent Workflow Firewall, and proposed outputs pass through validation and threat-detection steps. Using the default GitHub Copilot CLI engine requires a Copilot licence, so general availability should not be confused with every execution path being free.</p>
+<h2>What developers should take away</h2>
+<ul>
+<li><strong>Prefer portable interfaces:</strong> evaluate whether integrations can work across more than one agent or vendor.</li>
+<li><strong>Separate access from instructions:</strong> keep tool permissions distinct from the procedures that explain how to use those tools.</li>
+<li><strong>Load context deliberately:</strong> expose only the skills and tools needed for the current task.</li>
+<li><strong>Keep permissions narrow:</strong> start read-only, validate proposed changes and require human review for consequential actions.</li>
+<li><strong>Verify compatibility:</strong> an open standard improves the possibility of interoperability; it does not remove implementation differences or security responsibilities.</li>
+</ul>
+<h2>TRTT Voyage perspective</h2>
+<p>For TRTT Voyage, the useful lesson is architectural: a dependable AI-driven workflow should keep its instructions, tool access, validation and human approval boundaries explicit. Our own repository work follows a review-first approach: changes are proposed on feature branches and submitted as pull requests; a merged PR is not the same thing as a live deployment or publication.</p>
+<p>That distinction matters. A workflow is not “automated” merely because an agent can describe it. Each integration must be tested, its permissions understood, and its result verified before it is treated as operational.</p>
+<h2>FAQ</h2>
+<h3>Are MCP and Agent Skills the same thing?</h3>
+<p>No. MCP is for connecting agents to tools and data. Agent Skills provide procedural instructions and supporting resources for carrying out tasks.</p>
+<h3>Does adopting an open standard guarantee vendor independence?</h3>
+<p>No. Open standards can improve portability and shared governance, but real interoperability still depends on implementation quality, supported features, permissions and version compatibility.</p>
+<h3>Does GitHub Agentic Workflows automatically deploy code?</h3>
+<p>Not by default. GitHub describes read-only agent access by default and validation of proposed outputs. Actual write or deployment behavior depends on workflow configuration, permissions and repository policy.</p>
+<h3>Is every GitHub Agentic Workflows setup free?</h3>
+<p>GitHub says the feature is generally available on GitHub Free, Team and Enterprise. Its default GitHub Copilot CLI engine requires a Copilot licence; check the current documentation for the exact engine and usage requirements.</p>
+<hr class="rule">
+<h2>Sources</h2>
+<ol class="sources">
+<li><a href="https://opensource.googleblog.com/2026/11/scaling-ai-agents-open-standards-mcp-aaif.html">Google Open Source Blog — “Scaling AI agents with open standards: Kurtis Van Gent on MCP and Agent Skills joining the AAIF” (11 November 2026)</a></li>
+<li><a href="https://modelcontextprotocol.io/">Model Context Protocol — official specification and documentation</a></li>
+<li><a href="https://agentskills.io/">Agent Skills — official specification site</a></li>
+<li><a href="https://aaif.io/">Linux Foundation Agentic AI Foundation</a></li>
+<li><a href="https://github.blog/changelog/2026-10-28-github-agentic-workflows-generally-available/">GitHub Changelog — “GitHub Agentic Workflows generally available” (28 October 2026)</a></li>
+</ol>
+<footer>
+<strong>TRTT VOYAGE</strong> — From Vision to Global Brand! Explore Beyond. Discover Everything.<br>
+ONE TEAM. ONE VISION. ONE JOURNEY.<br>
+Editorial status: unpublished draft for review. Sources are linked for reader verification. No claim is made that every described capability is enabled in TRTT systems.
+</footer>
+</main>
+</body>
+</html>

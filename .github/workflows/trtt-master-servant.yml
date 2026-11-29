@@ -1,0 +1,13 @@
+# DISABLED - Replaced by the single-draft queue pipeline.
+# Kept for history; do not re-enable alongside the replacement workflow.
+name: TRTT Master Servant - 3x DAILY [DISABLED]
+
+on:
+  workflow_dispatch:
+
+jobs:
+  disabled_notice:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Workflow disabled notice
+        run: echo "Disabled to prevent duplicate multi-blog drafts. Use the single-draft queue workflow only."
