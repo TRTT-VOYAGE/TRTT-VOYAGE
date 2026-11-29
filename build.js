@@ -24,7 +24,7 @@ const PUBLIC_TEXT_FILES = new Set([
 const PRIVATE_FILES = new Set(['build.js', 'roksana-vault.js', 'trtt-auto-sync.js', 'trtt-loader.js', 'trtt-original-logo.jpeg', 'site.css']);
 const PRIVATE_PATHS = new Set(['blog/index.html']);
 const IGNORED_DIRECTORIES = new Set([
-  '.git', '.github', 'api', 'dist', 'node_modules',
+  '.git', '.github', 'api', 'dist', 'node_modules', 'editorial-drafts',
   'tests', '__pycache__', '.venv', 'venv',
   'logs', 'private', 'data'
 ]);
