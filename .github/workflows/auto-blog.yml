@@ -1,0 +1,18 @@
+# DISABLED - Legacy placeholder only; it did not create a verified Blogger post.
+name: TRTT Auto Blog - Legacy Placeholder [DISABLED]
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  disabled_notice:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Disabled notice
+        run: |
+          echo "This legacy placeholder workflow is disabled."
+          echo "It must not create fake post files or send unverified Telegram announcements."
+          echo "Use the reviewed Blogger DRAFT workflow for source-verified articles."
