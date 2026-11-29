@@ -20,6 +20,9 @@ const PRIVATE_FILES = new Set(['build.js']);
 const IGNORED_DIRECTORIES = new Set([
   '.git', '.github', 'dist', 'node_modules', 'tests', 'api', 'lib',
   'command-center', '__pycache__', '.venv', 'venv', 'logs', 'private', 'data'
+const IGNORED_DIRECTORIES = new Set([
+  '.git', '.github', 'dist', 'node_modules', 'tests', 'api', 'lib',
+  'command-center', '__pycache__', '.venv', 'venv', 'logs', 'private', 'data'
 const PUBLIC_JSON_FILES = new Set([
   'affiliate-services.json',
   'manifest.json',
