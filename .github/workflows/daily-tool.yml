@@ -1,0 +1,18 @@
+# DISABLED - The former workflow did not build a working tool and attempted a direct push.
+name: TRTT Daily Tool Builder - Legacy Placeholder [DISABLED]
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  disabled_notice:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Disabled notice
+        run: |
+          echo "This legacy placeholder did not build a working tool."
+          echo "No scheduled commits or direct pushes to main are allowed."
+          echo "New tools must be built, tested, and proposed through a feature-branch pull request."

@@ -1,0 +1,18 @@
+# DISABLED - This manual cleaner could disable unrelated GitHub Actions workflows.
+name: TRTT AUTO CLEANER - Jangal Porishkar [DISABLED]
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  disabled_notice:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Disabled notice
+        run: |
+          echo "This legacy workflow is disabled."
+          echo "It must not use a personal token to disable other repository workflows."
+          echo "Workflow inventory and changes require an owner-reviewed feature-branch PR."

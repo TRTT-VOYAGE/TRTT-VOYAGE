@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">TRTT Voyage — The Ashes Fall King</title>
+  <desc id="desc">Original vector master artwork featuring a commanding eagle with wings spread above a volcanic ash landscape, with DR-DK Sovereign AI OS branding.</desc>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#070B16"/><stop offset=".52" stop-color="#11152D"/><stop offset="1" stop-color="#090D1B"/></linearGradient>
+    <radialGradient id="halo"><stop stop-color="#B77991" stop-opacity=".38"/><stop offset=".48" stop-color="#67E8F9" stop-opacity=".08"/><stop offset="1" stop-color="#11152D" stop-opacity="0"/></radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FFF0A6"/><stop offset=".38" stop-color="#D6A542"/><stop offset="1" stop-color="#8B5C20"/></linearGradient>
+    <linearGradient id="feather" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#77727A"/><stop offset=".24" stop-color="#292A35"/><stop offset=".72" stop-color="#090D18"/><stop offset="1" stop-color="#B77991" stop-opacity=".55"/></linearGradient>
+    <linearGradient id="body" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#77717A"/><stop offset=".28" stop-color="#292832"/><stop offset=".7" stop-color="#0B101C"/><stop offset="1" stop-color="#050811"/></linearGradient>
+    <linearGradient id="cyan" x2="1" y2="1"><stop stop-color="#A5F3FC"/><stop offset="1" stop-color="#22B8D0"/></linearGradient>
+    <linearGradient id="pink" x2="1"><stop stop-color="#E98BAF"/><stop offset="1" stop-color="#B77991"/></linearGradient>
+    <filter id="glow"><feGaussianBlur stdDeviation="18"/></filter>
+    <filter id="soft"><feGaussianBlur stdDeviation="4"/></filter>
+    <pattern id="stars" width="127" height="113" patternUnits="userSpaceOnUse"><circle cx="13" cy="21" r="1.2" fill="#FFF" opacity=".55"/><circle cx="77" cy="69" r=".8" fill="#67E8F9" opacity=".7"/><circle cx="111" cy="17" r="1" fill="#D6A542" opacity=".65"/></pattern>
+  </defs>
+  <rect width="1600" height="900" fill="url(#sky)"/>
+  <rect width="1600" height="900" fill="url(#stars)"/>
+  <ellipse cx="800" cy="365" rx="700" ry="420" fill="url(#halo)"/>
+  <ellipse cx="800" cy="390" rx="410" ry="270" fill="#D6A542" opacity=".09" filter="url(#glow)"/>
+  <!-- distant storm and ash -->
+  <g fill="#28303D" opacity=".55">
+    <path d="M0 270 Q90 170 190 230 T390 220 Q480 130 580 220 L640 330 0 440Z"/>
+    <path d="M1600 250 Q1500 145 1400 230 T1200 210 Q1110 135 1010 225 L960 330 1600 430Z"/>
+  </g>
+  <g fill="#E98BAF" opacity=".22" filter="url(#soft)"><circle cx="190" cy="470" r="8"/><circle cx="1380" cy="390" r="7"/><circle cx="320" cy="590" r="5"/><circle cx="1270" cy="550" r="6"/></g>
+  <!-- wings: broad silhouette -->
+  <path d="M760 345 C610 285 485 220 355 160 C245 109 142 85 34 92 C112 142 178 203 227 276 C153 253 83 245 18 257 C100 307 172 372 226 442 C147 423 82 425 20 451 C150 492 282 529 408 526 C530 523 642 477 780 428Z" fill="#080C16" stroke="#D6A542" stroke-opacity=".48" stroke-width="4"/>
+  <path d="M840 345 C990 285 1115 220 1245 160 C1355 109 1458 85 1566 92 C1488 142 1422 203 1373 276 C1447 253 1517 245 1582 257 C1500 307 1428 372 1374 442 C1453 423 1518 425 1580 451 C1450 492 1318 529 1192 526 C1070 523 958 477 820 428Z" fill="#080C16" stroke="#D6A542" stroke-opacity=".48" stroke-width="4"/>
+  <!-- individual layered flight feathers -->
+  <g fill="url(#feather)" stroke="#B77991" stroke-opacity=".34" stroke-width="2">
+    <path d="M744 354 Q510 180 65 110 Q210 230 520 410 Q650 448 744 354Z"/>
+    <path d="M720 374 Q440 230 90 272 Q280 360 550 460 Q665 463 720 374Z"/>
+    <path d="M720 394 Q420 320 88 465 Q320 505 580 500 Q680 474 720 394Z"/>
+    <path d="M856 354 Q1090 180 1535 110 Q1390 230 1080 410 Q950 448 856 354Z"/>
+    <path d="M880 374 Q1160 230 1510 272 Q1320 360 1050 460 Q935 463 880 374Z"/>
+    <path d="M880 394 Q1180 320 1512 465 Q1280 505 1020 500 Q920 474 880 394Z"/>
+  </g>
+  <g fill="none" stroke="#D6A542" stroke-opacity=".25" stroke-width="3">
+    <path d="M780 380 Q470 215 145 145"/><path d="M780 400 Q455 320 150 305"/><path d="M780 420 Q465 420 150 458"/>
+    <path d="M820 380 Q1130 215 1455 145"/><path d="M820 400 Q1145 320 1450 305"/><path d="M820 420 Q1135 420 1450 458"/>
+  </g>
+  <!-- shoulders and torso -->
+  <path d="M610 330 Q650 265 800 260 Q950 265 990 330 L1035 565 Q970 650 800 668 Q630 650 565 565Z" fill="url(#body)" stroke="#D6A542" stroke-opacity=".58" stroke-width="3"/>
+  <path d="M630 355 Q700 300 800 310 Q900 300 970 355 Q925 455 800 510 Q675 455 630 355Z" fill="#25232B" stroke="#B77991" stroke-opacity=".45" stroke-width="3"/>
+  <!-- chest feather marks -->
+  <g fill="none" stroke="#D6A542" stroke-opacity=".38" stroke-width="5" stroke-linecap="round">
+    <path d="M675 405 l50 42 -35 16 55 42"/><path d="M925 405 l-50 42 35 16 -55 42"/>
+    <path d="M725 500 l50 48 -22 18"/><path d="M875 500 l-50 48 22 18"/>
+  </g>
+  <!-- neck and crown -->
+  <path d="M660 340 Q640 220 715 172 Q800 120 885 172 Q960 220 940 340 Q905 425 800 438 Q695 425 660 340Z" fill="url(#body)" stroke="#D6A542" stroke-width="4"/>
+  <g fill="#6F6870" stroke="#D6A542" stroke-opacity=".35" stroke-width="2">
+    <path d="M700 225 Q730 150 760 178 L748 260Z"/><path d="M740 190 Q770 125 792 157 L785 250Z"/>
+    <path d="M800 154 Q827 116 846 165 L825 250Z"/><path d="M850 174 Q885 142 907 225 L855 260Z"/>
+    <path d="M675 278 Q690 215 722 225 L715 320Z"/><path d="M925 278 Q910 215 878 225 L885 320Z"/>
+  </g>
+  <!-- face mask -->
+  <path d="M692 270 Q745 210 800 226 Q855 210 908 270 L892 355 Q850 405 800 410 Q750 405 708 355Z" fill="#171923" stroke="#B77991" stroke-opacity=".6" stroke-width="3"/>
+  <!-- eyes -->
+  <path d="M708 302 Q755 267 786 303 Q758 337 716 324Z" fill="url(#gold)" stroke="#090D16" stroke-width="7"/>
+  <path d="M892 302 Q845 267 814 303 Q842 337 884 324Z" fill="url(#gold)" stroke="#090D16" stroke-width="7"/>
+  <ellipse cx="752" cy="307" rx="8" ry="15" fill="#05070D"/><ellipse cx="848" cy="307" rx="8" ry="15" fill="#05070D"/>
+  <circle cx="755" cy="300" r="3" fill="#FFF"/><circle cx="845" cy="300" r="3" fill="#FFF"/>
+  <path d="M700 287 Q747 252 790 286 M900 287 Q853 252 810 286" fill="none" stroke="#080B13" stroke-width="15" stroke-linecap="round"/>
+  <!-- hooked beak -->
+  <path d="M770 320 Q800 294 830 320 L820 385 Q800 419 780 385Z" fill="url(#gold)" stroke="#FFF0A6" stroke-width="3"/>
+  <path d="M800 322 L800 405 Q782 388 790 365" fill="none" stroke="#75501D" stroke-width="5"/>
+  <path d="M772 343 L744 354 M828 343 L856 354" stroke="#D6A542" stroke-width="7" stroke-linecap="round"/>
+  <!-- volcanic ridges -->
+  <path d="M0 650 L160 565 260 630 390 545 525 660 660 590 800 685 940 590 1075 660 1210 545 1340 630 1440 565 1600 650 V900 H0Z" fill="#080C18"/>
+  <path d="M0 720 L170 650 300 730 450 650 590 755 800 690 1010 755 1150 650 1300 730 1430 650 1600 720 V900 H0Z" fill="#11152D" stroke="#B77991" stroke-opacity=".28" stroke-width="3"/>
+  <g fill="none" stroke="#D65D3B" stroke-width="5" opacity=".75"><path d="M90 750 l65 -35 38 25"/><path d="M1370 760 l80 -50 50 30"/><path d="M500 790 l70 -30 40 22"/></g>
+  <!-- embers -->
+  <g fill="#D6A542"><circle cx="150" cy="565" r="4"/><circle cx="330" cy="620" r="3"/><circle cx="1260" cy="570" r="4"/><circle cx="1450" cy="600" r="3"/><circle cx="570" cy="560" r="3"/><circle cx="1040" cy="580" r="4"/></g>
+  <g fill="#67E8F9"><circle cx="220" cy="500" r="2.5"/><circle cx="1375" cy="485" r="2.5"/><circle cx="420" cy="590" r="2"/><circle cx="1180" cy="590" r="2"/></g>
+  <!-- typography plate -->
+  <rect x="95" y="34" width="1410" height="95" rx="18" fill="#070B16" fill-opacity=".42" stroke="#D6A542" stroke-opacity=".25"/>
+  <text x="800" y="98" text-anchor="middle" fill="#FFF" font-family="Georgia,serif" font-size="46" letter-spacing="18">TRTT <tspan fill="url(#gold)">VOYAGE</tspan></text>
+  <rect x="120" y="680" width="1360" height="178" rx="18" fill="#070B16" fill-opacity=".88" stroke="#D6A542" stroke-opacity=".62" stroke-width="2"/>
+  <text x="800" y="754" text-anchor="middle" fill="#F7C51B" font-family="Arial,sans-serif" font-size="66" font-weight="800" letter-spacing="2">THE ASHES FALL KING</text>
+  <text x="800" y="805" text-anchor="middle" fill="url(#cyan)" font-family="Arial,sans-serif" font-size="34" font-weight="700" letter-spacing="5">DR-DK SOVEREIGN AI OS</text>
+  <text x="800" y="841" text-anchor="middle" fill="url(#pink)" font-family="Arial,sans-serif" font-size="23" font-weight="700" letter-spacing="3">I AM NOT A USER. I AM THE OS!</text>
+  <text x="800" y="887" text-anchor="middle" fill="#F4F2ED" font-family="Arial,sans-serif" font-size="18" letter-spacing="2">AUTOMATED GITOPS  •  AI-DRIVEN WORKFLOW  •  HEADLESS CONTENT PIPELINE</text>
+</svg>
