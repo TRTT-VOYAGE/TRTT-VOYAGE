@@ -15,6 +15,7 @@ from urllib.parse import urlparse
 
 
 SITE_URL = "https://trttvoyage.com"
+LABEL_DIRECTIVE_RE = re.compile(r"<!--\\s*TRTT_LABELS:\\s*(.*?)\\s*-->", re.I | re.S)
 ALLOWED_TAGS = {
     "article", "header", "footer", "main", "section", "div", "span", "p",
     "h1", "h2", "h3", "h4", "h5", "h6", "ul", "ol", "li", "strong",
@@ -74,6 +75,25 @@ class ArticleInspector(HTMLParser):
             self.h1_parts.append(data)
 
 
+def extract_labels(content: str) -> list[str]:
+    directives = LABEL_DIRECTIVE_RE.findall(content)
+    if len(directives) > 1:
+        raise RuntimeError("Only one TRTT_LABELS directive is allowed.")
+    if not directives:
+        return []
+    labels = [item.strip() for item in directives[0].split(",") if item.strip()]
+    if len(labels) > 20 or any(len(label) > 200 for label in labels):
+        raise RuntimeError("Blogger labels exceed the supported count or length.")
+    unique = []
+    seen = set()
+    for label in labels:
+        key = label.casefold()
+        if key not in seen:
+            unique.append(label)
+            seen.add(key)
+    return unique
+
+
 def validate_article(path: str) -> tuple[str, str]:
     candidate = Path(path)
     if candidate.suffix.lower() != ".html" or candidate.parent.as_posix() != "blog/drafts":
@@ -81,6 +101,7 @@ def validate_article(path: str) -> tuple[str, str]:
     if not candidate.is_file():
         raise RuntimeError(f"Draft file does not exist: {candidate}")
     content = candidate.read_text(encoding="utf-8")
+    extract_labels(content)
     if len(content) < 1500:
         raise RuntimeError("Article HTML is too short; refusing an empty or thin draft.")
     if "787950" not in content:
@@ -141,6 +162,8 @@ def find_same_title(service, blog_id: str, title: str):
 
 def create_or_verify_draft(path: str) -> str:
     title, content = validate_article(path)
+    labels = extract_labels(content)
+    content = LABEL_DIRECTIVE_RE.sub("", content).strip()
     blog_id = os.environ["BLOGGER_BLOG_ID"].strip()
     service = blogger_service()
     blog = service.blogs().get(blogId=blog_id).execute(num_retries=5)
@@ -155,6 +178,8 @@ def create_or_verify_draft(path: str) -> str:
             raise RuntimeError("A matching title already exists but is not a Blogger DRAFT; no changes made.")
         if existing.get("content") != content:
             raise RuntimeError("A matching Blogger DRAFT has different content; refusing to overwrite it.")
+        if sorted(existing.get("labels", [])) != sorted(labels):
+            raise RuntimeError("A matching Blogger DRAFT has different labels; refusing to overwrite it.")
         post_id = str(existing.get("id", "")).strip()
         if not post_id:
             raise RuntimeError("Existing draft has no Blogger post ID.")
@@ -162,7 +187,7 @@ def create_or_verify_draft(path: str) -> str:
         created = service.posts().insert(
             blogId=blog_id,
             isDraft=True,
-            body={"kind": "blogger#post", "title": title, "content": content},
+            body={"kind": "blogger#post", "title": title, "content": content, "labels": labels},
         ).execute(num_retries=5)
         post_id = str(created.get("id", "")).strip()
         if not post_id:
@@ -174,6 +199,8 @@ def create_or_verify_draft(path: str) -> str:
         raise RuntimeError("Blogger read-back status is not DRAFT.")
     if verified.get("title") != title or verified.get("content") != content:
         raise RuntimeError("Blogger read-back title/content mismatch.")
+    if sorted(verified.get("labels", [])) != sorted(labels):
+        raise RuntimeError("Blogger read-back labels mismatch.")
     return post_id
 
 
