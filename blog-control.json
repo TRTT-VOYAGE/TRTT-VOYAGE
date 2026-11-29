@@ -1,21 +1,39 @@
 {
-  "brand": "TRTT NEWS 24 BD",
+  "brand": "TRTT VOYAGE",
+  "tagline": "Travel. Discover. Connect.",
   "theme": {
-    "primary": "#14213d",
-    "accent": "#ef476f",
-    "background": "#f5f7fb",
-    "surface": "#ffffff",
-    "text": "#172033",
-    "muted": "#64748b",
-    "menuBackground": "#101b36",
-    "mobileBackground": "#172b52",
-    "menuText": "#ffffff"
+    "primary": "#14263F",
+    "accent": "#0F9DA8",
+    "kathali": "#F2B45B",
+    "piaji": "#B58BD0",
+    "background": "#F5F8FB",
+    "surface": "#FFFFFF",
+    "text": "#172B40",
+    "muted": "#66788B",
+    "menuBackground": "#14263F",
+    "mobileBackground": "#10243A",
+    "menuText": "#FFFFFF"
   },
   "menu": [
     {
       "id": "home",
       "label": "Home",
       "href": "/"
+    },
+    {
+      "id": "marketplace",
+      "label": "Travel Marketplace",
+      "href": "https://cocvghuj-trtt-news-bot.vercel.app/#marketplace"
+    },
+    {
+      "id": "map",
+      "label": "Map Explorer",
+      "href": "https://cocvghuj-trtt-news-bot.vercel.app/#marketplace"
+    },
+    {
+      "id": "flight-scout",
+      "label": "Flight Scout Pro",
+      "href": "https://cocvghuj-trtt-news-bot.vercel.app/flight-scout-pro"
     },
     {
       "id": "news",
@@ -28,39 +46,19 @@
       "href": "/search/label/Europe%20Travel"
     },
     {
-      "id": "flights",
-      "label": "Flights",
-      "href": "/search/label/Flights"
+      "id": "rights",
+      "label": "Passenger Rights",
+      "href": "/search/label/Passenger%20Rights"
     },
     {
-      "id": "esim",
-      "label": "eSIM",
-      "href": "/search/label/eSIM"
-    },
-    {
-      "id": "hotels",
-      "label": "Hotels",
-      "href": "/search/label/Hotels"
-    },
-    {
-      "id": "roksana",
-      "label": "Roksana Vault",
-      "href": "/p/roksana-vault.html"
-    },
-    {
-      "id": "tools",
-      "label": "Travel Tools",
-      "href": "https://cocvghuj-trtt-news-bot.vercel.app/"
-    },
-    {
-      "id": "about",
-      "label": "About",
-      "href": "/p/about-us.html"
+      "id": "ask",
+      "label": "Ask Roksana",
+      "href": "https://trttnews24bd.blogspot.com/"
     },
     {
       "id": "contact",
       "label": "Contact",
-      "href": "/p/contact.html"
+      "href": "/p/contact-us.html"
     }
   ]
 }

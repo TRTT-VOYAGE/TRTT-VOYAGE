@@ -2,9 +2,21 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "vite",
   "buildCommand": "npm run build",
-  "outputDirectory": "dist",
   "cleanUrls": true,
   "headers": [
+    {
+      "source": "/blog-control.json",
+      "headers": [
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=60, stale-while-revalidate=300"
+        }
+      ]
+    },
     {
       "source": "/(.*)\\.(js|css|json)",
       "headers": [
@@ -20,7 +32,6 @@
       "maxDuration": 30
     },
     "api/trtt_787950_master.py": {
-      "runtime": "@vercel/python@3.9.0",
       "maxDuration": 30
     }
   },
@@ -30,9 +41,16 @@
       "destination": "/api/:path*"
     },
     {
+      "source": "/blog",
+      "destination": "/blog/trtt-voyage-news-hub.html"
+    },
+    {
+      "source": "/blog/",
+      "destination": "/blog/trtt-voyage-news-hub.html"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }
-  ],
-  "marker": "787950 LOCKED"
+  ]
 }
