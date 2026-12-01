@@ -12,6 +12,7 @@ var LINKS=[
  {title:"Sanluri Diary",desc:"Local notes from Sanluri and Sardinia",href:"/search/label/Sanluri%20Diary"},
  {title:"About Us",desc:"Who we are and what TRTT Voyage stands for",href:"/p/about-us.html"},
  {title:"Contact",desc:"Get in touch with TRTT Voyage",href:"/p/contact.html"},
+ {title:"Friend & Supporter — Shusil",desc:"Visit Shusil’s Buy Me a Coffee support profile",href:"https://buymeacoffee.com/Shusil",external:true},
  {title:"Travel Tools",desc:"Open the TRTT Voyage interactive travel toolkit",href:HUB,external:true}
 ];
 function sharpenHeaderLogo(){
@@ -43,7 +44,7 @@ function build(){
  intro.appendChild(eyebrow);intro.appendChild(h);intro.appendChild(p);
  var body=document.createElement("div");body.className="tf-body";
  var list=document.createElement("nav");list.className="tf-list";list.setAttribute("aria-label","Explore TRTT");
- LINKS.forEach(function(item,i){if(!safe(item.href))return;var a=document.createElement("a");a.className="tf-link";a.href=item.href;if(item.external)a.target="_blank",a.rel="noopener";var n=document.createElement("span");n.className="tf-num";n.textContent=String(i+1).padStart(2,"0");var t=document.createElement("span");t.className="tf-text";var b=document.createElement("b");b.textContent=item.title;var s=document.createElement("small");s.textContent=item.desc;t.appendChild(b);t.appendChild(s);var ar=document.createElement("span");ar.className="tf-arrow";ar.textContent="↗";a.appendChild(n);a.appendChild(t);a.appendChild(ar);a.addEventListener("click",close);list.appendChild(a);});
+ LINKS.forEach(function(item,i){if(!safe(item.href))return;var a=document.createElement("a");a.className="tf-link";a.href=item.href;if(item.external)a.target="_blank",a.rel="noopener noreferrer nofollow";var n=document.createElement("span");n.className="tf-num";n.textContent=String(i+1).padStart(2,"0");var t=document.createElement("span");t.className="tf-text";var b=document.createElement("b");b.textContent=item.title;var s=document.createElement("small");s.textContent=item.desc;t.appendChild(b);t.appendChild(s);var ar=document.createElement("span");ar.className="tf-arrow";ar.textContent="↗";a.appendChild(n);a.appendChild(t);a.appendChild(ar);a.addEventListener("click",close);list.appendChild(a);});
  var aside=document.createElement("aside");aside.className="tf-aside";
  var art=document.createElement("div");art.className="tf-art";art.innerHTML="<span class='tf-art-orbit'></span><span class='tf-art-label'>FIELD NOTES<br/>FOR THE CURIOUS</span><span class='tf-art-mark'>T</span>";
  var note=document.createElement("p");note.className="tf-note";note.textContent="Go further. Look closer. Travel better.";
