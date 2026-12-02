@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+<title id="title">TRTT Voyage — DR-DK Sovereign AI OS: governed product workflow</title>
+<desc id="desc">An original technical illustration of the documented DR-DK product-factory architecture: founder command, repository intelligence, capability and policy registry, research, design, build, quality and security review, feature branch, pull request, human approval, three Cloudflare Workers, and audit and recovery.</desc>
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#11152D"/><stop offset="1" stop-color="#1b1935"/></linearGradient>
+ <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FFD700"/><stop offset="1" stop-color="#D6A542"/></linearGradient>
+ <linearGradient id="pink" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#E98BAF"/><stop offset="1" stop-color="#B77991"/></linearGradient>
+ <linearGradient id="cyan" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#67E8F9"/><stop offset="1" stop-color="#E98BAF"/></linearGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="9"/></filter>
+ <marker id="arrow" markerWidth="12" markerHeight="12" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#67E8F9"/></marker>
+ <style>
+ .head{font:700 40px Arial,sans-serif;fill:#fff;letter-spacing:2px}.sub{font:600 19px Arial,sans-serif;fill:#67E8F9;letter-spacing:4px}
+ .node{fill:#171d3a;stroke:#67E8F9;stroke-width:2.5}.node2{fill:#211a34;stroke:#E98BAF;stroke-width:2.5}.node3{fill:#25213a;stroke:#D6A542;stroke-width:2.5}
+ .label{font:700 20px Arial,sans-serif;fill:#fff;text-anchor:middle}.small{font:16px Arial,sans-serif;fill:#dce7f5;text-anchor:middle}
+ .connector{fill:none;stroke:#67E8F9;stroke-width:4;marker-end:url(#arrow)}.tag{font:700 15px Arial,sans-serif;fill:#11152D}
+ </style>
+</defs>
+<rect width="1600" height="900" fill="url(#bg)"/>
+<g opacity=".18" stroke="#67E8F9" fill="none"><path d="M0 160H1600M0 760H1600M120 0V900M1480 0V900"/><circle cx="800" cy="440" r="390"/><circle cx="800" cy="440" r="320"/></g>
+<g transform="translate(95 54)">
+ <path d="M0 36L34 0L68 36L34 78Z" fill="url(#gold)" stroke="#FFD700" stroke-width="2"/>
+ <path d="M34 0V78L0 36Z" fill="#67E8F9" opacity=".55"/>
+</g>
+<text x="190" y="85" class="head">TRTT VOYAGE</text>
+<text x="190" y="120" class="sub">DR-DK SOVEREIGN AI OS  •  BUILD / GOVERN / VERIFY</text>
+<text x="1500" y="86" text-anchor="end" font-family="Arial" font-size="17" fill="#FFD700">PROJECT CONTROL PLANE</text>
+<!-- row one -->
+<g>
+ <rect x="70" y="190" width="205" height="125" rx="18" class="node2"/>
+ <circle cx="172" cy="226" r="18" fill="url(#pink)"/><path d="M145 274Q172 238 199 274" fill="none" stroke="#E98BAF" stroke-width="10" stroke-linecap="round"/>
+ <text x="172" y="297" class="label">Founder Command</text>
+ <path d="M280 252H320" class="connector"/>
+ <rect x="330" y="190" width="225" height="125" rx="18" class="node"/>
+ <g fill="none" stroke="#67E8F9" stroke-width="5"><circle cx="375" cy="235" r="18"/><path d="M389 249L406 266"/></g>
+ <text x="452" y="235" class="label">Repository</text><text x="452" y="262" class="label">Intelligence</text><text x="442" y="293" class="small">Ownership • provenance • licence</text>
+ <path d="M560 252H600" class="connector"/>
+ <rect x="610" y="190" width="235" height="125" rx="18" class="node3"/>
+ <path d="M650 220L677 210L704 220V249Q677 274 650 249Z" fill="none" stroke="#FFD700" stroke-width="4"/><path d="M662 238L674 249L694 227" fill="none" stroke="#FFD700" stroke-width="4"/>
+ <text x="758" y="235" class="label">Capability &amp;</text><text x="758" y="262" class="label">Policy Registry</text><text x="728" y="293" class="small">Scoped permissions • gates</text>
+ <path d="M850 252H890" class="connector"/>
+ <rect x="900" y="190" width="190" height="125" rx="18" class="node2"/>
+ <circle cx="995" cy="232" r="22" fill="none" stroke="#E98BAF" stroke-width="5"/><path d="M1011 248L1030 267" stroke="#E98BAF" stroke-width="6"/>
+ <text x="995" y="295" class="label">Product Research</text>
+ <path d="M1095 252H1130" class="connector"/>
+ <rect x="1140" y="190" width="190" height="125" rx="18" class="node"/>
+ <path d="M1190 225L1230 225L1210 260Z" fill="none" stroke="#67E8F9" stroke-width="5"/><path d="M1200 214L1220 214" stroke="#67E8F9" stroke-width="5"/>
+ <text x="1235" y="295" class="label">Product Design</text>
+ <path d="M1335 252H1370" class="connector"/>
+ <rect x="1380" y="190" width="160" height="125" rx="18" class="node3"/>
+ <g fill="none" stroke="#D6A542" stroke-width="5"><rect x="1432" y="215" width="55" height="42" rx="5"/><path d="M1442 230H1477M1442 242H1468"/></g>
+ <text x="1460" y="288" class="label">Build</text><text x="1460" y="309" class="small">Engines</text>
+</g>
+<!-- flow divider -->
+<path d="M1460 325V375H140V410" fill="none" stroke="#E98BAF" stroke-width="3" stroke-dasharray="9 10"/>
+<text x="800" y="376" text-anchor="middle" font-family="Arial" font-size="16" fill="#E98BAF" letter-spacing="3">REVIEWABLE DELIVERY PIPELINE</text>
+<!-- row two -->
+<g>
+ <rect x="70" y="430" width="245" height="125" rx="18" class="node3"/>
+ <path d="M116 465L139 450L162 465V496Q139 520 116 496Z" fill="none" stroke="#FFD700" stroke-width="4"/><path d="M127 481L137 491L153 473" fill="none" stroke="#FFD700" stroke-width="4"/>
+ <text x="215" y="480" class="label">Quality &amp;</text><text x="215" y="507" class="label">Security Gate</text><text x="192" y="538" class="small">Tests • scans • QA</text>
+ <path d="M320 492H365" class="connector"/>
+ <rect x="375" y="430" width="205" height="125" rx="18" class="node"/>
+ <path d="M415 465L442 450L469 465L442 480Z M442 480V510" fill="none" stroke="#67E8F9" stroke-width="4"/>
+ <text x="492" y="490" class="label">Feature</text><text x="492" y="517" class="label">Branch</text>
+ <path d="M585 492H625" class="connector"/>
+ <rect x="635" y="430" width="205" height="125" rx="18" class="node2"/>
+ <circle cx="680" cy="472" r="16" fill="none" stroke="#E98BAF" stroke-width="4"/><circle cx="715" cy="505" r="12" fill="none" stroke="#E98BAF" stroke-width="4"/><path d="M694 482L705 494" stroke="#E98BAF" stroke-width="4"/>
+ <text x="757" y="490" class="label">Pull</text><text x="757" y="517" class="label">Request</text>
+ <path d="M845 492H885" class="connector"/>
+ <rect x="895" y="430" width="210" height="125" rx="18" class="node3"/>
+ <circle cx="945" cy="470" r="17" fill="url(#gold)"/><path d="M918 511Q945 477 972 511" fill="none" stroke="#FFD700" stroke-width="8" stroke-linecap="round"/>
+ <text x="1020" y="490" class="label">Human</text><text x="1020" y="517" class="label">Approval</text>
+ <path d="M1110 492H1145" class="connector"/>
+ <rect x="1155" y="415" width="385" height="155" rx="20" class="node3"/>
+ <rect x="1260" y="400" width="175" height="32" rx="10" fill="url(#gold)"/><text x="1347" y="422" text-anchor="middle" class="tag">CLOUDFLARE WORKERS</text>
+ <g fill="#F7A83A"><path d="M1195 465Q1207 444 1227 455Q1243 439 1261 457Q1275 457 1277 472H1192Z"/><path d="M1317 465Q1329 444 1349 455Q1365 439 1383 457Q1397 457 1399 472H1314Z"/><path d="M1430 465Q1442 444 1462 455Q1478 439 1496 457Q1510 457 1512 472H1427Z"/></g>
+ <text x="1235" y="510" class="label">Trigger</text><text x="1235" y="535" class="small">Bridge</text>
+ <path d="M1300 445V548M1415 445V548" stroke="#D6A542" stroke-width="2" opacity=".7"/>
+ <text x="1357" y="510" class="label">Private</text><text x="1357" y="535" class="small">Runtime</text>
+ <text x="1470" y="510" class="label">Agent</text><text x="1470" y="535" class="small">Executor</text>
+</g>
+<!-- audit strip -->
+<path d="M1345 580V635H1280" fill="none" stroke="#67E8F9" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="1000" y="625" width="540" height="82" rx="18" class="node"/>
+<path d="M1040 665L1060 685L1095 644" fill="none" stroke="#67E8F9" stroke-width="6"/>
+<text x="1300" y="661" class="label">Audit &amp; Recovery</text><text x="1300" y="688" class="small">Append-only records • commit SHAs • restore evidence</text>
+<rect x="70" y="625" width="860" height="82" rx="18" fill="#171d3a" stroke="url(#pink)" stroke-width="2.5"/>
+<text x="500" y="660" text-anchor="middle" font-family="Arial" font-size="29" font-weight="700" fill="#FFD700">A 100-SaaS VISION — NOT 100 COMPLETED PRODUCTS</text>
+<text x="500" y="688" text-anchor="middle" font-family="Arial" font-size="17" fill="#fff">Architecture and deployment evidence, with unfinished gates clearly disclosed</text>
+<text x="800" y="790" text-anchor="middle" font-family="Arial" font-size="28" font-weight="700" fill="#fff">ONE TEAM. ONE VISION. ONE JOURNEY.</text>
+<text x="800" y="830" text-anchor="middle" font-family="Arial" font-size="17" fill="#67E8F9">TRTT VOYAGE  •  DIAMOND KING  •  ABU TAHER</text>
+<text x="800" y="870" text-anchor="middle" font-family="Arial" font-size="13" fill="#B77991">Conceptual rendering of documented architecture — not a live system screenshot.</text>
+</svg>
