@@ -8,7 +8,7 @@ Image asset: blog/assets/trtt-drdk-100-saas-hero.svg
 - Suggested permalink: trtt-voyage-drdk-sovereign-ai-os-100-saas-journey
 - Search description: TRTT Voyage outlines its 100 SaaS vision and the real progress, limits and governance behind DR-DK Sovereign AI OS and KING Trigger.
 - Labels: AI News, SaaS, Software Development, GitHub, Technology
-- Hero image alt text: Original TRTT Voyage illustration of a diamond above connected AI, SaaS, tools, cloud, security and data services, representing the journey toward 100 SaaS products.
+- Hero image alt text: TRTT Voyage diagram of the documented DR-DK Sovereign AI OS workflow, from founder command and GitHub repository intelligence through policy controls, product research, design, build, review, human approval, three Cloudflare Workers, and audit recovery.
 - Hero image: https://raw.githubusercontent.com/TRTT-VOYAGE/TRTT-VOYAGE-NEWS-MY-FIRST-PROJECT/main/blog/assets/trtt-drdk-100-saas-hero.svg
 
 ## Search intent and topic focus
