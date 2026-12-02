@@ -4,7 +4,7 @@ Source article: blog/drafts/2026-12-02-drdk-sovereign-ai-os-100-saas-launch.html
 Image asset: blog/assets/trtt-drdk-100-saas-hero.svg
 
 ## Blogger fields
-- Post title: TRTT Voyage Begins a Governed Journey Toward 100 SaaS Products With DR-DK Sovereign AI OS
+- Post title: TRTT Voyage’s 100 SaaS Vision: Inside DR-DK Sovereign AI OS
 - Suggested permalink: trtt-voyage-drdk-sovereign-ai-os-100-saas-journey
 - Search description: TRTT Voyage outlines its 100 SaaS vision and the real progress, limits and governance behind DR-DK Sovereign AI OS and KING Trigger.
 - Labels: AI News, SaaS, Software Development, GitHub, Technology
