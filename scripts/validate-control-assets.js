@@ -69,11 +69,22 @@ for (const relPath of cssFiles) {
 const loaderPath = path.join(rootDir, 'trtt-loader.js');
 if (fs.existsSync(loaderPath)) {
   const loaderContent = fs.readFileSync(loaderPath, 'utf8');
-  if (!loaderContent.includes(`var version = "${REQUIRED_VERSION}";`) && !loaderContent.includes(`VERSION 106`)) {
-    console.error(`  ❌ Version Guard Violation: trtt-loader.js must remain on production version ${REQUIRED_VERSION}`);
+  const versionMatch = loaderContent.match(/var version = "([^"]+)";/);
+  const baseMatch = loaderContent.match(/var base = "https:\/\/cdn\\.jsdelivr\\.net\/gh\/[^"]+@([0-9a-f]{40})\//);
+  if (!versionMatch || !versionMatch[1].startsWith(REQUIRED_VERSION + "-")) {
+    console.error(`  ❌ Version Guard Violation: trtt-loader.js must use a version token beginning with ${REQUIRED_VERSION}-`);
     process.exit(1);
   }
-  console.log(`  ✓ Version Guard: trtt-loader.js locked to V${REQUIRED_VERSION}`);
+  if (!baseMatch) {
+    console.error('  ❌ Asset Guard Violation: control assets must load from an immutable 40-character commit pin.');
+    process.exit(1);
+  }
+  if (!loaderContent.includes('trtt-control/trtt-app-106.css?v=' + versionMatch[1]) ||
+      !loaderContent.includes('trtt-control/trtt-app-106.js?v=' + versionMatch[1])) {
+    console.error('  ❌ Asset Guard Violation: CSS and JS must use the same version token.');
+    process.exit(1);
+  }
+  console.log(`  ✓ Version Guard: trtt-loader.js locked to V${versionMatch[1]} at commit ${baseMatch[1]}`);
 }
 
 console.log('✅ [TRTT Validation] All syntax, CSS, and version guard checks passed successfully!');
