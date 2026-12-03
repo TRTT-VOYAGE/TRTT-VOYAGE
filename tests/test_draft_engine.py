@@ -111,6 +111,15 @@ class DraftEngineRegressionTests(unittest.TestCase):
             self.assertEqual(result, initial[1:] + ["new-route"])
             self.assertEqual(len(result), 12)
 
+    def test_pending_queue_skips_without_blogger_credentials_or_service(self):
+        with (
+            mock.patch.object(engine, "_load_today_route", side_effect=engine.QueueNotReady("route pending")),
+            mock.patch.object(engine, "_require_configuration", side_effect=AssertionError("Must not require Blogger credentials")),
+        ):
+            output = io.StringIO()
+            with redirect_stdout(output):
+                self.assertEqual(engine.main(), 0)
+        self.assertIn("SKIP: route pending", output.getvalue())
     def test_main_creates_exactly_one_verified_draft_for_the_ready_queue_entry(self):
         fixed_now = datetime(2026, 11, 7, 12, 0, tzinfo=ZoneInfo("Europe/Rome"))
         service = FakeService()
