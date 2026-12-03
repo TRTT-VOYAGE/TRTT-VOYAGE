@@ -79,12 +79,17 @@ if (fs.existsSync(loaderPath)) {
     console.error('  ❌ Asset Guard Violation: control assets must load from an immutable 40-character commit pin.');
     process.exit(1);
   }
-  if (!loaderContent.includes('trtt-control/trtt-app-106.css?v=' + versionMatch[1]) ||
-      !loaderContent.includes('trtt-control/trtt-app-106.js?v=' + versionMatch[1])) {
-    console.error('  ❌ Asset Guard Violation: CSS and JS must use the same version token.');
+  if (!loaderContent.includes('"trtt-control/trtt-app-106.css?v=" + version') ||
+      !loaderContent.includes('"trtt-control/trtt-app-106.js?v=" + version')) {
+    console.error('  ❌ Asset Guard Violation: CSS and JS must use the same version variable.');
     process.exit(1);
   }
-  console.log(`  ✓ Version Guard: trtt-loader.js locked to V${versionMatch[1]} at commit ${baseMatch[1]}`);
+  const compatibilityLoader = fs.readFileSync(path.join(rootDir, 'trtt-control/trtt-loader.js'), 'utf8');
+  if (compatibilityLoader !== loaderContent) {
+    console.error('  ❌ Loader Parity Violation: both Blogger loader entry points must be identical.');
+    process.exit(1);
+  }
+  console.log(`  ✓ Version Guard: both loaders locked to V${versionMatch[1]} at commit ${baseMatch[1]}`);
 }
 
 
