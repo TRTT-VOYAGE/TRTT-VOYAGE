@@ -1,111 +1,3 @@
-/*! TRTT UNIVERSE — THINKING ROOM MENU PLACEMENT / V106
- * Placed directly alongside the existing Blogger Menu Bar.
- * Dual-Mode: Header Menu Placement + Fallback Floating Protection.
- */
-
-#trtt-thinking-room-trigger,
-.trtt-cr-overlay,
-.trtt-cr-overlay * {
-  box-sizing: border-box !important;
-}
-
-/* Header Menu Placement Styling (Directly alongside Blogger Menu Bar) */
-.header-menu #trtt-thinking-room-trigger,
-#header-wrap #trtt-thinking-room-trigger,
-#main-menu #trtt-thinking-room-trigger,
-#trtt-thinking-room-trigger.trtt-menu-door {
-  position: relative !important;
-  display: inline-flex !important;
-  align-items: center !important;
-  gap: 10px !important;
-  height: 44px !important;
-  min-height: 44px !important;
-  min-width: 190px !important;
-  margin: 13px 8px !important;
-  padding: 6px 14px !important;
-  border: 1.5px solid #f4d99b !important;
-  border-radius: 9999px !important;
-  background: linear-gradient(135deg, #101a37 0%, #301f56 55%, #086b72 100%) !important;
-  color: #ffffff !important;
-  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35), 0 0 16px rgba(138, 128, 255, 0.4) !important;
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
-  text-align: left !important;
-  cursor: pointer !important;
-  vertical-align: middle !important;
-  z-index: 1015 !important;
-  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease !important;
-}
-
-/* Fallback: if mounted directly into body */
-body > #trtt-thinking-room-trigger {
-  position: fixed !important;
-  right: 18px !important;
-  bottom: 18px !important;
-  top: auto !important;
-  left: auto !important;
-  z-index: 2147483000 !important;
-}
-
-#trtt-thinking-room-trigger:hover,
-#trtt-thinking-room-trigger:focus-visible {
-  transform: translateY(-2px) scale(1.02) !important;
-  border-color: #ffd166 !important;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5), 0 0 24px rgba(255, 209, 102, 0.5) !important;
-  outline: none !important;
-}
-
-.trtt-cr-door-mark {
-  display: grid !important;
-  place-items: center !important;
-  flex: 0 0 30px !important;
-  width: 30px !important;
-  height: 30px !important;
-  border: 1px solid #ffe5ac !important;
-  border-radius: 50% !important;
-  background: linear-gradient(145deg, #ffe9ad, #bd813d) !important;
-  color: #241642 !important;
-  font-size: 16px !important;
-}
-
-.trtt-cr-door-label {
-  display: flex !important;
-  flex-direction: column !important;
-  gap: 2px !important;
-  line-height: 1 !important;
-}
-
-.trtt-cr-door-label strong {
-  font-size: 11px !important;
-  letter-spacing: 0.8px !important;
-  font-weight: 900 !important;
-  color: #ffffff !important;
-  white-space: nowrap !important;
-}
-
-.trtt-cr-door-label small {
-  font-size: 8px !important;
-  letter-spacing: 1px !important;
-  color: #d9edff !important;
-  white-space: nowrap !important;
-}
-
-.trtt-cr-door-arrow {
-  margin-left: auto !important;
-  color: #ffe7ae !important;
-  font-size: 16px !important;
-}
-
-/* Body Freeze on Modal Open */
-html.trtt-cr-open,
-html.trtt-cr-open body {
-  overflow: hidden !important;
-}
-
-/* Modal Overlay */
-.trtt-cr-overlay {
-  position: fixed !important;
-  inset: 0 !important;
-  z-index: 2147483001 !important;
 /*! TRTT VOYAGE CONTROL — GOOGLE-STYLE AI ANSWER ENGINE & 21 TOOLS HUB / V106
  * Marker: TRTT MAGIC-787950 ROKSANA LOCKED
  * Design: Google Gemini AI Overview + Cosmic Glassmorphism + Mobile-First Responsive
@@ -322,8 +214,6 @@ html.trtt-cr-open body {
   transition: background 0.2s, transform 0.2s !important;
 }
 
-.trtt-cr-close:hover {
-  background: rgba(234, 67, 53, 0.6) !important;
 .trtt-room-modal {
   width: 100% !important;
   max-width: 980px !important;
@@ -427,16 +317,6 @@ html.trtt-cr-open body {
   }
 }
 
-@media screen and (max-width: 640px) {
-  .trtt-cr-shell {
-    width: 100vw !important;
-    height: 100vh !important;
-    border-radius: 0 !important;
-    border: none !important;
-  }
-  
-  .trtt-cr-overlay {
-    padding: 0 !important;
 /* ========================================= */
 /* GOOGLE-STYLE AI ANSWER ENGINE             */
 /* ========================================= */
