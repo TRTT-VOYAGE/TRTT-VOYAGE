@@ -70,7 +70,7 @@ const loaderPath = path.join(rootDir, 'trtt-loader.js');
 if (fs.existsSync(loaderPath)) {
   const loaderContent = fs.readFileSync(loaderPath, 'utf8');
   const versionMatch = loaderContent.match(/var version = "([^"]+)";/);
-  const baseMatch = loaderContent.match(/var base = "https:\/\/cdn\\.jsdelivr\\.net\/gh\/[^"]+@([0-9a-f]{40})\//);
+  const baseMatch = loaderContent.match(/var base = "https:\/\/cdn\.jsdelivr\.net\/gh\/[^"]+@([0-9a-f]{40})\//);
   if (!versionMatch || !versionMatch[1].startsWith(REQUIRED_VERSION + "-")) {
     console.error(`  ❌ Version Guard Violation: trtt-loader.js must use a version token beginning with ${REQUIRED_VERSION}-`);
     process.exit(1);
