@@ -1,12 +1,7 @@
 /*! TRTT CONTROL LOADER — VERSION 106
- * Door-only V106 assets. Cache token changes independently of app version.
- */
-(function () {
-  "use strict";
-  var base = "https://cdn.jsdelivr.net/gh/Cocvghuj/Cocvghuj-trtt-news-bot@trtt-control-v106/";
-  var version = "106-door-only-20261111";
  * Single Blogger entry point.
- * Cache-busted, uniquely named V106 assets from the reviewed control branch.
+ * Loads reviewed, immutable control assets from a pinned commit.
+ * Cache token changes independently of app version.
  */
 (function () {
   "use strict";

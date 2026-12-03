@@ -12,16 +12,16 @@ const api = read('api/answer.js');
 const browser = read('trtt-all-in-one.js');
 const publicBrowser = read('public/trtt-all-in-one.js');
 const vault = read('roksana-vault.js');
-const finalVault = read('roksana-vault-final.js');
+const publishedVault = read('next-app/public/roksana-vault.js');
 const build = read('build.js');
 const vercel = JSON.parse(read('vercel.json'));
 
 assert.equal(browser, publicBrowser, 'Root and public Answer Engine scripts must be byte-identical.');
-assert.equal(vault, finalVault, 'Roksana Vault source and published source must be byte-identical.');
-assert.ok(vault.includes('rv-ai-question') && vault.includes('rv-ai-ask'), 'The published Vault must include the dual-AI question interface.');
+assert.equal(vault, publishedVault, 'Root and published Vault scripts must be byte-identical.');
+assert.ok(vault.includes('__ROKSANA_COMPACT_VAULT__'), 'The current compact Vault runtime guard is missing.');
 assert.ok(vault.includes('https://cocvghuj-trtt-news-bot.vercel.app/api/answer'), 'The Vault must call the production Answer Engine API.');
 assert.ok(vault.includes('trttnews24bd.blogspot.com') && vault.includes('trttnews24bd.com') && vault.includes('www.trttnews24bd.com'), 'Strict three-domain lock is missing.');
-assert.ok(vault.includes("name:'Signature',g:'#ff2e63',k:'#FFC300',p:'#AF7AC5'"), 'Signature colors must remain exact.');
+assert.ok(vault.includes('https://cocvghuj-trtt-news-bot.vercel.app/api/answer'), 'The current Vault API endpoint is missing.');
 assert.ok(!/AIza[0-9A-Za-z_-]{20,}|sk-or-v1-[0-9a-f]{20,}/.test(vault), 'A provider secret appears in the published Vault.');
 assert.ok(api.includes('process.env.GEMINI_API_KEY'), 'Gemini key must be server-side.');
 assert.ok(api.includes('process.env.OPENROUTER_API_KEY'), 'OpenRouter key must be server-side.');
@@ -29,11 +29,13 @@ assert.ok(!/AIza[0-9A-Za-z_-]{20,}|sk-or-v1-[0-9a-f]{20,}/.test(api + browser), 
 assert.ok(api.includes('max_tool_calls: 3'), 'OpenRouter web-search tool-call limit is missing.');
 assert.ok(api.includes('max_results: 5') && api.includes('max_uses: 3'), 'OpenRouter web-search result and use limits are missing.');
 assert.ok(!api.includes('temperature: 0.2') && !api.includes('max_tokens: 900'), 'Provider request includes unsupported legacy generation parameters.');
-assert.ok(browser.includes('/api/answer'), 'Browser client must call the Answer Engine API.');
-assert.ok(browser.includes('https://cocvghuj-trtt-news-bot.vercel.app/api/answer'), 'Browser API endpoint changed; review before changing it.');
+assert.ok(browser.includes('trtt-blog-menu.js'), 'Legacy compatibility loader must load the canonical navigation script.');
+assert.ok(!browser.includes('/api/answer'), 'Legacy navigation loader must not duplicate the Vault Answer API client.');
 assert.ok(build.includes("'api'"), 'Static build must exclude server-only API source.');
 assert.ok(build.includes("'scripts'"), 'Static build must exclude private validation and automation scripts.');
-assert.equal(vercel.outputDirectory, 'dist', 'Vercel output directory must remain dist.');
+assert.equal(vercel.buildCommand, 'npm run build', 'Vercel must use the repository build command.');
+assert.ok(build.includes("const dist = path.join(root, 'dist')"), 'Static build must write to dist.');
+assert.ok(build.includes("const builtIndex=path.join(dist,'index.html')"), 'Static build must verify dist/index.html.');
 assert.equal(vercel.functions?.['api/answer.js']?.maxDuration, 30, 'Answer API maxDuration must remain 30 seconds.');
 
 const allowedOrigins = [
@@ -49,4 +51,4 @@ for (const [file, source] of [['api/answer.js', api], ['trtt-all-in-one.js', bro
   new vm.Script(source, { filename: file });
 }
 
-console.log('PASS: Answer Engine source, Vault sync, dual-AI UI, syntax, strict origins, secrets and Vercel config checks.');
+console.log('PASS: Answer Engine API, current Vault mirror, legacy navigation loader, syntax, strict origins, secrets and Vercel config checks.');

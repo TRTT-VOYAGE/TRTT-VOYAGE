@@ -73,6 +73,10 @@ def append_history(key: str) -> None:
     temporary.replace(HISTORY_FILE)
 
 
+class QueueNotReady(Exception):
+    """The dated queue entry is intentionally pending; no draft should be created."""
+
+
 def _load_today_route() -> tuple[dict[str, Any], dict[str, Any]]:
     today = target_date()
     if not QUEUE_FILE.is_file() or QUEUE_FILE.stat().st_size == 0:
@@ -95,8 +99,10 @@ def _load_today_route() -> tuple[dict[str, Any], dict[str, Any]]:
         raise AssertionError(f"Queue must contain exactly one entry for {today}; found {len(matches)}.")
     entry = matches[0]
     route = entry.get("route")
+    if entry.get("status") == "pending" and route is None:
+        raise QueueNotReady(f"No route is queued for {today}; safely skipping today's draft.")
     if entry.get("status") != "ready" or not isinstance(route, dict):
-        raise AssertionError(f"No route is ready for {today}; refusing to invent a route or draft.")
+        raise AssertionError(f"Queue entry for {today} is malformed; refusing to invent a route or draft.")
     required = ("from", "to", "iata_from", "iata_to", "date", "price", "airline", "category")
     missing = [field for field in required if not str(route.get(field, "")).strip()]
     if missing:
@@ -359,8 +365,12 @@ def _require_configuration() -> str:
 
 def main() -> int:
     run_started = time.monotonic()
+    try:
+        queue, route = _load_today_route()
+    except QueueNotReady as exc:
+        print(f"SKIP: {exc}")
+        return 0
     blog_id = _require_configuration()
-    queue, route = _load_today_route()
     today = target_date()
     history = load_history()
     if any(item.startswith(today + " | ") for item in history):

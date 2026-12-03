@@ -7,7 +7,7 @@ on:
       - 'fix/**'
   pull_request:
     branches:
-      - 'feature/**'
+      - main
   schedule:
     - cron: '0 2 * * *' # রাত ২টায় Nightly Health Check
   workflow_dispatch:
@@ -25,19 +25,58 @@ jobs:
         run: |
           echo "Checking TRTT files..."
           ls -R | head -n 100
-      - name: Validate JSON
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install test dependencies
         run: |
-          echo "Validating JSON..."
-          find . -name "*.json" -exec python3 -m json.tool {} > /dev/null \; && echo "All JSON OK" || echo "JSON Error Found"
-      - name: Validate CSS
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+      - name: Run Python regression tests
+        run: python -m unittest discover -s tests -v
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Run Node regression tests
+        run: npm test
+      - name: Verify static production build
+        run: npm run build
+      - name: Validate JSON (fail closed)
         run: |
-          echo "Checking CSS..."
-          find . -name "*.css" -exec echo "Found: {}" \;
-          echo "CSS Check Done"
-      - name: Validate HTML / XML Theme
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+
+          ignored = {".git", "node_modules", "dist", ".venv", "venv"}
+          files = sorted(
+              path for path in Path(".").rglob("*.json")
+              if not ignored.intersection(path.parts)
+          )
+          for path in files:
+              try:
+                  json.loads(path.read_text(encoding="utf-8"))
+              except (OSError, UnicodeError, json.JSONDecodeError) as exc:
+                  raise SystemExit(f"Invalid JSON: {path}: {exc}") from exc
+
+          try:
+              json.loads('{"broken":')
+          except json.JSONDecodeError:
+              pass
+          else:
+              raise SystemExit("Validator self-test failed to reject malformed JSON")
+
+          print(f"PASS: {len(files)} JSON files parsed; malformed JSON rejection verified.")
+          PY
+      - name: Inventory CSS (not a syntax validator)
         run: |
-          echo "Checking Blogger XML..."
-          find . -name "*.xml" -exec echo "Found Theme: {}" \;
+          find . -type f -name "*.css" -not -path "./.git/*" -print
+          echo "CSS files inventoried; no CSS syntax validation is claimed by this step."
+      - name: Inventory HTML / XML (not a syntax validator)
+        run: |
+          find . -type f \( -name "*.html" -o -name "*.xml" \) -not -path "./.git/*" -print
+          echo "HTML/XML files inventoried; no markup validation is claimed by this step."
 
   # 2. Nightly Health Check
   nightly-health:
@@ -49,8 +88,8 @@ jobs:
         run: |
           echo "=== TRTT Nightly Health Check ==="
           echo "Date: $(date)"
-          echo "Repo: ${{ github.repository }}"
-          echo "Branch: ${{ github.ref }}"
+          echo "Repo: $GITHUB_REPOSITORY"
+          echo "Branch: $GITHUB_REF"
           echo "Checking project structure..."
           ls -la
           echo "Health Check Complete - All Good"
@@ -61,15 +100,16 @@ jobs:
 
   # 4. Safe Development Check
   safe-check:
+    if: github.event_name != 'schedule'
     runs-on: ubuntu-latest
     steps:
       - name: Block Main Publish
         run: |
-          if [[ "${{ github.ref }}" == "refs/heads/main" ]]; then
+          if [[ "$GITHUB_EVENT_NAME" == "push" && "$GITHUB_REF" == "refs/heads/main" ]]; then
             echo "STOP! Main branch এ সরাসরি কাজ করা যাবে না। feature branch ব্যবহার করো।"
             exit 1
           else
-            echo "Safe: তুমি feature branch এ আছো - ${{ github.ref }} - Safe to work"
+            echo "Safe: event=$GITHUB_EVENT_NAME ref=$GITHUB_REF"
           fi
       - name: Block Live Blogger Publish
         run: |
@@ -82,17 +122,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Prepare Backup
-        env:
-          GITLAB_TOKEN: ${{ secrets.GITLAB_TOKEN }}
+      - name: Prepare temporary local archive (no external backup)
         run: |
-          echo "Preparing GitLab Backup..."
-          if [ -z "$GITLAB_TOKEN" ]; then
-            echo "INFO: GITLAB_TOKEN নাই, তাই ব্যাকআপ স্কিপ। কিন্তু রিপোর্ট রেডি।"
-            echo "ব্যাকআপ চাইলে GitHub Secrets এ GITLAB_TOKEN বসাও।"
-          else
-            echo "GITLAB_TOKEN পাওয়া গেছে - Backup Ready"
-          fi
-          tar -czf trtt-backup.tar.gz . --exclude=.git || true
-          ls -lh trtt-backup.tar.gz
-          echo "Backup file ready: trtt-backup.tar.gz"
+          set -euo pipefail
+          echo "Preparing a temporary validation archive only; no external backup is performed."
+          archive_path="$RUNNER_TEMP/trtt-validation-archive.tar.gz"
+          tar --exclude=.git -czf "$archive_path" -C "$GITHUB_WORKSPACE" .
+          ls -lh "$archive_path"
+          echo "Archive created on the ephemeral runner; it is not uploaded and is discarded after the job."

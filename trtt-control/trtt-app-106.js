@@ -1,137 +1,9 @@
-/*! TRTT UNIVERSE — THINKING ROOM MENU PLACEMENT / V106
- * Placed directly alongside the existing Blogger Menu Bar.
- * Preserves all existing Blogger menus, widgets, posts, and themes.
-/*! TRTT VOYAGE — THINKING ROOM / V106 — GOOGLE-STYLE AI ANSWER ENGINE (TEAM MAGIC ROKSANA EDITION)
+/*! TRTT VOYAGE — THINKING ROOM / V106 — GOOGLE-STYLE AI ANSWER ENGINE
  * Marker: TRTT MAGIC-787950 ROKSANA LOCKED
- * Team: Muse (CEO), Abu Taher (Publisher & Founder), Gemini & Google AI Studio (Intelligence), ChatGPT (Developer)
- * Language: English (Global Standard)
+ * Reviewed V106 single-entry implementation.
  */
 (function () {
   "use strict";
-
-  if (window.__TRTT_UNIVERSE_ROOM_V106__) return;
-  window.__TRTT_UNIVERSE_ROOM_V106__ = true;
-
-  function el(tag, className, text) {
-    var node = document.createElement(tag);
-    if (className) node.className = className;
-    if (text !== undefined) node.textContent = text;
-    return node;
-  }
-
-  function findMountPoint() {
-    // 1. Direct Blogger Main Menu container
-    var mainMenu = document.querySelector("#header-wrap #main-menu") ||
-                   document.querySelector(".header-menu #main-menu") ||
-                   document.getElementById("main-menu");
-
-    if (mainMenu) return mainMenu;
-
-    // 2. Parent Header Menu container
-    var headerMenu = document.querySelector("#header-wrap .header-menu") ||
-                     document.querySelector(".header-menu");
-
-    if (headerMenu) return headerMenu;
-
-    // 3. Header Container row
-    var headerRow = document.querySelector("#header-wrap .container") ||
-                    document.querySelector("#header-wrap");
-
-    return headerRow || document.body;
-  }
-
-  function build() {
-    if (!document.body || document.getElementById("trtt-thinking-room-trigger")) return;
-
-    // Thinking Room Launcher Button (Styled for header menu bar placement)
-    var door = el("button", "trtt-cr-door trtt-menu-door");
-    door.id = "trtt-thinking-room-trigger";
-    door.type = "button";
-    door.setAttribute("aria-label", "Enter the TRTT Thinking Room");
-    door.setAttribute("aria-controls", "trtt-room-overlay");
-    door.setAttribute("aria-expanded", "false");
-
-    door.appendChild(el("span", "trtt-cr-door-mark", "✦"));
-
-    var label = el("span", "trtt-cr-door-label");
-    label.appendChild(el("strong", "", "THINKING ROOM"));
-    label.appendChild(el("small", "", "ENTER THE UNIVERSE"));
-    door.appendChild(label);
-
-    door.appendChild(el("span", "trtt-cr-door-arrow", "↗"));
-
-    // Modal Overlay
-    var overlay = el("div", "trtt-cr-overlay");
-    overlay.id = "trtt-room-overlay";
-    overlay.setAttribute("role", "dialog");
-    overlay.setAttribute("aria-modal", "true");
-    overlay.setAttribute("aria-hidden", "true");
-    overlay.setAttribute("aria-label", "TRTT Universe Thinking Room");
-
-    var shell = el("div", "trtt-cr-shell");
-
-    var close = el("button", "trtt-cr-close", "×");
-    close.type = "button";
-    close.setAttribute("aria-label", "Close Thinking Room");
-
-    var frame = el("iframe", "trtt-universe-frame");
-    frame.id = "trtt-universe-frame";
-    frame.title = "TRTT Universe — Team Magic";
-    frame.loading = "eager";
-    frame.referrerPolicy = "strict-origin-when-cross-origin";
-    frame.setAttribute("allow", "clipboard-write");
-    frame.src = "https://cdn.jsdelivr.net/gh/Cocvghuj/Cocvghuj-trtt-news-bot@029dc213ca60e9e90390aeb7a74a1fb141cfd92f/trtt-control/trtt-universe-thinking-room-106.html";
-
-    shell.appendChild(frame);
-    shell.appendChild(close);
-    overlay.appendChild(shell);
-
-    function open() {
-      overlay.classList.add("is-open");
-      overlay.setAttribute("aria-hidden", "false");
-      document.documentElement.classList.add("trtt-cr-open");
-      door.setAttribute("aria-expanded", "true");
-      close.focus();
-    }
-
-    function shut() {
-      overlay.classList.remove("is-open");
-      overlay.setAttribute("aria-hidden", "true");
-      document.documentElement.classList.remove("trtt-cr-open");
-      door.setAttribute("aria-expanded", "false");
-      door.focus();
-    }
-
-    door.addEventListener("click", open);
-    close.addEventListener("click", shut);
-
-    overlay.addEventListener("click", function (event) {
-      if (event.target === overlay) shut();
-    });
-
-    document.addEventListener("keydown", function (event) {
-      if (overlay.classList.contains("is-open") && event.key === "Escape") {
-        event.preventDefault();
-        shut();
-      }
-    });
-
-    // Mount overlay directly in body
-    document.body.appendChild(overlay);
-
-    // Mount launcher directly alongside the Blogger Menu Bar
-    var mount = findMountPoint();
-    if (mount) {
-      mount.appendChild(door);
-    } else {
-      document.body.appendChild(door);
-    }
-  }
-
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", build, { once: true });
-  } else {
-    build();
   if (window.__TRTT_APP_106_ACTIVE__) return;
   window.__TRTT_APP_106_ACTIVE__ = true;
 
@@ -147,27 +19,27 @@
   ];
 
   var SERVICES_21 = [
-    { name: "Aviasales", cat: "Flights", domain: "aviasales.com", icon: "✈️", url: "https://aviasales.tpo.lv/Fb8U9yav?marker=787950", desc: "Compare low fares across 1,000+ airlines & global travel sites." },
-    { name: "AirHelp", cat: "600€ Claim", domain: "airhelp.com", icon: "⚖️", url: "https://airhelp.tpo.lv/3ItXS0E4?marker=787950", desc: "Claim up to €600 compensation for delayed, cancelled or overbooked flights." },
-    { name: "Compensair", cat: "EU Claim", domain: "compensair.com", icon: "🛡️", url: "https://compensair.tpo.lv/YgVXgRnB?marker=787950", desc: "No-win-no-fee European passenger rights compensation enforcement." },
-    { name: "Kiwitaxi", cat: "Taxi/Transfer", domain: "kiwitaxi.com", icon: "🚕", url: "https://kiwitaxi.tpo.lv/tIZcbMOB?marker=787950", desc: "Fixed-rate airport transfers & door-to-door chauffeured rides worldwide." },
-    { name: "GetTransfer", cat: "Chauffeured", domain: "gettransfer.com", icon: "🚘", url: "https://gettransfer.tpo.lv/1u8zRU5s?marker=787950", desc: "Worldwide transfer bookings with driver bidding for lowest prices." },
-    { name: "Intui.travel", cat: "Airport Ride", domain: "intui.travel", icon: "🚐", url: "https://intui.tpo.lv/tiSkz4Yq?marker=787950", desc: "Global airport shuttle, minivan, and VIP private car transfers." },
-    { name: "Welcome Pickups", cat: "Pickups", domain: "welcomepickups.com", icon: "📍", url: "https://tpo.lv/h3LrTZcS?marker=787950", desc: "English-speaking drivers, curated local tips, and personalized meet & greet." },
-    { name: "Localrent", cat: "Car Rental", domain: "localrent.com", icon: "🚗", url: "https://localrent.tpo.lv/4jd1IRQG?marker=787950", desc: "Best local car hire in Europe & Mediterranean with low deposits." },
-    { name: "EconomyBookings", cat: "Car Rental", domain: "economybookings.com", icon: "🚙", url: "https://economybookings.tpo.lv/pyHqRiOo?marker=787950", desc: "Worldwide car rental comparison with transparent pricing and top brands." },
-    { name: "QEEQ", cat: "Deals & Cars", domain: "qeeq.com", icon: "🏎️", url: "https://qeeq.tpo.lv/HKhCeDhY?marker=787950", desc: "Car rentals featuring price-drop refund protection and VIP discounts." },
-    { name: "Airalo", cat: "Global eSIM", domain: "airalo.com", icon: "📶", url: "https://airalo.tpo.lv/ZZoQC7Mz?marker=787950", desc: "Digital 5G travel eSIMs for 200+ countries with instant QR activation." },
-    { name: "Yesim", cat: "Travel eSIM", domain: "yesim.app", icon: "📲", url: "https://yesim.tpo.lv/krzFKLpg?marker=787950", desc: "High-speed and unlimited data eSIM plans for Europe and overseas trips." },
-    { name: "Drimsim", cat: "Universal SIM", domain: "drimsim.com", icon: "🌐", url: "https://drimsim.tpo.lv/Ly7ywlY8?marker=787950", desc: "Universal physical SIM & eSIM connecting you seamlessly across borders." },
-    { name: "Saily", cat: "Nord eSIM", domain: "saily.com", icon: "🛡️", url: "https://saily.tpo.lv/ssekmS4X?marker=787950", desc: "Secure international travel eSIM powered by the creators of NordVPN." },
-    { name: "Tiqets", cat: "Tickets", domain: "tiqets.com", icon: "🎟️", url: "https://tiqets.tpo.lv/bnx8pnF6?marker=787950", desc: "Instant mobile admission to famous museums, castles, and historic venues." },
-    { name: "Klook", cat: "Tours & Transit", domain: "klook.com", icon: "🎢", url: "https://klook.tpo.lv/TWKnemhz?marker=787950", desc: "Theme park passes, bullet trains, day tours, and outdoor adventures." },
-    { name: "Go City", cat: "City Passes", domain: "gocity.com", icon: "🎫", url: "https://gocity.tpo.lv/QSQw8FwU?marker=787950", desc: "All-inclusive multi-attraction city passes saving up to 50% on sightseeing." },
-    { name: "KKday", cat: "Experiences", domain: "kkday.com", icon: "🗺️", url: "https://kkday.tpo.lv/JaAfTgGF?marker=787950", desc: "Curated local experiences, island hopping, and authentic travel activities." },
-    { name: "Radical Storage", cat: "Luggage", domain: "radicalstorage.com", icon: "🧳", url: "https://radicalstorage.tpo.lv/WkGqxIsD?marker=787950", desc: "Secure luggage storage near train stations, airports, and city hubs worldwide." },
-    { name: "Amazon Flight Gear", cat: "Travel Gear", domain: "amazon.com", icon: "🎒", url: "https://amzn.to/4shg6Hn?marker=787950", desc: "Curated flight backpacks, carry-on bags, power banks, and accessories." },
-    { name: "SuperStore Portal", cat: "21-in-1 Hub", domain: "vercel.app", icon: "🚀", url: "https://cocvghuj-trtt-news-bot.vercel.app/?marker=787950", desc: "Complete 21-in-1 travel dashboard uniting all verified tools under one roof." }
+    { name: "Aviasales", cat: "Flights", domain: "aviasales.tpo.lv", icon: "✈️", url: "https://aviasales.tpo.lv/Fb8U9yav?marker=787950", desc: "Flight search and route comparison" },
+    { name: "Klook", cat: "Tours & tickets", domain: "klook.tpo.lv", icon: "🎟️", url: "https://klook.tpo.lv/TWKnemhz?marker=787950", desc: "Tours, local activities and transit experiences" },
+    { name: "Airalo", cat: "eSIM & connectivity", domain: "airalo.tpo.lv", icon: "📶", url: "https://airalo.tpo.lv/ZZoQC7Mz?marker=787950", desc: "International eSIM plans" },
+    { name: "GetTransfer", cat: "Airport transfers", domain: "gettransfer.tpo.lv", icon: "🚐", url: "https://gettransfer.tpo.lv/1u8zRU5s?marker=787950", desc: "Private rides and transfer options" },
+    { name: "Drimsim", cat: "eSIM & connectivity", domain: "drimsim.tpo.lv", icon: "📶", url: "https://drimsim.tpo.lv/Ly7ywlY8?marker=787950", desc: "International SIM connectivity" },
+    { name: "Getrentacar", cat: "Car rental", domain: "getrentacar.tpo.lv", icon: "🚗", url: "https://getrentacar.tpo.lv/VZe2HcGc?marker=787950", desc: "Car-rental marketplace" },
+    { name: "AirHelp", cat: "Passenger rights", domain: "airhelp.tpo.lv", icon: "⚖️", url: "https://airhelp.tpo.lv/3ItXS0E4?marker=787950", desc: "Flight disruption and compensation support" },
+    { name: "Go City", cat: "Tours & tickets", domain: "gocity.tpo.lv", icon: "🎟️", url: "https://gocity.tpo.lv/QSQw8FwU?marker=787950", desc: "City passes and attractions" },
+    { name: "EconomyBookings", cat: "Car rental", domain: "economybookings.tpo.lv", icon: "🚗", url: "https://economybookings.tpo.lv/pyHqRiOo?marker=787950", desc: "Worldwide car-rental options" },
+    { name: "QEEQ", cat: "Car rental", domain: "qeeq.tpo.lv", icon: "🚗", url: "https://qeeq.tpo.lv/HKhCeDhY?marker=787950", desc: "Car-rental booking options" },
+    { name: "Tiqets", cat: "Tours & tickets", domain: "tiqets.tpo.lv", icon: "🎟️", url: "https://tiqets.tpo.lv/bnx8pnF6?marker=787950", desc: "Museum and attraction tickets" },
+    { name: "Airport & hotel pickups", cat: "Airport transfers", domain: "tpo.lv", icon: "🚐", url: "https://tpo.lv/h3LrTZcS?marker=787950", desc: "Airport and hotel pickup services" },
+    { name: "Localrent", cat: "Car rental", domain: "localrent.tpo.lv", icon: "🚗", url: "https://localrent.tpo.lv/4jd1lRQG?marker=787950", desc: "Local car-rental providers" },
+    { name: "Kiwitaxi", cat: "Airport transfers", domain: "kiwitaxi.tpo.lv", icon: "🚐", url: "https://kiwitaxi.tpo.lv/tlZcbMOB?marker=787950", desc: "Airport transfers and pre-booked rides" },
+    { name: "Yesim", cat: "eSIM & connectivity", domain: "yesim.tpo.lv", icon: "📶", url: "https://yesim.tpo.lv/krzFKLpg?marker=787950", desc: "Travel eSIM data plans" },
+    { name: "Compensair", cat: "Passenger rights", domain: "compensair.tpo.lv", icon: "⚖️", url: "https://compensair.tpo.lv/YgVXgRnB?marker=787950", desc: "Flight compensation claim support" },
+    { name: "Saily", cat: "eSIM & connectivity", domain: "saily.tpo.lv", icon: "📶", url: "https://saily.tpo.lv/ssekmS4X?marker=787950", desc: "Digital SIM plans for travel" },
+    { name: "KKday", cat: "Tours & tickets", domain: "kkday.tpo.lv", icon: "🎟️", url: "https://kkday.tpo.lv/JaAfTgGF?marker=787950", desc: "Tours and travel experiences" },
+    { name: "Intui", cat: "Airport transfers", domain: "intui.tpo.lv", icon: "🚐", url: "https://intui.tpo.lv/tiSkz4Yq?marker=787950", desc: "Airport transfer services" },
+    { name: "Radical Storage", cat: "Luggage storage", domain: "radicalstorage.tpo.lv", icon: "🧳", url: "https://radicalstorage.tpo.lv/WkGqxIsD?marker=787950", desc: "City luggage-storage locations" },
+    { name: "Amazon Travel Essentials", cat: "Travel essentials", domain: "amzn.to", icon: "🧳", url: "https://amzn.to/4shg6Hn?marker=787950", desc: "Travel accessories and flight essentials" }
   ];
 
   var QUICK_PROMPTS = [
