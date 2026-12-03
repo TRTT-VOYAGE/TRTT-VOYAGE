@@ -89,7 +89,7 @@ class DraftOnlyPolicyTests(unittest.TestCase):
         else:
             self.assertIn(entry["status"], {"pending", "blocked"})
             self.assertIsNone(entry.get("route"))
-            with self.assertRaisesRegex(AssertionError, f"No route is ready for {today}"):
+            with self.assertRaisesRegex(engine.QueueNotReady, f"No route is queued for {today}"):
                 engine._load_today_route()
 
     def test_content_accepts_a_non_default_https_image(self):
