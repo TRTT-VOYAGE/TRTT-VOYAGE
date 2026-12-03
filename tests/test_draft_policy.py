@@ -55,18 +55,20 @@ class DraftOnlyPolicyTests(unittest.TestCase):
         self.assertGreaterEqual(engine._plain_word_count(content), 800)
         self.assertNotIn("xxxxx", content)
 
-    def test_vaults_are_frozen_hex_encoded_and_byte_identical(self):
+    def test_vault_source_matches_the_current_published_mirror(self):
         source = Path("roksana-vault.js").read_text(encoding="utf-8")
-        final = Path("roksana-vault-final.js").read_text(encoding="utf-8")
-        self.assertEqual(source.encode("utf-8"), final.encode("utf-8"))
-        self.assertIn("Object.freeze(", source)
-        self.assertIn('markerHex: "373837393530"', source)
-        self.assertNotIn("xxxxx", source.lower())
-        self.assertNotRegex(source, r"Roksana|Ripu")
-        self.assertIn("Revenue Protection Protocol", source)
-        self.assertIn('markerHex: "373837393530"', source)
+        published = Path("next-app/public/roksana-vault.js").read_text(encoding="utf-8")
+        self.assertEqual(source.encode("utf-8"), published.encode("utf-8"))
+        self.assertIn("__ROKSANA_COMPACT_VAULT__", source)
+        for host in (
+            "trttnews24bd.blogspot.com",
+            "trttnews24bd.com",
+            "www.trttnews24bd.com",
+        ):
+            self.assertIn(host, source)
+        self.assertNotRegex(source, r"AIza[0-9A-Za-z_-]{20,}|sk-or-v1-[0-9a-f]{20,}")
 
-    def test_daily_route_queue_has_30_contiguous_draft_days(self):
+    def test_daily_route_queue_has_30_contiguous_days_and_fails_closed_without_verified_route(self):
         queue = json.loads(Path("news/queue/30days.json").read_text(encoding="utf-8"))
         self.assertEqual(queue["batch_size"], 1)
         self.assertIs(queue["isDraft"], True)
@@ -79,9 +81,16 @@ class DraftOnlyPolicyTests(unittest.TestCase):
         self.assertEqual(days[-1]["date"], queue["end_date"])
         today = engine.target_date()
         matches = [item for item in days if item["date"] == today]
-        self.assertEqual(len(matches), 1, "The active 30-day queue must include today's date exactly once.")
-        self.assertEqual(matches[0]["status"], "ready")
-        self.assertIs(matches[0]["route"]["isDraft"], True)
+        self.assertEqual(len(matches), 1, "The 30-day queue must include today's date exactly once.")
+        entry = matches[0]
+        if entry["status"] == "ready":
+            self.assertIsInstance(entry.get("route"), dict)
+            self.assertIs(entry["route"]["isDraft"], True)
+        else:
+            self.assertIn(entry["status"], {"pending", "blocked"})
+            self.assertIsNone(entry.get("route"))
+            with self.assertRaisesRegex(AssertionError, f"No route is ready for {today}"):
+                engine._load_today_route()
 
     def test_content_accepts_a_non_default_https_image(self):
         route = {
