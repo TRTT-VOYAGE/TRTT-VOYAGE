@@ -25,6 +25,24 @@ jobs:
         run: |
           echo "Checking TRTT files..."
           ls -R | head -n 100
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install test dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+      - name: Run Python regression tests
+        run: python -m unittest discover -s tests -v
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Run Node regression tests
+        run: npm test
+      - name: Verify static production build
+        run: npm run build
       - name: Validate JSON (fail closed)
         run: |
           python3 - <<'PY'
