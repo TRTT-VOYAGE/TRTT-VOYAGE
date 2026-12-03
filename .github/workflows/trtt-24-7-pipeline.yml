@@ -108,6 +108,7 @@ jobs:
         run: |
           set -euo pipefail
           echo "Preparing a temporary validation archive only; no external backup is performed."
-          tar -czf trtt-backup.tar.gz . --exclude=.git
-          ls -lh trtt-backup.tar.gz
+          archive_path="$RUNNER_TEMP/trtt-validation-archive.tar.gz"
+          tar -czf "$archive_path" --exclude=.git -C "$GITHUB_WORKSPACE" .
+          ls -lh "$archive_path"
           echo "Archive created on the ephemeral runner; it is not uploaded and is discarded after the job."
