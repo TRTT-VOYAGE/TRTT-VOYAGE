@@ -4,6 +4,8 @@ on:
   push:
     branches:
       - trtt-voyage-rebrand-draft
+      - 'feature/**'
+      - 'fix/**'
   pull_request:
     branches:
       - main
