@@ -33,7 +33,9 @@ assert.ok(browser.includes('trtt-blog-menu.js'), 'Legacy compatibility loader mu
 assert.ok(!browser.includes('/api/answer'), 'Legacy navigation loader must not duplicate the Vault Answer API client.');
 assert.ok(build.includes("'api'"), 'Static build must exclude server-only API source.');
 assert.ok(build.includes("'scripts'"), 'Static build must exclude private validation and automation scripts.');
-assert.equal(vercel.outputDirectory, 'dist', 'Vercel output directory must remain dist.');
+assert.equal(vercel.buildCommand, 'npm run build', 'Vercel must use the repository build command.');
+assert.ok(build.includes("const dist = path.join(root, 'dist')"), 'Static build must write to dist.');
+assert.ok(build.includes("const builtIndex=path.join(dist,'index.html')"), 'Static build must verify dist/index.html.');
 assert.equal(vercel.functions?.['api/answer.js']?.maxDuration, 30, 'Answer API maxDuration must remain 30 seconds.');
 
 const allowedOrigins = [
