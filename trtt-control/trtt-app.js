@@ -190,9 +190,14 @@
   // source URLs are untrusted input and must never become javascript:/data: links.
   function safeExternalUrl(value) {
     if (typeof value !== "string" || !value.trim()) return null;
+    var candidate = value.trim();
+    // Require an explicit HTTPS URL. Reject protocol-relative and
+    // backslash-normalized destinations before parsing untrusted API data.
+    if (candidate.indexOf("\\\\") !== -1 || candidate.indexOf("//") === 0) return null;
     try {
-      var parsed = new URL(value, window.location.href);
-      if (parsed.protocol !== "https:" || parsed.username || parsed.password) return null;
+      var parsed = new URL(candidate);
+      if (parsed.protocol !== "https:" || !parsed.hostname ||
+          parsed.username || parsed.password) return null;
       return parsed.href;
     } catch (error) {
       return null;
