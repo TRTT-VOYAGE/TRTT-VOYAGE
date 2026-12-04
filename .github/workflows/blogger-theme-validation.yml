@@ -1,0 +1,31 @@
+name: Blogger Theme Source Validation
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "TRTT-Voyage-Generation-2-ULTIMATE.xml"
+      - "scripts/validate_blogger_theme.py"
+      - ".github/workflows/blogger-theme-validation.yml"
+  push:
+    branches: [main]
+    paths:
+      - "TRTT-Voyage-Generation-2-ULTIMATE.xml"
+      - "scripts/validate_blogger_theme.py"
+      - ".github/workflows/blogger-theme-validation.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate-theme:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate Blogger theme XML and policy
+        run: python scripts/validate_blogger_theme.py
