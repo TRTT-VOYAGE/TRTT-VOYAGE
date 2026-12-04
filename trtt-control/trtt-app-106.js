@@ -132,6 +132,8 @@
     document.addEventListener("DOMContentLoaded", build, { once: true });
   } else {
     build();
+  }
+
   if (window.__TRTT_APP_106_ACTIVE__) return;
   window.__TRTT_APP_106_ACTIVE__ = true;
 
