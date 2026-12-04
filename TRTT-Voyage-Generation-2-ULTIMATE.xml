@@ -13,6 +13,9 @@ html{scroll-behavior:smooth}
 body{margin:0;background:var(--trtt-white);color:var(--trtt-midnight);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
 a{color:var(--trtt-piyaji);text-decoration:none}
 a:hover,a:focus{color:var(--trtt-midnight);text-decoration:underline}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--trtt-diamond);outline-offset:3px;border-radius:4px}
+.skip-link{position:absolute;left:12px;top:-60px;z-index:9999;padding:10px 14px;background:var(--trtt-diamond);color:var(--trtt-midnight);font-weight:800;border-radius:8px}
+.skip-link:focus{top:12px}
 img{max-width:100%;height:auto}
 #trtt-shell{max-width:var(--trtt-width);margin:auto;padding:0 20px}
 #trtt-top{background:var(--trtt-midnight);color:var(--trtt-white);border-bottom:3px solid var(--trtt-gold)}
@@ -50,6 +53,7 @@ img{max-width:100%;height:auto}
   ]]></b:skin>
 </head>
 <body>
+  <a class='skip-link' href='#main-wrapper'>Skip to main content</a>
   <div id='trtt-top'>
     <div id='trtt-shell'>
       <b:section id='header' class='header' maxwidgets='1' showaddelement='no'>
@@ -63,7 +67,7 @@ img{max-width:100%;height:auto}
         </b:widget>
       </b:section>
     </div>
-    <div id='trtt-menu'><div id='trtt-shell'>
+    <nav aria-label='Primary navigation'><div id='trtt-menu'><div id='trtt-shell'>
       <b:section id='navigation' class='navigation' maxwidgets='1' showaddelement='no'>
         <b:widget id='LinkList74' type='LinkList' title='Main Navigation' locked='true' version='2' visible='true'>
           <b:widget-settings>
@@ -79,7 +83,7 @@ img{max-width:100%;height:auto}
           <b:includable id='main'><ul><b:loop values='data:links' var='link'><li><a expr:href='data:link.target'><data:link.name/></a></li></b:loop></ul></b:includable>
         </b:widget>
       </b:section>
-    </div></div>
+    </div></div></nav>
   </div>
   <div id='trtt-shell'>
     <b:if cond='data:view.isHomepage'>
@@ -90,7 +94,7 @@ img{max-width:100%;height:auto}
       </section>
     </b:if>
     <div id='trtt-main-grid'>
-      <main id='main-wrapper'>
+      <main id='main-wrapper' aria-label='Main content' tabindex='-1'>
         <b:section id='main' class='main' maxwidgets='1' showaddelement='no'>
           <b:widget id='Blog1' type='Blog' title='Posts' locked='true' version='2' visible='true'>
             <b:widget-settings>
@@ -106,7 +110,7 @@ img{max-width:100%;height:auto}
           </b:widget>
         </b:section>
       </main>
-      <aside id='sidebar-wrapper'>
+      <aside id='sidebar-wrapper' aria-label='Sidebar'>
         <b:section id='sidebar' class='sidebar' maxwidgets='20' showaddelement='yes'>
           <b:widget id='PopularPosts1' type='PopularPosts' title='Popular Posts' version='2' visible='true'><b:includable id='main'><div class='widget-content'><b:loop values='data:posts' var='post'><p><a expr:href='data:post.href'><data:post.title/></a></p></b:loop></div></b:includable></b:widget>
           <b:widget id='PopularPosts2' type='PopularPosts' title='Travel Highlights' version='2' visible='true'><b:includable id='main'><div class='widget-content'><b:loop values='data:posts' var='post'><p><a expr:href='data:post.href'><data:post.title/></a></p></b:loop></div></b:includable></b:widget>
@@ -136,13 +140,13 @@ img{max-width:100%;height:auto}
   </div>
   <footer id='footer-wrapper'><div id='trtt-shell'>
     <div id='trtt-footer-motto'>TRTT Voyage — From Vision to Global Brand! Explore Beyond. Discover Everything. ONE TEAM. ONE VISION. ONE JOURNEY.</div>
-    <div id='trtt-footer-links'>
+    <nav id='trtt-footer-links' aria-label='Footer navigation'>
       <a href='https://www.trttvoyage.com/'>Official Website</a>
       <a href='https://whatsapp.com/channel/0029Vb8co9VDeONEz0B5e51M'>WhatsApp Channel</a>
       <a href='https://t.me/trttnews24bd'>Telegram Channel</a>
       <a href='https://www.facebook.com/profile.php?id=61595319351601'>Facebook</a>
       <a href='https://buymeacoffee.com/engrtaher20'>Buy Me a Coffee</a>
-    </div>
+    </nav>
   </div></footer>
 </body>
 </html>
