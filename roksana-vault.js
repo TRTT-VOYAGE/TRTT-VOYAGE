@@ -141,7 +141,7 @@ function markup(){
   brand.appendChild(makeNode('span','rv-lock-status','🔒 Strict Locked'));
   top.appendChild(brand);
   var clock=makeNode('div','time','LIVE THEME · 10 SEC · ');
-  clock.appendChild(makeNode('span','', '--:--')).lastChild.id='rv-clock';
+  var clockText=makeNode('span','','--:--');clockText.id='rv-clock';clock.appendChild(clockText);
   top.appendChild(clock);
   app.appendChild(top);
 
