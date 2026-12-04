@@ -1,6 +1,8 @@
 "use strict";
 const test = require("node:test");
 const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
 const { handlePublicTools } = require("../private/api-handlers/public-tools");
 
 function response() {
@@ -62,4 +64,34 @@ test("unknown route is rejected", () => {
   const res = response();
   handlePublicTools(request("GET", "/api/public-tools?route=unknown"), res, "unknown");
   assert.equal(res.statusCode, 404);
+});
+
+test("Vercel rewrites preserve all six legacy endpoint paths", () => {
+  const config = JSON.parse(fs.readFileSync(path.join(process.cwd(), "vercel.json"), "utf8"));
+  const rewrites = new Map(config.rewrites.map(rule => [rule.source, rule.destination]));
+  const expected = {
+    "/api/health": "/api/public-tools?route=health",
+    "/api/flight-tracker": "/api/public-tools?route=flight-tracker",
+    "/api/telegram-join": "/api/public-tools?route=telegram-join",
+    "/api/vault-click": "/api/public-tools?route=vault-click",
+    "/api/visa-check": "/api/public-tools?route=visa-check",
+    "/api/command-center/health": "/api/public-tools?route=command-center-health"
+  };
+  for (const [source, destination] of Object.entries(expected)) {
+    assert.equal(rewrites.get(source), destination, source);
+  }
+  assert.ok(config.rewrites.findIndex(rule => rule.source === "/api/:path*") >
+    Math.max(...Object.keys(expected).map(source => config.rewrites.findIndex(rule => rule.source === source))),
+    "specific API rewrites must precede the generic API rewrite");
+});
+
+test("API function entrypoint count stays within Vercel Hobby limit", () => {
+  function countJs(directory) {
+    return fs.readdirSync(directory, { withFileTypes: true }).reduce((total, entry) => {
+      const full = path.join(directory, entry.name);
+      if (entry.isDirectory()) return total + countJs(full);
+      return total + (entry.isFile() && entry.name.endsWith(".js") ? 1 : 0);
+    }, 0);
+  }
+  assert.ok(countJs(path.join(process.cwd(), "api")) <= 12, "Vercel Hobby supports at most 12 Serverless Functions");
 });
