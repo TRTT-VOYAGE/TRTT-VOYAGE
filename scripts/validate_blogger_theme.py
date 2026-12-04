@@ -38,6 +38,19 @@ for token in ("Mitti", "Way2Themes", "SoraTemplates", "LiveBlogger", "trttnews24
         fail(f"Third-party/legacy brand residue: {token}")
 if "https://www.trttvoyage.com/" not in raw:
     fail("Canonical TRTT website link missing.")
+
+if "class='skip-link' href='#main-wrapper'" not in raw:
+    fail("Accessible skip link missing.")
+if "<nav aria-label='Primary navigation'>" not in raw:
+    fail("Primary navigation landmark missing.")
+if "aria-label='Main content' tabindex='-1'" not in raw:
+    fail("Accessible main-content landmark/skip target missing.")
+if "aria-label='Sidebar'" not in raw:
+    fail("Sidebar landmark missing.")
+if "aria-label='Footer navigation'" not in raw:
+    fail("Footer navigation landmark missing.")
+if "a:focus-visible" not in raw:
+    fail("Visible keyboard focus styles missing.")
 for color in PALETTE:
     if color.lower() not in raw.lower():
         fail(f"Required brand color missing: {color}")
