@@ -19,7 +19,7 @@ const vercel = JSON.parse(read('vercel.json'));
 assert.equal(browser, publicBrowser, 'Root and public Answer Engine scripts must be byte-identical.');
 assert.equal(vault, finalVault, 'Roksana Vault source and published source must be byte-identical.');
 assert.ok(vault.includes('rv-ai-question') && vault.includes('rv-ai-ask'), 'The published Vault must include the dual-AI question interface.');
-const answerFetch = vault.match(/fetch\\(\\s*(['"])(https:\\/\\/[^'"]+)\\1/);
+const answerFetch = vault.match(/fetch\(\s*(['"])(https:\/\/[^'"]+)\1/);
 assert.ok(answerFetch, 'The Vault must call the production Answer Engine API.');
 const expectedAnswerEndpoint = new URL('https://cocvghuj-trtt-news-bot.vercel.app/api/answer');
 const actualAnswerEndpoint = new URL(answerFetch[2]);
