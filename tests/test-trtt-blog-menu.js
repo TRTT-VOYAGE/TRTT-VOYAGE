@@ -45,7 +45,7 @@ function makeContext(config, fetchFails) {
 
   const document = {
     readyState: "complete",
-    currentScript: { src: "https://cocvghuj-trtt-news-bot-git-main-trtt6.vercel.app/trtt-blog-menu.js" },
+    currentScript: { src: "https://cocvghuj-trtt-news-bot.vercel.app/trtt-blog-menu.js" },
     querySelectorAll(selector) {
       assert.equal(selector, "#main-menu-nav");
       return navs;
@@ -91,7 +91,11 @@ async function main() {
     assert.equal(nav.children[0].children[0].href, "https://www.trttvoyage.com/");
   }
 
-  const failedNavs = makeContext({ menu: [{ label: "Unsafe", href: "javascript:alert(1)" }] }, false);
+  const failedNavs = makeContext({ menu: [
+    { label: "Unsafe scheme", href: "javascript:alert(1)" },
+    { label: "Protocol-relative", href: "//evil.example/path" },
+    { label: "Unapproved host", href: "https://evil.example/path" }
+  ] }, false);
   await flushPromises();
   for (const nav of failedNavs) {
     assert.equal(nav.children.length, 1);
