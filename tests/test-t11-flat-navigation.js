@@ -20,7 +20,7 @@ assert.deepEqual(labels, [
   "Travel Tools ↗"
 ]);
 assert.equal((nav[0].match(/<a\b/g) || []).length, 7, "primary menu must stay compact");
-assert.match(nav[0], /href="https:\/\/cocvghuj-trtt-news-bot\.vercel\.app\/?marker=787950"/);
+assert.ok(nav[0].includes(`href="https://cocvghuj-trtt-news-bot.vercel.app/?marker=787950"`), "existing Travel Tools URL and marker must be preserved");
 assert.match(html, /aria-controls="primary-nav"/, "mobile toggle must still control the menu");
 assert.match(html, /id="ride-stay"/, "secondary travel destinations remain reachable in page content");
 assert.match(html, /id="experiences"/, "experience destination remains reachable in page content");
