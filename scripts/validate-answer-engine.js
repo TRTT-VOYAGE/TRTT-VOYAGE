@@ -33,7 +33,9 @@ assert.ok(browser.includes('trtt-blog-menu.js'), 'Legacy loader must load the ca
 assert.ok(vault.includes('https://cocvghuj-trtt-news-bot.vercel.app/api/answer'), 'Final Vault browser client must call the Answer Engine API.');
 assert.ok(build.includes("'api'"), 'Static build must exclude server-only API source.');
 assert.ok(build.includes("'scripts'"), 'Static build must exclude private validation and automation scripts.');
-assert.equal(vercel.outputDirectory, 'dist', 'Vercel output directory must remain dist.');
+assert.equal(vercel.framework, 'vite', 'Vercel framework must remain Vite.');
+assert.equal(vercel.buildCommand, 'npm run build', 'Vercel must use the reviewed build command.');
+assert.ok(build.includes("const dist = path.join(root, 'dist')"), 'The reviewed build script must emit the dist directory.');
 assert.equal(vercel.functions?.['api/answer.js']?.maxDuration, 30, 'Answer API maxDuration must remain 30 seconds.');
 
 const allowedOrigins = [
