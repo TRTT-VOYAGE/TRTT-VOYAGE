@@ -30,10 +30,15 @@
         return local.origin === window.location.origin ? local.href : null;
       }
       var external = new URL(value);
-      // The menu has one approved external destination; reject arbitrary
-      // hosts, credentials, non-HTTPS schemes, and protocol-relative URLs.
+      // Allow only the known TRTT website origins and the existing tools host.
+      // Reject arbitrary hosts, credentials, non-HTTPS schemes and protocol-relative URLs.
+      var approvedOrigins = [
+        "https://cocvghuj-trtt-news-bot.vercel.app",
+        "https://trttvoyage.com",
+        "https://www.trttvoyage.com"
+      ];
       if (external.protocol !== "https:" ||
-          external.origin !== "https://cocvghuj-trtt-news-bot.vercel.app" ||
+          approvedOrigins.indexOf(external.origin) === -1 ||
           external.username || external.password) return null;
       return external.href;
     } catch (error) {
