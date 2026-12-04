@@ -201,7 +201,8 @@
 
   function makeRoute(tuple) {
     var a = node("a", "trtt-route-bubble");
-    var routeUrl = safeExternalUrl(tuple[2]);\n    if (!routeUrl) return null;\n    a.href = routeUrl;
+    var routeUrl = safeExternalUrl(tuple[2]);
+    if (!routeUrl) return null;\n    a.href = routeUrl;
     a.appendChild(node("strong", "", tuple[0]));
     a.appendChild(node("span", "", tuple[1]));
     return a;
@@ -519,7 +520,8 @@
           var srcGrid = node("div", "trtt-sources-grid");
           fb.sources.forEach(function (s) {
             var sc = node("a", "trtt-source-card");
-            var fallbackSourceUrl = safeExternalUrl(s.url);\n            if (!fallbackSourceUrl) return;\n            sc.href = fallbackSourceUrl;
+            var fallbackSourceUrl = safeExternalUrl(s.url);
+            if (!fallbackSourceUrl) return;\n            sc.href = fallbackSourceUrl;
             sc.target = "_blank";
             sc.rel = "noopener noreferrer";
 
@@ -566,7 +568,8 @@
         return s.cat === filterCat;
       }).forEach(function (s) {
         var item = node("a", "trtt-tool-card");
-        var toolUrl = safeExternalUrl(s.url);\n        if (!toolUrl) return;\n        item.href = toolUrl;
+        var toolUrl = safeExternalUrl(s.url);
+        if (!toolUrl) return;\n        item.href = toolUrl;
         item.target = "_blank";
         item.rel = "noopener noreferrer";
 
