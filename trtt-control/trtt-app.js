@@ -193,7 +193,7 @@
     var candidate = value.trim();
     // Require an explicit HTTPS URL. Reject protocol-relative and
     // backslash-normalized destinations before parsing untrusted API data.
-    if (candidate.indexOf("\\\\") !== -1 || candidate.indexOf("//") === 0) return null;
+    if (candidate.indexOf("\\") !== -1 || candidate.indexOf("//") === 0) return null;
     try {
       var parsed = new URL(candidate);
       if (parsed.protocol !== "https:" || !parsed.hostname ||
