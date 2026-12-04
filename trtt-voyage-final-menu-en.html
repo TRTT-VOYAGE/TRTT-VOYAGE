@@ -1,144 +1,59 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TRTT VOYAGE - Final Menu</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090a0d"><meta name="description" content="DR-DK Diamond King — one simple menu for nine connected workspaces.">
+<title>💎 DR-DK Diamond King OS</title>
 <style>
-  :root{--pink:#E98BAF;--piyaji:#B77991;--kathali:#D6A542;--midnight:#11152D;--white:#FFFFFF}
-  *{margin:0;padding:0;box-sizing:border-box;font-family:Inter,Arial,sans-serif}
-  body{background:var(--midnight);color:var(--white)}
-  /* TOP BAR */
-  header{background:var(--midnight);position:sticky;top:0;z-index:1000;border-bottom:2px solid var(--pink)}
-  .top-row{display:flex;align-items:center;gap:16px;padding:12px 20px}
-  .logo{font-size:22px;font-weight:900;white-space:nowrap;letter-spacing:1px}
-  .logo span{color:var(--pink)}
-  .search{flex:1;display:flex;background:#1A1E3A;border:1px solid var(--piyaji);border-radius:50px;overflow:hidden;max-width:620px;margin-left:auto}
-  .search input{flex:1;background:transparent;border:none;outline:none;color:var(--white);padding:12px 18px;font-size:14px}
-  .search button{background:var(--kathali);color:var(--midnight);border:none;padding:0 20px;font-weight:800;cursor:pointer}
-  .live{font-size:12px;font-weight:800;color:var(--pink);white-space:nowrap}
-  /* NAV */
-  nav{background:#0D1026;display:flex;gap:8px;overflow-x:auto;padding:12px 20px;white-space:nowrap;scrollbar-width:none}
-  nav::-webkit-scrollbar{display:none}
-  nav a,nav button{color:var(--white);text-decoration:none;background:#1A1E3A;padding:9px 16px;border-radius:50px;font-size:14px;font-weight:600;border:1px solid #2A2F52;cursor:pointer}
-  nav a:hover,nav button:hover{border-color:var(--pink);color:var(--pink)}
-  nav a.active{background:var(--pink);color:var(--midnight);border-color:var(--pink)}
-  nav a.thinking-room{background:linear-gradient(90deg,var(--pink),var(--kathali));color:var(--midnight);border:none;font-weight:800;box-shadow:0 0 16px rgba(233,139,175,.5)}
-  /* MEGA MENU - CLICK - top 100% */
-  .mega-box{position:relative;display:inline-block}
-  .mega{display:none;position:absolute;top:100%;left:0;margin-top:12px;width:920px;max-width:92vw;background:#1A1E3A;border:1px solid var(--piyaji);border-radius:16px;padding:22px;z-index:999;box-shadow:0 20px 50px rgba(0,0,0,.6)}
-  .mega.open{display:block}
-  .mega-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
-  .mega-grid h4{color:var(--pink);font-size:12px;margin-bottom:10px;text-transform:uppercase;letter-spacing:1px}
-  .mega-grid a{display:block;color:#D6D8E8;text-decoration:none;padding:6px 0;font-size:14px;font-weight:400;border:none;background:transparent}
-  .mega-grid a:hover{color:var(--kathali)}
-  .khobor{margin-top:18px;background:#2A1420;border-left:4px solid var(--pink);padding:12px 14px;border-radius:10px}
-  .khobor b{color:var(--pink);font-size:12px}
-  .khobor p{font-size:13px;margin-top:5px;color:#E8DDE2}
-  /* FILTERS */
-  .filters{display:flex;gap:8px;overflow-x:auto;padding:10px 20px;background:#0D1026;border-top:1px solid #2A2F52}
-  .filters span{font-size:12px;color:#8A8FA8;padding:6px 2px;white-space:nowrap}
-  .filters a{color:#C9CDDD;text-decoration:none;font-size:12px;padding:7px 13px;border-radius:50px;background:#1A1E3A;border:1px solid #2A2F52;white-space:nowrap}
-  .filters a:hover{border-color:var(--kathali);color:var(--kathali)}
-  main{text-align:center;padding:60px 20px}
-  main h1{font-size:36px;line-height:1.3}
-  main h1 span{color:var(--pink)}
-  main p{color:#A9ADC7;margin-top:12px}
-  @media(max-width:700px){.top-row{flex-wrap:wrap}.search{order:3;max-width:100%;margin-left:0;flex-basis:100%}.mega-grid{grid-template-columns:1fr 1fr}.mega{left:-10px;width:94vw}main h1{font-size:28px}.live{display:none}}
+:root{--gold:#D6A542;--pink:#E98BAF;--bg:#090a0d;--surface:#17191f;--line:#39343a;--text:#fff;--muted:#c7c0c6}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+a{color:inherit}.wrap{max-width:1180px;margin:auto;padding:0 16px 30px}
+header{position:sticky;top:0;z-index:10;background:#050505;border-bottom:1px solid #73561d}.bar{min-height:68px;display:flex;align-items:center;gap:14px;max-width:1180px;margin:auto;padding:10px 16px}.brand{font-weight:950;color:#f0cb70;text-decoration:none;white-space:nowrap;font-size:1.08rem}.links{display:flex;align-items:center;gap:18px;flex:1}.links a{color:#f3dfae;text-decoration:none;font-weight:700;font-size:.9rem}.links a:hover{color:#fff}.search-mini{display:flex;gap:6px;align-items:center;background:#191919;border:1px solid #72551d;border-radius:10px;padding:8px 10px}.search-mini input{width:125px;min-width:0;background:transparent;border:0;color:#fff;outline:0}.language,.menu-toggle{background:#1b1b1b;color:#f0cb70;border:1px solid #72551d;border-radius:9px;padding:9px 11px;font-weight:800;min-height:40px}.menu-toggle{display:none}.hero{margin:28px 0 34px;text-align:center;padding:clamp(28px,6vw,58px) 18px;background:radial-gradient(ellipse at top,#493718,#17130d 50%,#101116);border:1px solid #73561d;border-radius:20px}.eyebrow{color:var(--pink);font-weight:850;letter-spacing:.14em;font-size:.76rem}.hero h1{color:#f0cb70;font-size:clamp(1.7rem,6vw,3rem);margin:10px 0}.hero p{color:#d7d0d6}.search-large{display:flex;gap:10px;align-items:center;max-width:760px;margin:24px auto 0;background:#fff;border:2px solid var(--gold);border-radius:15px;padding:8px 14px;color:#111}.search-large input{width:100%;border:0;outline:0;background:transparent;color:#111;font:inherit;font-size:1.1rem;padding:10px}.search-large button{border:0;background:#211b10;color:#f6d88e;border-radius:8px;padding:8px 12px}.note{font-size:.82rem!important;max-width:800px;margin:14px auto 0;color:#c5b9a7!important}
+.heading{display:flex;justify-content:space-between;align-items:end;margin:0 0 16px}.heading h2{margin:4px 0}.count{color:var(--gold);font-weight:800}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.card{background:linear-gradient(145deg,#1d2027,#101116);border:1px solid var(--line);border-radius:16px;overflow:hidden}.art{height:120px;display:grid;place-items:center;background:radial-gradient(circle,#71551e,#29200e 58%,#111217);position:relative}.art:before,.art:after{content:"";position:absolute;width:135px;height:135px;border:1px solid #e6bd5b55;border-radius:50%}.art:after{width:90px;height:90px}.art span{font-size:3rem;z-index:1}.body{padding:14px}.body h3{margin:0 0 5px;color:#f0cb70;font-size:1rem}.body p{margin:0 0 8px;color:#ddd5dc;font-size:.88rem;min-height:2.6em}.body small{color:#b9adb8}.open,.pending{display:inline-block;margin-top:12px;padding:8px 11px;border-radius:8px;font-size:.82rem;font-weight:800;text-decoration:none}.open{background:var(--gold);color:#17120a}.pending{border:1px solid #705a32;color:#e5d09b}
+.panel{margin:20px 0;padding:20px;background:var(--surface);border:1px solid var(--line);border-radius:16px}.panel h2{color:#f0cb70}.queue{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.queue div{background:#23252c;border-radius:10px;padding:12px}.queue b{color:var(--gold);margin-right:8px}.status{color:#e4d7b6;font-size:.85rem}footer{text-align:center;padding:24px 8px;color:#c6bda9;font-size:.86rem}
+@media(max-width:900px){.links{gap:10px}.links a{font-size:.82rem}.search-mini input{width:80px}}
+@media(max-width:680px){.bar{flex-wrap:wrap;gap:9px}.menu-toggle{display:block;margin-left:auto}.links{display:none;order:5;flex-basis:100%;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.links.open{display:grid}.links a{padding:11px;border:1px solid #3c321f;border-radius:8px}.search-mini{order:6;flex:1}.search-mini input{width:100%}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.art{height:100px}.body{padding:11px}.body p{font-size:.82rem;min-height:3.6em}.queue{grid-template-columns:1fr}}
+@media(max-width:390px){.grid{grid-template-columns:1fr}.brand{font-size:.96rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-
-<!-- ============================================ -->
-<!-- TRTT VOYAGE - FINAL MENU - APPROVED        -->
-<!-- Status: LOCKED - DO NOT CHANGE             -->
-<!-- Thinking Room: OPEN FOR ALL                -->
-<!-- ============================================ -->
-
-<header>
-  <!-- TOP BAR -->
-  <div class="top-row">
-    <div class="logo">TRTT <span>VOYAGE</span></div>
-    <form class="search" action="/search" method="get">
-      <input type="search" name="q" placeholder="Search Travel, AI, Diary, Thinking Room..." aria-label="Search">
-      <button type="submit">Search</button>
-    </form>
-    <div class="live">LIVE</div>
-  </div>
-
-  <!-- NAV - FULL MENU -->
-  <nav>
-    <a href="/" class="active">Home</a>
-
-    <div class="mega-box">
-      <button type="button" onclick="toggleMega(event)">Travel</button>
-      <section class="mega" id="travelMega">
-        <div class="mega-grid">
-          <div>
-            <h4>Travel Guide</h4>
-            <a href="/travel/italy-guide">Italy Guide</a>
-            <a href="/travel/helsinki-guide">Helsinki Guide</a>
-            <a href="/travel/budget-travel">Budget Travel</a>
-            <a href="/travel/solo-travel">Solo Travel</a>
-          </div>
-          <div>
-            <h4>Voyage Stories</h4>
-            <a href="/travel/my-journeys">My Journeys</a>
-            <a href="/travel/photo-diaries">Photo Diaries</a>
-            <a href="/travel/travel-vlogs">Travel Vlogs</a>
-          </div>
-          <div>
-            <h4>Italy Life - Sanluri</h4>
-            <a href="/travel/sanluri-diaries">Sanluri Diaries</a>
-            <a href="/travel/sardinia-life">Sardinia Life</a>
-            <a href="/travel/italian-food">Italian Food</a>
-          </div>
-          <div>
-            <h4>Bangladesh to World</h4>
-            <a href="/travel/my-origin">My Origin</a>
-            <a href="/travel/bangladesh-to-italy">Bangladesh to Italy</a>
-            <a href="/travel/dream-to-reality">Dream to Reality</a>
-          </div>
-        </div>
-        <div class="khobor">
-          <b>LATEST TRAVEL NEWS</b>
-          <p>New train route from Rome to the Dolomites | Bangladesh–Europe visa updates | Top 5 winter experiences in Helsinki</p>
-        </div>
-      </section>
-    </div>
-
-    <a href="/news">News</a>
-    <a href="/ai-tools">AI and Tools</a>
-    <a href="/my-diary">My Diary</a>
-    <a href="/thinking-room" class="thinking-room">Thinking Room - Open For All</a>
-    <a href="/holy-mariola">Holy Mariola</a>
-    <a href="/trtt-magic">TRTT Magic</a>
-  </nav>
-
-  <!-- FILTERS / TRENDING -->
-  <div class="filters">
-    <span>Trending:</span>
-    <a href="/tag/sanluri">Sanluri</a>
-    <a href="/tag/italy">Italy</a>
-    <a href="/tag/helsinki">Helsinki</a>
-    <a href="/tag/ai-tools">AI Tools</a>
-    <a href="/tag/travel-guide">Travel Guide</a>
-    <a href="/tag/my-diary">My Diary</a>
-    <a href="/tag/thinking-room">Thinking Room</a>
-    <a href="/tag/bangladesh">Bangladesh</a>
-    <a href="/tag/learn-ai">Learn AI</a>
-  </div>
-</header>
-
-<main>
-  <h1>Find what you are looking for in <span>one click.</span><br>Thinking Room is open to everyone. Let everyone learn AI.</h1>
-  <p>The TRTT Universe — Travel, Diary, AI, and Thinking Room. Nothing hidden; everything in the open.</p>
-</main>
-
+<header><div class="bar"><a class="brand" href="#home">💎 DR-DK</a>
+<button class="menu-toggle" id="toggle" aria-expanded="false" aria-controls="links">☰ Menu</button>
+<nav class="links" id="links" aria-label="Primary navigation">
+<a href="#home">Home</a><a href="#daily">Blog</a><a href="#news">News</a><a href="#video">Video</a><a href="#godown">Godown</a><a href="#vault">Vault</a><a href="#ai">AI Chat</a>
+</nav>
+<div class="search-mini">⌕ <input id="quickSearch" type="search" aria-label="Quick search" placeholder="Search…"></div>
+<button class="language" id="language">বাংলা</button><span class="status">Sign-in: not configured</span>
+</div></header>
+<div class="wrap" id="home">
+<section class="hero"><div class="eyebrow">🦅🔥 TRTT VOYAGE · DIAMOND KING 👑💎</div><h1>DR-DK SOVEREIGN AI OS</h1><h2 id="heroLine">One governed OS. Nine connected SaaS.</h2><p id="heroSub">One search. Clear destinations. No crowded dropdowns.</p>
+<div class="search-large">⌕ <input id="workspaceSearch" type="search" placeholder="What are you looking for?"><button id="clear" type="button">Clear</button></div>
+<p class="note">1,000-repository coordination is a roadmap target. Forking alone does not grant cross-repository access.</p></section>
+<section><div class="heading"><div><span class="eyebrow">DISCOVER</span><h2 id="workspaceTitle">Nine workspaces</h2></div><span class="count" id="count">9 / 9</span></div>
+<div class="grid" id="cards">
+<article class="card" data-id="os"><div class="art"><span>👑</span></div><div class="body"><h3>SOVEREIGN AI OS</h3><p>Governance and orchestration parent.</p><small>Verified repository</small><br><a class="open" href="https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS">Open workspace ↗</a></div></article>
+<article class="card" data-id="command"><div class="art"><span>🎛️</span></div><div class="body"><h3>Command Center</h3><p>Owner-facing control room.</p><small>Verified repository</small><br><a class="open" href="https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND--KING--COMMAND-CENTER-CHAT-GPT6-">Open workspace ↗</a></div></article>
+<article class="card" data-id="learning"><div class="art"><span>📚</span></div><div class="body"><h3>Learning Journey</h3><p>Learning, tutorials and project history.</p><small>Verified repository</small><br><a class="open" href="https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-LERLING-JOURNEY-FROM-DIAMOND-KING-">Open workspace ↗</a></div></article>
+<article class="card" data-id="godown" id="godown"><div class="art"><span>🧠</span></div><div class="body"><h3>IDEAS GODOWN</h3><p>Private idea intake and curation.</p><small>Private · sign-in required</small><br><a class="open" href="https://github.com/TRTT-VOYAGE/DK-IDEAS-GODOWN">Owner workspace ↗</a></div></article>
+<article class="card" data-id="vault" id="vault"><div class="art"><span>🔐</span></div><div class="body"><h3>Private Vault</h3><p>Access-controlled storage.</p><small>Protected · route not published</small><br><span class="pending">Protected destination</span></div></article>
+<article class="card" data-id="video" id="video"><div class="art"><span>🎬</span></div><div class="body"><h3>Video Studio</h3><p>Video creation workspace.</p><small>Workspace source</small><br><a class="open" href="https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/tree/main/products/trtt-video-studio">Open source ↗</a></div></article>
+<article class="card" data-id="news" id="news"><div class="art"><span>📰</span></div><div class="body"><h3>NEWS BLOG</h3><p>Editorial and publishing workspace.</p><small>Verified source repository</small><br><a class="open" href="https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-ALL-LIVE">Open source ↗</a></div></article>
+<article class="card" data-id="shop"><div class="art"><span>🛍️</span></div><div class="body"><h3>DK SHOP</h3><p>Commerce workspace.</p><small>Route pending verification</small><br><span class="pending">Route pending</span></div></article>
+<article class="card" data-id="voyage"><div class="art"><span>🌍</span></div><div class="body"><h3>VOYAGE</h3><p>Travel discovery and publishing.</p><small>Website</small><br><a class="open" href="https://trttvoyage.com">Visit Voyage ↗</a></div></article>
+</div></section>
+<section class="panel" id="daily"><span class="eyebrow">GITHUB-SOURCED · REVIEW BEFORE PUBLISH</span><h2>Daily editorial drafts</h2><div class="queue">
+<div><b>01</b> Travel news</div><div><b>02</b> Free-tool page/update</div><div><b>03</b> Public project diary</div><div><b>04</b> Verified GitHub/project news</div><div><b>05</b> TRTT/product news</div><div><b>06</b> Private owner-only diary</div></div><p class="status">Draft pipeline target only. Public posts require source checks, editorial review and an authorized publishing connection.</p></section>
+<section class="panel" id="ai"><h2>💎 Diamond King AI Chat</h2><p class="status">Chat route is not yet connected on this static menu page. Open the OS source to inspect the current interface.</p><a class="open" href="https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS">Open OS source ↗</a></section>
+<footer>🦅🔥 TRTT VOYAGE · RISE FROM ASHES | Founder · DR-DK SOVEREIGN AI OS 👑💎<br>Abu Taher — Owner & Publisher · Diamond King — AI Collaborator</footer>
+</div>
 <script>
-function toggleMega(e){e.stopPropagation();document.getElementById('travelMega').classList.toggle('open');}
-document.addEventListener('click',function(e){const m=document.getElementById('travelMega');if(m&&!m.contains(e.target)){m.classList.remove('open');}});
+const cards=[...document.querySelectorAll(".card")],searches=[document.getElementById("workspaceSearch"),document.getElementById("quickSearch")],count=document.getElementById("count");
+function filter(q){const v=q.trim().toLowerCase();let n=0;cards.forEach(card=>{const show=card.innerText.toLowerCase().includes(v);card.hidden=!show;if(show)n++});count.textContent=n+" / 9"}
+searches.forEach(input=>input.addEventListener("input",()=>{searches.forEach(other=>{if(other!==input)other.value=input.value});filter(input.value)}));
+document.getElementById("clear").addEventListener("click",()=>{searches.forEach(x=>x.value="");filter("")});
+document.getElementById("toggle").addEventListener("click",e=>{const nav=document.getElementById("links"),open=nav.classList.toggle("open");e.currentTarget.setAttribute("aria-expanded",String(open))});
+const translations={bn:{hero:"একটি governed OS। নয়টি connected SaaS।",sub:"একটি সার্চ। পরিষ্কার গন্তব্য। অপ্রয়োজনীয় dropdown নয়।",placeholder:"কি খুঁজতেছো?",title:"নয়টি ওয়ার্কস্পেস"},en:{hero:"One governed OS. Nine connected SaaS.",sub:"One search. Clear destinations. No crowded dropdowns.",placeholder:"What are you looking for?",title:"Nine workspaces"}};
+let lang="en";document.getElementById("language").addEventListener("click",e=>{lang=lang==="en"?"bn":"en";const t=translations[lang];document.getElementById("heroLine").textContent=t.hero;document.getElementById("heroSub").textContent=t.sub;document.getElementById("workspaceSearch").placeholder=t.placeholder;document.getElementById("workspaceTitle").textContent=t.title;e.currentTarget.textContent=lang==="en"?"বাংলা":"English"});
 </script>
-
-</body>
-</html>
+</body></html>
