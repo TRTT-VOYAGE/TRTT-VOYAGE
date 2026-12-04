@@ -150,3 +150,28 @@ Third-party projects and services retain their own ownership, licenses, trademar
 - The production build explicitly excludes this directory, so an editorial draft is not copied into `dist/` by `npm run build`.
 - Moving a draft into a public content path, adding it to a homepage feed, publishing it to Blogger, or deploying it requires a separate review and approval.
 - News drafts must identify primary sources, separate verified facts from analysis, and avoid claims about TRTT runtime capabilities unless independently tested.
+
+---
+
+## Start here
+
+Choose the area that matches your goal:
+- **Visit the public brand:** start at [trttvoyage.com](https://www.trttvoyage.com).
+- **Inspect application source:** review the component map above and read [AGENTS.md](./AGENTS.md) before changing code or workflows.
+- **Review editorial material:** distinguish drafts from published pages and follow the editorial handling rules.
+- **Evaluate a tool:** inspect its source, privacy behavior, dependencies and current deployment separately. A directory entry is not proof of a working public service.
+
+## Change acceptance checklist
+
+A change is ready for review only when its scope is clear, the affected component is identified, relevant checks are run, and the result is read back from the proposed branch. For code, follow repository instructions and run applicable tests/build checks; for content, verify sources, dates, links, disclosures and factual claims. Record checks not run as **NOT TESTED**.
+
+## Contribution path
+
+1. Define the requested outcome and acceptance criteria.
+2. Inspect the existing implementation and repository instructions.
+3. Work on a focused feature branch; keep unrelated changes out.
+4. Run relevant validation and inspect the final diff.
+5. Open a PR with changed paths, evidence, limitations and remaining risks.
+6. Wait for the repository owner’s review and explicit merge approval.
+
+A README change does not authorize a live Blogger publish, Vercel deployment, Cloudflare/DNS change, credential change or production release. Those are separate owner-approved operations.
