@@ -22,9 +22,23 @@
   }
 
   function safeUrl(value) {
-    if (typeof value !== "string") return null;
-    if (value.charAt(0) === "/" || /^https:\/\//i.test(value)) return value;
-    return null;
+    if (typeof value !== "string" || !value.trim() || value.indexOf("\\\\") !== -1) return null;
+    try {
+      // Local menu paths must be root-relative, never protocol-relative.
+      if (value.charAt(0) === "/" && value.charAt(1) !== "/") {
+        var local = new URL(value, window.location.origin);
+        return local.origin === window.location.origin ? local.href : null;
+      }
+      var external = new URL(value);
+      // The menu has one approved external destination; reject arbitrary
+      // hosts, credentials, non-HTTPS schemes, and protocol-relative URLs.
+      if (external.protocol !== "https:" ||
+          external.origin !== "https://cocvghuj-trtt-news-bot.vercel.app" ||
+          external.username || external.password) return null;
+      return external.href;
+    } catch (error) {
+      return null;
+    }
   }
 
   function createMenuItem(item) {
