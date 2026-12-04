@@ -5,7 +5,6 @@
   "scripts": {
     "build": "node build.js",
     "test:command-center": "node --test tests/command-center*.test.js",
-    "test": "npm run test:command-center"
-    "test": "node --check trtt-blog-menu.js && node tests/test-trtt-blog-menu.js && node scripts/validate-answer-engine.js && node scripts/validate-control-assets.js"
+    "test": "npm run test:command-center && node --check trtt-blog-menu.js && node tests/test-trtt-blog-menu.js && node scripts/validate-answer-engine.js && node scripts/validate-control-assets.js"
   }
 }
