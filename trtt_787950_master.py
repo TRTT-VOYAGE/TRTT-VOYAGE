@@ -121,7 +121,7 @@ def _plain_word_count(content: str) -> int:
 
 
 def _affiliate_list() -> str:
-    """List non-Amazon travel partners plus the fixed six-item Amazon Picks page."""
+    """List the Amazon Picks hub, configured general CTA, and travel partners."""
     items = [
         ("TRTT Voyage Amazon Picks — six approved items", "https://www.trttvoyage.com/p/amazon-picks.html"),
         ("Amazon travel essentials", AMAZON_LINK),
