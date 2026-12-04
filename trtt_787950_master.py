@@ -167,11 +167,11 @@ def link_approved_amazon_mentions(content: str) -> str:
 
 
 def amazon_links_are_approved(content: str) -> bool:
-    """Allow only supplied six-item Amazon URLs; zero item links is valid."""
-    allowed = {url for _, url in AMAZON_ITEMS}
-    found = re.findall(r'https://amzn\.to/[A-Za-z0-9]+', content)
+    """Allow the six approved product URLs plus the configured general CTA."""
+    allowed = {url.split("?", 1)[0] for _, url in AMAZON_ITEMS}
+    allowed.add(AMAZON_LINK.split("?", 1)[0])
+    found = re.findall(r'https://amzn\\.to/[A-Za-z0-9]+', content)
     return all(url in allowed for url in found)
-
 
 def build_content(route: dict[str, Any] | str, date_label: str | None = None) -> str:
     """Build a researched-style planning draft; queue prices are explicitly unverified leads."""
