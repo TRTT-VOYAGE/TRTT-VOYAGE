@@ -186,9 +186,22 @@
     return el;
   }
 
+  // Only render outbound links to explicit HTTPS destinations. API-provided
+  // source URLs are untrusted input and must never become javascript:/data: links.
+  function safeExternalUrl(value) {
+    if (typeof value !== "string" || !value.trim()) return null;
+    try {
+      var parsed = new URL(value, window.location.href);
+      if (parsed.protocol !== "https:" || parsed.username || parsed.password) return null;
+      return parsed.href;
+    } catch (error) {
+      return null;
+    }
+  }
+
   function makeRoute(tuple) {
     var a = node("a", "trtt-route-bubble");
-    a.href = tuple[2];
+    var routeUrl = safeExternalUrl(tuple[2]);\n    if (!routeUrl) return null;\n    a.href = routeUrl;
     a.appendChild(node("strong", "", tuple[0]));
     a.appendChild(node("span", "", tuple[1]));
     return a;
@@ -473,7 +486,8 @@
           var srcGrid = node("div", "trtt-sources-grid");
           sources.slice(0, 4).forEach(function (s) {
             var sc = node("a", "trtt-source-card");
-            sc.href = s.url || "https://cocvghuj-trtt-news-bot.vercel.app/?marker=787950";
+            var sourceUrl = safeExternalUrl(s.url) || "https://cocvghuj-trtt-news-bot.vercel.app/?marker=787950";
+            sc.href = sourceUrl;
             sc.target = "_blank";
             sc.rel = "noopener noreferrer";
 
@@ -505,7 +519,7 @@
           var srcGrid = node("div", "trtt-sources-grid");
           fb.sources.forEach(function (s) {
             var sc = node("a", "trtt-source-card");
-            sc.href = s.url;
+            var fallbackSourceUrl = safeExternalUrl(s.url);\n            if (!fallbackSourceUrl) return;\n            sc.href = fallbackSourceUrl;
             sc.target = "_blank";
             sc.rel = "noopener noreferrer";
 
@@ -552,7 +566,7 @@
         return s.cat === filterCat;
       }).forEach(function (s) {
         var item = node("a", "trtt-tool-card");
-        item.href = s.url;
+        var toolUrl = safeExternalUrl(s.url);\n        if (!toolUrl) return;\n        item.href = toolUrl;
         item.target = "_blank";
         item.rel = "noopener noreferrer";
 
