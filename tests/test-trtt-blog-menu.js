@@ -57,7 +57,7 @@ function makeContext(config, fetchFails) {
 
   const window = { location: { origin: "https://www.trttvoyage.com" } };
   const fetch = async (url, options) => {
-    assert.equal(url, "https://cocvghuj-trtt-news-bot-git-main-trtt6.vercel.app/blog-control.json");
+    assert.equal(url, "https://cocvghuj-trtt-news-bot.vercel.app/blog-control.json");
     assert.equal(options.credentials, "omit");
     assert.equal(options.mode, "cors");
     if (fetchFails) throw new Error("simulated network failure");
@@ -78,7 +78,7 @@ async function main() {
     { id: "news", label: "News", href: "/search/label/News" },
     { id: "travel", label: "Travel", href: "/search/label/Travel" },
     { id: "ai", label: "AI", href: "/search/label/AI" },
-    { id: "tools", label: "Tools", href: "https://cocvghuj-trtt-news-bot-git-main-trtt6.vercel.app/" },
+    { id: "tools", label: "Tools", href: "https://cocvghuj-trtt-news-bot.vercel.app/" },
     { id: "about", label: "About", href: "/p/about-us.html" }
   ];
 
