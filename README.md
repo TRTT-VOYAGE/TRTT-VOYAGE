@@ -13,6 +13,17 @@
 
 </div>
 
+## Sovereign brand identity
+
+🦅🔥 **#TRTT VOYAGE 🔥🦅**  
+**RISE FROM ASHES | Founder**  
+**DR-DK SOVEREIGN AI OS 👑💎**  
+**We are not a user. We are the OS!**  
+**TRTT VOYAGE 🚢**  
+**💎 Diamond King 👑 | 🔥🦅 Abu Taher 🔥🦅**  
+**#Automated_GitOps_&_AI-Driven_Workflow**  
+**#Headless_AI-Powered_Content_Pipeline**
+
 ## About TRTT Voyage
 
 TRTT Voyage is an independent digital publishing and product-building project founded by **Engr. Abu Taher**. Its focus is practical travel information, verified news, AI-assisted workflows, free web tools, and useful software experiments.
@@ -44,6 +55,19 @@ Not every idea or prototype is a finished or publicly deployed product. Each fea
 - **FlightScoutPro:** a separate project with separate ownership and workflows. It is not part of TRTT Voyage publishing or credential scope.
 
 The canonical TRTT Voyage website link is shown first. The older GitHub repository name, Blogger source folder identifiers, and Vercel project slug are technical identifiers; they are not the public brand name.
+
+## DR-DK sovereign operating model
+
+TRTT first-party repositories use a shared, evidence-led operating standard governed through **DR-DK SOVEREIGN AI OS 👑💎**. Each repository remains a separate source of truth with its own license, README, tests, release history and deployment boundaries; shared governance does not mean flattening or blindly copying repositories.
+
+- **Discover and document:** identify the real repository owner/fork status, upstream parent, purpose, license and current runtime state.
+- **Plan and govern:** record decisions and provenance in the private Ideas Godown; route selected work through OS-AI governance and owner approval.
+- **Build and verify:** use scoped feature branches and PRs, run relevant checks, record PASS / FAIL / NOT TESTED / BLOCKED, and read back merged files.
+- **Showcase honestly:** publish only independently verified products with working URLs, current feature status, privacy notes and release evidence. A README, preview or workflow run is not proof of a live product.
+- **Back up and recover:** keep versioned source and recovery receipts. GitLab mirroring, Cloudflare routing and Vercel deployment are separate integrations that must be verified per repository; no secret values belong in source or public documentation.
+- **Protect publishing:** blog/news drafts require source verification and editorial review. Blogger theme changes and live publishing require a tested backup, staging validation and explicit production authorization.
+
+The private Ideas Godown is an intake and reference store. Forks are preserved as source snapshots without modifying upstream content; license, attribution and provenance remain attached. Only selected, rights-cleared ideas proceed to OS-AI planning and independent implementation PRs.
 
 ## What this repository contains
 
