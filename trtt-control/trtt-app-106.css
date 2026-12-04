@@ -106,6 +106,8 @@ html.trtt-cr-open body {
   position: fixed !important;
   inset: 0 !important;
   z-index: 2147483001 !important;
+}
+
 /*! TRTT VOYAGE CONTROL — GOOGLE-STYLE AI ANSWER ENGINE & 21 TOOLS HUB / V106
  * Marker: TRTT MAGIC-787950 ROKSANA LOCKED
  * Design: Google Gemini AI Overview + Cosmic Glassmorphism + Mobile-First Responsive
@@ -324,6 +326,8 @@ html.trtt-cr-open body {
 
 .trtt-cr-close:hover {
   background: rgba(234, 67, 53, 0.6) !important;
+}
+
 .trtt-room-modal {
   width: 100% !important;
   max-width: 980px !important;
@@ -437,6 +441,9 @@ html.trtt-cr-open body {
   
   .trtt-cr-overlay {
     padding: 0 !important;
+  }
+}
+
 /* ========================================= */
 /* GOOGLE-STYLE AI ANSWER ENGINE             */
 /* ========================================= */
