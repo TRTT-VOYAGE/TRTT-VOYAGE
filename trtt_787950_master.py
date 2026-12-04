@@ -12,6 +12,8 @@ from pathlib import Path
 from typing import Any
 from zoneinfo import ZoneInfo
 
+from config import AMAZON_LINK
+
 ROOT = Path(__file__).resolve().parent
 QUEUE_FILE = ROOT / "news" / "queue" / "30days.json"
 HISTORY_FILE = ROOT / "drafted_history.txt"
@@ -122,6 +124,7 @@ def _affiliate_list() -> str:
     """List non-Amazon travel partners plus the fixed six-item Amazon Picks page."""
     items = [
         ("TRTT Voyage Amazon Picks — six approved items", "https://www.trttvoyage.com/p/amazon-picks.html"),
+        ("Amazon travel essentials", AMAZON_LINK),
         ("Aviasales flight comparison", AFFILIATES["aviasales"]),
         ("Klook activities and experiences", AFFILIATES["klook"]),
         ("Airalo travel eSIM options", AFFILIATES["airalo"]),
