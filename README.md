@@ -152,3 +152,8 @@ Third-party projects and services retain their own ownership, licenses, trademar
 - The production build explicitly excludes this directory, so an editorial draft is not copied into `dist/` by `npm run build`.
 - Moving a draft into a public content path, adding it to a homepage feed, publishing it to Blogger, or deploying it requires a separate review and approval.
 - News drafts must identify primary sources, separate verified facts from analysis, and avoid claims about TRTT runtime capabilities unless independently tested.
+
+
+## DR-DK SOVEREIGN AI OS 👑💎
+
+TRTT Voyage blog and publishing source is part of the governed ecosystem. See [DR-DK SOVEREIGN AI OS](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS) for central governance and architecture. This cross-link does not imply external publishing, deployment or automatic synchronization.
