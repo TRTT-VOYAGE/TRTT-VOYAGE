@@ -22,7 +22,7 @@
   }
 
   function safeUrl(value) {
-    if (typeof value !== "string" || !value.trim() || value.indexOf("\\\\") !== -1) return null;
+    if (typeof value !== "string" || !value.trim() || value.indexOf("\\") !== -1) return null;
     try {
       // Local menu paths must be root-relative, never protocol-relative.
       if (value.charAt(0) === "/" && value.charAt(1) !== "/") {
