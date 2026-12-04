@@ -49,4 +49,4 @@ for (const [file, source] of [['api/answer.js', api], ['trtt-all-in-one.js', bro
   new vm.Script(source, { filename: file });
 }
 
-console.log('PASS: Answer Engine source, Vault sync, dual-AI UI, syntax, strict origins, secrets and Vercel config checks.');
+console.log('PASS: Answer Engine source, Vault guards, dual-AI UI, syntax, strict origins, secrets and Vercel config checks.');
