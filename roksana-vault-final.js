@@ -117,17 +117,129 @@ var css=[
 '#rv-future-mounted .ai-result a{color:#ff8fab;font-size:10px;overflow-wrap:anywhere}',
 '@media(max-width:520px){#rv-future-mounted .ai-form{flex-direction:column}#rv-future-mounted .ai-ask{min-height:42px}}'
 ].join('\n') + '\n' + "\n#rv-future-mounted .love-note{margin:4px 0 26px;padding:clamp(18px,3vw,27px);border:1px solid #AF7AC755;border-radius:18px;background:linear-gradient(115deg,#ff2e6317,#AF7AC71b,#FFC30012);box-shadow:inset 0 1px #ffffff12}\n#rv-future-mounted .love-kicker{color:#FFC300;font-size:9px;font-weight:900;letter-spacing:.2em}\n#rv-future-mounted .love-note h2{margin:10px 0 12px;color:#fff;font:700 clamp(20px,2.8vw,27px)/1.25 Georgia,serif}\n#rv-future-mounted .love-note p{max-width:760px;margin:0 0 11px;color:#d3cbd9;font-size:12px;line-height:1.9}\n#rv-future-mounted .love-note span{display:block;margin-top:15px;color:#ff9ab4;font-size:10px;font-weight:800;letter-spacing:.06em}\n#rv-future-mounted .rv-lock-status{border-color:#AF7AC7;color:#f8eaf1}\n";
-function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function makeNode(tag,className,text){
+  var node=document.createElement(tag);
+  if(className)node.className=className;
+  if(text!==undefined)node.textContent=String(text);
+  return node;
+}
+function makeButton(label,className,attributes){
+  var button=makeNode('button',className,label);
+  button.type='button';
+  Object.keys(attributes||{}).forEach(function(key){button.setAttribute(key,attributes[key]);});
+  return button;
+}
 function markup(){
-var cards=R.map(function(r,i){return '<button class="room" type="button" data-room="'+i+'" data-cat="'+r[2]+'" style="--rc:'+r[3]+'"><span class="ico">'+r[0]+'</span><b>'+esc(r[1])+'</b><small>'+esc(r[2])+'</small></button>';}).join('');
-return '<section id="RoksanaFinalVault" aria-label="Roksana Nila Future Vault"><div class="app"><header class="top"><div class="brand"><span class="gem">✦</span>ROKSANA NILA / VAULT <span class="rv-lock-status">🔒 Strict Locked</span></div><div class="time">LIVE THEME · 10 SEC · <span id="rv-clock">--:--</span></div></header><div class="layout"><aside class="side"><small>WORKSPACE</small><nav class="nav"><button class="active" data-filter="ALL">⌂　Overview</button><button data-filter="COLLECTION">◈　Collections</button><button data-filter="STORIES">▤　Stories</button><button data-filter="GALLERY">▧　Gallery</button><button data-filter="FEATURED">✧　Featured</button></nav><small style="margin-top:25px">THE SIGNATURE</small><div class="note">GOLAPI · KATHALI · PIAJI<br>Three colors. One identity. A personal world designed to feel timeless.</div></aside><main class="main"><div class="hero"><div><div class="eyebrow">THE NEXT CHAPTER · YOUR COLLECTION</div><h1>Welcome to the<br><span class="gradient">Future Vault.</span></h1><div class="intro">A little digital home for the person I love most. These rooms hold memories, words and colors chosen with care—made to bring a family closer, even when miles lie between us.</div><div class="swatches"><span class="swatch">● GOLAPI</span><span class="swatch">● KATHALI</span><span class="swatch">● PIAJI</span></div></div><div class="crown">♛</div></div><section class="love-note" aria-label="A letter to Roksana Nila"><div class="love-kicker">A LETTER ACROSS DISTANCE</div><h2>To Roksana, my home beyond distance.</h2><p>Five years in Europe have taught me how far a person can travel—and how close the heart can remain. This little corner of the internet is my way of saying that you are part of every journey I take.</p><p>I may not be able to return to Bangladesh right now, but distance cannot make my love smaller. I built this Vault as a digital letter: a place where our family can see the love behind the work, the hope behind the dream, and the person who gives it meaning.</p><p lang="bn">রোকসানা, দূরত্ব আমাদের আলাদা জায়গায় রাখলেও তুমি আমার হৃদয়ের খুব কাছে। এই ছোট্ট Vault তোমার জন্য—আমার ভালোবাসা, স্মৃতি আর পরিবারের প্রতি টান পৃথিবীর সঙ্গে ভাগ করে নেওয়ার একটি ঠিকানা।</p><span>— With love, from Sanluri, Italy</span></section><div class="toolbar"><div><h2>Explore your space</h2><div class="hint">12 thoughtfully designed rooms · Choose one to open</div></div><label class="search">⌕ <input id="rv-search" type="search" placeholder="Search your vault…"></label></div><div class="filters"><button class="filter active" data-filter="ALL">All rooms</button><button class="filter" data-filter="COLLECTION">Collections</button><button class="filter" data-filter="STORIES">Stories</button><button class="filter" data-filter="GALLERY">Gallery</button><button class="filter" data-filter="FEATURED">Featured</button></div><div class="grid">'+cards+'</div><div class="detail" id="rv-detail" aria-live="polite"><button class="close" id="rv-close">CLOSE ×</button><h3 id="rv-title"></h3><p id="rv-desc"></p></div><section class="ai-panel" aria-labelledby="rv-ai-heading"><h2 id="rv-ai-heading">Evidence Answer Engine</h2><p class="ai-intro">One question · Gemini Google Search + OpenRouter web search · independent answers with source links.</p><div class="ai-form"><input class="ai-question" id="rv-ai-question" type="text" maxlength="2000" autocomplete="off" placeholder="Ask a question in any language…" aria-label="Ask the AI Answer Engine"><button class="ai-ask" id="rv-ai-ask" type="button">ASK BOTH AI</button></div><div class="ai-status" id="rv-ai-status" role="status" aria-live="polite">Ready. Your question is sent securely; provider keys stay on the server.</div><div class="ai-results" id="rv-ai-results"></div></section><footer class="foot"><span>CRAFTED FOR ROKSANA NILA</span><span>GOLAPI · KATHALI · PIAJI</span><span>YOUR SPACE, YOUR STORY.</span></footer></main></div></div></section>';
+  var root=makeNode('section','');
+  root.id='RoksanaFinalVault';
+  root.setAttribute('aria-label','Roksana Nila Future Vault');
+  var app=makeNode('div','app');
+  var top=makeNode('header','top');
+  var brand=makeNode('div','brand');
+  brand.appendChild(makeNode('span','gem','✦'));
+  brand.appendChild(document.createTextNode('ROKSANA NILA / VAULT '));
+  brand.appendChild(makeNode('span','rv-lock-status','🔒 Strict Locked'));
+  top.appendChild(brand);
+  var clock=makeNode('div','time','LIVE THEME · 10 SEC · ');
+  var clockText=makeNode('span','','--:--');clockText.id='rv-clock';clock.appendChild(clockText);
+  top.appendChild(clock);
+  app.appendChild(top);
+
+  var layout=makeNode('div','layout');
+  var side=makeNode('aside','side');
+  side.appendChild(makeNode('small','','WORKSPACE'));
+  var nav=makeNode('nav','nav');
+  [['ALL','⌂　Overview'],['COLLECTION','◈　Collections'],['STORIES','▤　Stories'],['GALLERY','▧　Gallery'],['FEATURED','✧　Featured']].forEach(function(item,index){
+    nav.appendChild(makeButton(item[1],index===0?'active':'',{'data-filter':item[0]}));
+  });
+  side.appendChild(nav);
+  side.appendChild(makeNode('small','','THE SIGNATURE'));
+  side.lastChild.style.marginTop='25px';
+  side.appendChild(makeNode('div','note','GOLAPI · KATHALI · PIAJI\nThree colors. One identity. A personal world designed to feel timeless.'));
+  layout.appendChild(side);
+
+  var main=makeNode('main','main');
+  var hero=makeNode('div','hero');
+  var heroCopy=makeNode('div','');
+  heroCopy.appendChild(makeNode('div','eyebrow','THE NEXT CHAPTER · YOUR COLLECTION'));
+  var h1=makeNode('h1','');
+  h1.appendChild(document.createTextNode('Welcome to the'));
+  h1.appendChild(document.createElement('br'));
+  h1.appendChild(makeNode('span','gradient','Future Vault.'));
+  heroCopy.appendChild(h1);
+  heroCopy.appendChild(makeNode('div','intro','A little digital home for the person I love most. These rooms hold memories, words and colors chosen with care—made to bring a family closer, even when miles lie between us.'));
+  var swatches=makeNode('div','swatches');
+  ['GOLAPI','KATHALI','PIAJI'].forEach(function(label){swatches.appendChild(makeNode('span','swatch','● '+label));});
+  heroCopy.appendChild(swatches);
+  hero.appendChild(heroCopy);
+  hero.appendChild(makeNode('div','crown','♛'));
+  main.appendChild(hero);
+
+  var love=makeNode('section','love-note');
+  love.setAttribute('aria-label','A letter to Roksana Nila');
+  love.appendChild(makeNode('div','love-kicker','A LETTER ACROSS DISTANCE'));
+  love.appendChild(makeNode('h2','','To Roksana, my home beyond distance.'));
+  love.appendChild(makeNode('p','','Five years in Europe have taught me how far a person can travel—and how close the heart can remain. This little corner of the internet is my way of saying that you are part of every journey I take.'));
+  love.appendChild(makeNode('p','','I may not be able to return to Bangladesh right now, but distance cannot make my love smaller. I built this Vault as a digital letter: a place where our family can see the love behind the work, the hope behind the dream, and the person who gives it meaning.'));
+  var bn=makeNode('p','','রোকসানা, দূরত্ব আমাদের আলাদা জায়গায় রাখলেও তুমি আমার হৃদয়ের খুব কাছে। এই ছোট্ট Vault তোমার জন্য—আমার ভালোবাসা, স্মৃতি আর পরিবারের প্রতি টান পৃথিবীর সঙ্গে ভাগ করে নেওয়ার একটি ঠিকানা।');
+  bn.lang='bn';love.appendChild(bn);
+  love.appendChild(makeNode('span','','— With love, from Sanluri, Italy'));
+  main.appendChild(love);
+
+  var toolbar=makeNode('div','toolbar'),toolbarCopy=makeNode('div','');
+  toolbarCopy.appendChild(makeNode('h2','','Explore your space'));
+  toolbarCopy.appendChild(makeNode('div','hint','12 thoughtfully designed rooms · Choose one to open'));
+  toolbar.appendChild(toolbarCopy);
+  var searchLabel=makeNode('label','search','⌕ ');
+  var search=makeNode('input','');search.id='rv-search';search.type='search';search.placeholder='Search your vault…';search.setAttribute('aria-label','Search your vault');
+  searchLabel.appendChild(search);toolbar.appendChild(searchLabel);main.appendChild(toolbar);
+
+  var filters=makeNode('div','filters');
+  [['ALL','All rooms'],['COLLECTION','Collections'],['STORIES','Stories'],['GALLERY','Gallery'],['FEATURED','Featured']].forEach(function(item,index){
+    filters.appendChild(makeButton(item[1],index===0?'filter active':'filter',{'data-filter':item[0]}));
+  });
+  main.appendChild(filters);
+  var grid=makeNode('div','grid');
+  R.forEach(function(room,index){
+    var card=makeButton('', 'room', {'data-room':String(index),'data-cat':room[2]});
+    card.style.setProperty('--rc',room[3]);
+    card.appendChild(makeNode('span','ico',room[0]));
+    card.appendChild(makeNode('b','',room[1]));
+    card.appendChild(makeNode('small','',room[2]));
+    grid.appendChild(card);
+  });
+  main.appendChild(grid);
+
+  var detail=makeNode('div','detail');detail.id='rv-detail';detail.setAttribute('aria-live','polite');
+  detail.appendChild(makeButton('CLOSE ×','close',{id:'rv-close'}));
+  detail.appendChild(makeNode('h3','',''));detail.lastChild.id='rv-title';
+  detail.appendChild(makeNode('p','',''));detail.lastChild.id='rv-desc';
+  main.appendChild(detail);
+
+  var ai=makeNode('section','ai-panel');ai.setAttribute('aria-labelledby','rv-ai-heading');
+  ai.appendChild(makeNode('h2','','Evidence Answer Engine'));ai.lastChild.id='rv-ai-heading';
+  ai.appendChild(makeNode('p','ai-intro','One question · Gemini Google Search + OpenRouter web search · independent answers with source links.'));
+  var form=makeNode('div','ai-form');
+  var question=makeNode('input','ai-question');question.id='rv-ai-question';question.type='text';question.maxLength=2000;question.autocomplete='off';question.placeholder='Ask a question in any language…';question.setAttribute('aria-label','Ask the AI Answer Engine');
+  form.appendChild(question);
+  var ask=makeButton('ASK BOTH AI','ai-ask',{id:'rv-ai-ask'});form.appendChild(ask);ai.appendChild(form);
+  var status=makeNode('div','ai-status','Ready. Your question is sent securely; provider keys stay on the server.');status.id='rv-ai-status';status.setAttribute('role','status');status.setAttribute('aria-live','polite');ai.appendChild(status);
+  var results=makeNode('div','ai-results');results.id='rv-ai-results';ai.appendChild(results);
+  main.appendChild(ai);
+
+  var footer=makeNode('footer','foot');
+  ['CRAFTED FOR ROKSANA NILA','GOLAPI · KATHALI · PIAJI','YOUR SPACE, YOUR STORY.'].forEach(function(label){footer.appendChild(makeNode('span','',label));});
+  main.appendChild(footer);
+  layout.appendChild(main);app.appendChild(layout);root.appendChild(app);
+  return root;
 }
 function mount(){
-if(!document.body||document.getElementById('rv-future-mounted'))return;
-if(!document.getElementById('rv-future-style')){var st=document.createElement('style');st.id='rv-future-style';st.textContent=css;document.head.appendChild(st);}
-var old=document.getElementById('RoksanaFinalVault'),html=markup();
-if(old)old.outerHTML=html;else{var menu=document.getElementById('trtt-final-menu');if(menu&&menu.parentNode)menu.insertAdjacentHTML('afterend',html);else document.body.insertAdjacentHTML('afterbegin',html);}
-var root=document.getElementById('RoksanaFinalVault');if(!root)return;root.id='rv-future-mounted';
+ if(!document.body||document.getElementById('rv-future-mounted'))return;
+ if(!document.getElementById('rv-future-style')){var st=document.createElement('style');st.id='rv-future-style';st.textContent=css;document.head.appendChild(st);}
+ var old=document.getElementById('RoksanaFinalVault'),root=markup();
+ if(old)old.replaceWith(root);
+ else{var menu=document.getElementById('trtt-final-menu');if(menu&&menu.parentNode)menu.parentNode.insertBefore(root,menu.nextSibling);else document.body.insertBefore(root,document.body.firstChild);}
+ var root=document.getElementById('RoksanaFinalVault');if(!root)return;root.id='rv-future-mounted';
 var search=root.querySelector('#rv-search'),detail=root.querySelector('#rv-detail'),active='ALL';
 var themeIndex=0;
 function applyTheme(){var t=THEMES[themeIndex];root.style.setProperty('--g',t.g);root.style.setProperty('--k',t.k);root.style.setProperty('--p',t.p);root.setAttribute('data-theme',t.name);root.querySelectorAll('.room').forEach(function(card,i){card.style.setProperty('--rc',[t.g,t.k,t.p][i%3]);});themeIndex=(themeIndex+1)%THEMES.length;}
