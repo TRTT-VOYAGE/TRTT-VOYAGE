@@ -7,7 +7,7 @@
 
 [![Official Website](https://img.shields.io/badge/Official%20Website-TRTT%20Voyage-E98BAF?style=for-the-badge)](https://www.trttvoyage.com)
 [![GitHub](https://img.shields.io/badge/GitHub-ABU%20TAHER-11152D?style=for-the-badge&logo=github)](https://github.com/TRTT-VOYAGE)
-[![GitHub account](https://img.shields.io/badge/Organization-Trttvoyage-B77991?style=for-the-badge)](https://github.com/TRTT-VOYAGE)
+[![GitHub account](https://img.shields.io/badge/Account-TRTT-VOYAGE-B77991?style=for-the-badge)](https://github.com/TRTT-VOYAGE)
 
 **ONE TEAM. ONE VISION. ONE JOURNEY.**
 
