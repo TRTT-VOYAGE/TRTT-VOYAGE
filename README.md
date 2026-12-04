@@ -1,5 +1,7 @@
 # TRTT Voyage — Website, Publishing & Digital Tools
 
+![JavaScript](https://img.shields.io/badge/JavaScript-implemented-F7DF1E?logo=javascript&logoColor=111111) ![Python](https://img.shields.io/badge/Python-implemented-3776AB?logo=python&logoColor=white) ![HTML5](https://img.shields.io/badge/HTML5-implemented-E34F26?logo=html5&logoColor=white) ![CSS3](https://img.shields.io/badge/CSS3-implemented-1572B6?logo=css3&logoColor=white) ![TypeScript](https://img.shields.io/badge/TypeScript-roadmap-3178C6?logo=typescript&logoColor=white)
+
 <div align="center">
 
 **[TRTT Voyage — From Vision to Global Brand!](https://www.trttvoyage.com)**  
