@@ -1,4 +1,4 @@
-# TRTT Voyage — Website, Publishing & Digital Tools
+# TRTT Voyage — Official Brand, Publishing & Digital Ecosystem
 
 <div align="center">
 
@@ -12,6 +12,17 @@
 **ONE TEAM. ONE VISION. ONE JOURNEY.**
 
 </div>
+
+## Brand identity
+
+🦅🔥 **#TRTT VOYAGE 🔥🦅**  
+**RISE FROM ASHES | Founder**  
+**DR-DK SOVEREIGN AI OS 👑💎**  
+**We are not a user. We are the OS!**  
+**TRTT VOYAGE 🚢**  
+**Diamond King 👑 | Abu Taher**
+
+**ONE TEAM. ONE VISION. ONE JOURNEY.**
 
 ## About TRTT Voyage
 
@@ -45,6 +56,21 @@ Not every idea or prototype is a finished or publicly deployed product. Each fea
 
 The canonical TRTT Voyage website link is shown first. The older GitHub repository name, Blogger source folder identifiers, and Vercel project slug are technical identifiers; they are not the public brand name.
 
+## TRTT digital ecosystem
+
+TRTT Voyage is the public brand and publishing home. Its connected repositories have distinct responsibilities; a link between projects does not mean they share deployment credentials, private data, or release authority.
+
+| Project area | Responsibility | Boundary |
+|---|---|---|
+| TRTT Voyage | Public brand, website, publishing and digital tools | Canonical public-facing identity |
+| DR-DK SOVEREIGN AI OS | Governed workflow control plane and repository orchestration | Human approval, scoped actions and evidence remain required |
+| Diamond King Command Center | Independent project memory, operating rules and owner control desk | Remains a separate governance repository |
+| Learning Journey | Public documentation of the human–AI learning and building process | Documents progress; does not prove every planned product is live |
+| Free Tools collection | Browser-based utility collection | Each tool has its own implementation and verification status |
+| Founder profile | Public professional profile and project index | Personal profile content must remain accurate and evidence-based |
+
+Private repositories and vaults are intentionally not linked from this public README.
+
 ## What this repository contains
 
 This repository contains multiple components. Read [AGENTS.md](./AGENTS.md) before making code changes.
@@ -57,6 +83,14 @@ This repository contains multiple components. Read [AGENTS.md](./AGENTS.md) befo
 | Blogger draft workflows | `post_news_draft.py`, `post_diary_draft.py`, related scripts | Controlled draft creation and validation |
 | Answer Engine | `api/answer.js`, `trtt-all-in-one.js`, `public/trtt-all-in-one.js` | Server-side answer service and browser UI |
 | Tests and build | `tests/`, `scripts/`, `build.js` | Offline validation and static build |
+
+## Platform roles and publishing boundaries
+
+- **Blogger** is the public publishing destination where configured; repository content alone does not prove that a post, theme, menu, or setting is live.
+- **GitHub** is the source-control, documentation, review and audit surface.
+- **Vercel** may host separately configured applications; a READY deployment record is not by itself proof that a public alias is active.
+- **Cloudflare** may provide separately configured DNS, edge or delivery services; no DNS or configuration change is implied by this repository.
+- **DR-DK SOVEREIGN AI OS** documents governance and workflow coordination; it does not bypass owner approval or make untested integrations operational.
 
 ## Blogger and publishing boundaries
 
@@ -105,7 +139,7 @@ Third-party projects and services retain their own ownership, licenses, trademar
 
 ---
 
-**Owner:** Engr. Abu Taher  
+**Founder / Owner:** Engr. Abu Taher  
 **Brand:** [TRTT Voyage](https://www.trttvoyage.com)  
 **Project motto:** ONE TEAM. ONE VISION. ONE JOURNEY.
 
