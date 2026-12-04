@@ -6,8 +6,8 @@
 **Explore Beyond. Discover Everything.**
 
 [![Official Website](https://img.shields.io/badge/Official%20Website-TRTT%20Voyage-E98BAF?style=for-the-badge)](https://www.trttvoyage.com)
-[![GitHub](https://img.shields.io/badge/GitHub-Cocvghuj-11152D?style=for-the-badge&logo=github)](https://github.com/Cocvghuj)
-[![Organization](https://img.shields.io/badge/Organization-Trttvoyage-B77991?style=for-the-badge)](https://github.com/Trttvoyage)
+[![GitHub](https://img.shields.io/badge/GitHub-ABU%20TAHER-11152D?style=for-the-badge&logo=github)](https://github.com/TRTT-VOYAGE)
+[![GitHub account](https://img.shields.io/badge/Organization-Trttvoyage-B77991?style=for-the-badge)](https://github.com/TRTT-VOYAGE)
 
 **ONE TEAM. ONE VISION. ONE JOURNEY.**
 
@@ -29,8 +29,8 @@ Not every idea or prototype is a finished or publicly deployed product. Each fea
 ## Official TRTT Voyage links
 
 - [Official website](https://www.trttvoyage.com)
-- [GitHub profile — Engr. Abu Taher](https://github.com/Cocvghuj)
-- [GitHub organization — Trttvoyage](https://github.com/Trttvoyage)
+- [GitHub account — ABU TAHER](https://github.com/TRTT-VOYAGE)
+- [GitHub account — TRTT-VOYAGE](https://github.com/TRTT-VOYAGE)
 - [WhatsApp Channel](https://whatsapp.com/channel/0029Vb8co9VDeONEz0B5e51M)
 - [Telegram Channel](https://t.me/trttnews24bd)
 - [Facebook](https://www.facebook.com/profile.php?id=61595319351601)
