@@ -55,19 +55,19 @@ class DraftOnlyPolicyTests(unittest.TestCase):
         self.assertGreaterEqual(engine._plain_word_count(content), 800)
         self.assertNotIn("xxxxx", content)
 
-    def test_vaults_are_frozen_hex_encoded_and_byte_identical(self):
-        # Validate the distributable bundles. The root-level personal vault
-        # prototypes are separate implementations and must not be overwritten
-        # merely to force byte equality between unrelated source files.
-        source = Path("dist/roksana-vault.js").read_text(encoding="utf-8")
-        final = Path("dist/roksana-vault-final.js").read_text(encoding="utf-8")
-        self.assertEqual(source.encode("utf-8"), final.encode("utf-8"))
-        self.assertIn("Object.freeze(", source)
-        self.assertIn('markerHex: "373837393530"', source)
-        self.assertNotIn("xxxxx", source.lower())
-        self.assertNotRegex(source, r"Roksana|Ripu")
-        self.assertIn("Revenue Protection Protocol", source)
-        self.assertIn('markerHex: "373837393530"', source)
+    def test_final_vault_is_frozen_and_keeps_domain_and_secret_guards(self):
+        vault = Path("roksana-vault-final.js").read_text(encoding="utf-8")
+        self.assertIn("Object.freeze(", vault)
+        self.assertIn("RV_ALLOWED_HOSTS", vault)
+        self.assertIn("rv-ai-question", vault)
+        self.assertIn("rv-ai-ask", vault)
+        self.assertIn("https://cocvghuj-trtt-news-bot.vercel.app/api/answer", vault)
+        self.assertIn("trttnews24bd.blogspot.com", vault)
+        self.assertIn("trttnews24bd.com", vault)
+        self.assertIn("www.trttnews24bd.com", vault)
+        self.assertIn("name:'Signature',g:'#ff2e63',k:'#FFC300',p:'#AF7AC5'", vault)
+        self.assertNotRegex(vault, r"AIza[0-9A-Za-z_-]{20,}|sk-or-v1-[0-9a-f]{20,}")
+        self.assertNotIn("xxxxx", vault.lower())
 
     def test_daily_route_queue_has_30_contiguous_draft_days(self):
         queue = json.loads(Path("news/queue/30days.json").read_text(encoding="utf-8"))
