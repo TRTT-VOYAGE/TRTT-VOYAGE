@@ -15,6 +15,8 @@
 
 </div>
 
+**Diamond King hub:** [Open the nine-workspace menu source](trtt-voyage-final-menu-en.html). This is a source preview; production publication is not implied.
+
 ## Sovereign brand identity
 
 🦅🔥 **#TRTT VOYAGE 🔥🦅**  
