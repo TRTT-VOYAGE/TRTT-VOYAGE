@@ -4,11 +4,37 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 
 const html = fs.readFileSync("index.html", "utf8");
-const nav = html.match(/<nav class="main-nav" id="primary-nav"[\s\S]*?<\/nav>/);
 
-assert.ok(nav, "primary navigation must exist");
-const links = [...nav[0].matchAll(/<a\b[^>]*>([\s\S]*?)<\/a>/g)];
-const labels = links.map(([, label]) => label.replace(/<[^>]+>/g, "").trim());
+function decodeHtmlEntities(value) {
+  return value
+    .replaceAll("&amp;", "&")
+    .replaceAll("&lt;", "<")
+    .replaceAll("&gt;", ">")
+    .replaceAll("&quot;", '"')
+    .replaceAll("&#39;", "'");
+}
+
+function findPrimaryNavigation(source) {
+  const navStart = source.indexOf('<nav class="main-nav" id="primary-nav"');
+  assert.notEqual(navStart, -1, "primary navigation must exist");
+
+  const navEnd = source.indexOf("</nav>", navStart);
+  assert.notEqual(navEnd, -1, "primary navigation must have a closing tag");
+
+  return source.slice(navStart, navEnd + "</nav>".length);
+}
+
+const nav = findPrimaryNavigation(html);
+const anchorPattern = /<a\b([^>]*)>([^<]*(?:<[^>]+>[^<]*)*)<\/a>/gi;
+const links = Array.from(nav.matchAll(anchorPattern));
+
+function getAttribute(anchorAttributes, name) {
+  const match = anchorAttributes.match(new RegExp(`\\b${name}\\s*=\\s*["']([^"']*)["']`, "i"));
+  return match ? decodeHtmlEntities(match[1]) : null;
+}
+
+const labels = links.map(([, , content]) => decodeHtmlEntities(content.replace(/<[^>]*>/g, "")).trim());
+const hrefs = links.map(([, attributes]) => getAttribute(attributes, "href"));
 
 assert.deepEqual(labels, [
   "Home",
@@ -19,8 +45,11 @@ assert.deepEqual(labels, [
   "About",
   "Travel Tools ↗"
 ]);
-assert.equal((nav[0].match(/<a\b/g) || []).length, 7, "primary menu must stay compact");
-assert.ok(nav[0].includes(`href="https://cocvghuj-trtt-news-bot.vercel.app/?marker=787950"`), "existing Travel Tools URL and marker must be preserved");
+assert.equal(links.length, 7, "primary menu must stay compact");
+assert.ok(
+  hrefs.includes("https://cocvghuj-trtt-news-bot.vercel.app/?marker=787950"),
+  "existing Travel Tools URL and marker must be preserved"
+);
 assert.match(html, /aria-controls="primary-nav"/, "mobile toggle must still control the menu");
 assert.match(html, /id="ride-stay"/, "secondary travel destinations remain reachable in page content");
 assert.match(html, /id="experiences"/, "experience destination remains reachable in page content");
