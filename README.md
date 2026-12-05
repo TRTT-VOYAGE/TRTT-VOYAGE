@@ -174,3 +174,18 @@ Use this network index to move between verified public TRTT Voyage destinations.
 - [Vercel project URL](https://cocvghuj-trtt-news-bot.vercel.app/) — public availability not independently verified.
 
 Cloudflare public destination URL is not listed yet.
+
+## 👑💎 TRTT Network Navigation
+
+This repository's public HTML build injects the shared TRTT owned-network navigation into every HTML page in both the Vercel build output and the privacy-filtered GitHub Pages artifact. This is source-level integration only; no deployment or Blogger publication was performed.
+
+- [TRTT Voyage website](https://www.trttvoyage.com)
+- [DR-DK SOVEREIGN AI OS](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS)
+- [Diamond King Command Center](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND--KING--COMMAND-CENTER-CHAT-GPT6-)
+- [Founder profile](https://github.com/TRTT-VOYAGE/ABU-TAHER)
+- [Learning Journey](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-LERLING-JOURNEY-FROM-DIAMOND-KING-)
+- [Free Tools & SaaS](https://github.com/TRTT-VOYAGE/DR-DK-SAAS-NEW)
+- [WhatsApp](https://whatsapp.com/channel/0029Vb8co9VDeONEz0B5e51M) · [Telegram](https://t.me/trttnews24bd) · [Facebook](https://www.facebook.com/profile.php?id=61595319351601) · [CodePen](https://codepen.io/Abu-Taher-the-styleful) · [Buy Me a Coffee](https://buymeacoffee.com/engrtaher20)
+- [Vercel project URL](https://cocvghuj-trtt-news-bot.vercel.app/) — public availability not independently verified.
+
+Cloudflare public destination URL is not listed yet. Blogger snippet: [draft only](docs/navigation/BLOGGER-OWNED-NAVIGATION-SNIPPET.md).
