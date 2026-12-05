@@ -24,49 +24,24 @@
       "href": "/"
     },
     {
-      "id": "flight-news",
-      "label": "Flight News",
-      "href": "/blog/"
+      "id": "explore",
+      "label": "Explore",
+      "href": "https://www.trttvoyage.com/travel-guide.html"
     },
     {
-      "id": "passenger-rights",
-      "label": "Passenger Rights",
-      "href": "/tools/delay-calculator.html"
+      "id": "tools",
+      "label": "Tools",
+      "href": "https://cocvghuj-trtt-news-bot.vercel.app/?marker=787950"
     },
     {
-      "id": "esim",
-      "label": "eSIM & Stay Connected",
-      "href": "/#esim"
-    },
-    {
-      "id": "ride-stay",
-      "label": "Ride & Stay",
-      "href": "/#ride-stay"
-    },
-    {
-      "id": "experiences",
-      "label": "Tour & Experience",
-      "href": "/#experiences"
-    },
-    {
-      "id": "sanluri",
-      "label": "Sanluri Diary",
-      "href": "/#sanluri"
+      "id": "news",
+      "label": "News",
+      "href": "https://www.trttvoyage.com/search/label/TRTT%20News24BD"
     },
     {
       "id": "about",
       "label": "About",
-      "href": "/about.html"
-    },
-    {
-      "id": "contact",
-      "label": "Contact",
-      "href": "/contact.html"
-    },
-    {
-      "id": "tools",
-      "label": "Travel Tools",
-      "href": "https://cocvghuj-trtt-news-bot.vercel.app/?marker=787950"
+      "href": "https://www.trttvoyage.com/about.html"
     }
   ]
 }
