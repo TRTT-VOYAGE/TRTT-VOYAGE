@@ -35,3 +35,12 @@ Do not import or replace the live Blogger theme until the Owner has a current XM
 - The exact validator script from this branch was executed locally against the read-back XML source.
 - Result: PASS (exit code 0). XML well-formedness, all 20 unique widget IDs, required/preserved widget sets, menu values, Blog1 settings, palette tokens, legacy attribution, private contact patterns, and forbidden behavior checks passed.
 - This does not substitute for Blogger's own template compiler or live Layout/rendering checks; those remain NOT TESTED.
+
+
+## T-1 update — automatic dark mode and Diamond King navigation
+
+- Added a prefers-color-scheme dark variant to the original Generation 2 Blogger theme candidate. Visitors whose device requests dark mode receive a dark page background, dark post/widget surfaces, light text and DR-DK gold/pink accents.
+- Replaced the old third-party Super App destination with the verified DR-DK-SAAS-NEW repository and renamed the AI menu item to Diamond King, linking to the verified OS source.
+- Updated the offline validator to require dark-mode CSS and the new menu destinations, and to reject the old Cocvghuj destination.
+- Added a dedicated GitHub Actions workflow to validate the XML, widget IDs, menu, privacy and safety checks on pull requests.
+- This remains source-level work only. It has not been imported into Blogger or checked in Blogger's live template compiler, Layout editor or mobile rendering. Keep the current live theme and backup untouched until a separate owner-approved import step.
