@@ -51,6 +51,7 @@ Not every idea or prototype is a finished or publicly deployed product. Each fea
 - [Facebook](https://www.facebook.com/profile.php?id=61595319351601)
 - [CodePen](https://codepen.io/Abu-Taher-the-styleful)
 - [Buy Me a Coffee](https://buymeacoffee.com/engrtaher20)
+- [Friend & Supporter — Shusil](https://buymeacoffee.com/Shusil)
 
 ## Application and repository links
 
