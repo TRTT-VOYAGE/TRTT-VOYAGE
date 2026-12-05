@@ -12,8 +12,23 @@ fs.mkdirSync(dist,{recursive:true});
 function isPublicAsset(filePath){const filename=path.basename(filePath).toLowerCase();if(PRIVATE_FILES.has(filename))return false;if(PUBLIC_JSON_FILES.has(filename)||PUBLIC_TEXT_FILES.has(filename))return true;return PUBLIC_EXTENSIONS.has(path.extname(filename));}
 function copyRecursive(src,dest){const stat=fs.statSync(src);if(stat.isDirectory()){if(IGNORED_DIRECTORIES.has(path.basename(src).toLowerCase()))return;if(!fs.existsSync(dest))fs.mkdirSync(dest,{recursive:true});fs.readdirSync(src).forEach(child=>copyRecursive(path.join(src,child),path.join(dest,child)));return;}if(!isPublicAsset(src))return;const parent=path.dirname(dest);if(!fs.existsSync(parent))fs.mkdirSync(parent,{recursive:true});fs.copyFileSync(src,dest);}
 fs.readdirSync(root).forEach(file=>{if(IGNORED_DIRECTORIES.has(file.toLowerCase()))return;copyRecursive(path.join(root,file),path.join(dist,file));});
+function listHtml(dir){return fs.readdirSync(dir,{withFileTypes:true}).flatMap(entry=>{const full=path.join(dir,entry.name);return entry.isDirectory()?listHtml(full):entry.isFile()&&entry.name.toLowerCase().endsWith('.html')?[full]:[];});}
+const networkScriptTag='<script src="/trtt-owned-navigation.js" defer></script>';
+for(const file of listHtml(dist)){
+  let page=fs.readFileSync(file,'utf8');
+  if(!page.includes('trtt-owned-navigation.js')){
+    const close=page.toLowerCase().lastIndexOf('</body>');
+    page=close>=0?page.slice(0,close)+networkScriptTag+'\n'+page.slice(close):page+'\n'+networkScriptTag;
+    fs.writeFileSync(file,page,'utf8');
+  }
+}
 const builtIndex=path.join(dist,'index.html');
 if(!fs.existsSync(builtIndex))throw new Error('Build failed: dist/index.html was not created.');
 const html=fs.readFileSync(builtIndex,'utf8');
-for(const [needle,message] of [['TRTT','brand missing'],['VOYAGE','TRTT Voyage branding missing'],['787950 LOCKED','marker missing'],['https://cocvghuj-trtt-news-bot.vercel.app','Travel Tools link missing'],['roksana-vault.js','marker bottom dock source missing'],['hero-flight.svg','hero plane-and-city artwork missing']])if(!html.includes(needle))throw new Error('Build failed: '+message+'.');
+for(const [needle,message] of [['TRTT','brand missing'],['VOYAGE','TRTT Voyage branding missing'],['787950 LOCKED','marker missing'],['trtt-owned-navigation.js','owned-network navigation adapter missing'],['https://cocvghuj-trtt-news-bot.vercel.app','Travel Tools link missing'],['roksana-vault.js','marker bottom dock source missing'],['hero-flight.svg','hero plane-and-city artwork missing']])if(!html.includes(needle))throw new Error('Build failed: '+message+'.');
+if(!fs.existsSync(path.join(dist,'trtt-owned-navigation.js')))throw new Error('Build failed: owned-network navigation asset missing.');
+const htmlPages=listHtml(dist);
+const missingNavigation=htmlPages.filter(file=>!fs.readFileSync(file,'utf8').includes('trtt-owned-navigation.js'));
+if(missingNavigation.length)throw new Error('Build failed: network navigation missing from '+missingNavigation.length+' HTML page(s).');
+console.log('Owned-network navigation injected into '+htmlPages.length+' HTML pages.');
 console.log('Build verified: TRTT Voyage homepage, marker and public assets are present.');

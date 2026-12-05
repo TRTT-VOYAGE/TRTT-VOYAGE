@@ -3752,6 +3752,52 @@ ul.hot-posts {
 }
 /* --- END 2 SECTIONS ONLY --- */
 
+
+/* DR-DK SOVEREIGN AI OS — automatic system dark mode.
+   Respects the visitor's device preference; no tracking or theme toggle script. */
+@media (prefers-color-scheme: dark) {
+  html { color-scheme: dark; }
+  body, #outer-wrapper, #content-wrapper, #main-wrapper, #sidebar-wrapper {
+    background: #090909 !important;
+    color: #f7f3e8 !important;
+  }
+  #outer-wrapper { box-shadow: none !important; }
+  #header, #header-wrapper, .header, .header-header, .main-menu-wrap,
+  #main-menu, #main-menu ul, #footer-wrapper, #footer-wrapper .primary-footer {
+    background: #080808 !important;
+    color: #f7f3e8 !important;
+    border-color: #393126 !important;
+  }
+  .post-item-inner, .post-outer, .widget-content, .sidebar .widget,
+  .comments, .comment-form, .about-author, .related-posts {
+    background: #151515 !important;
+    color: #f7f3e8 !important;
+    border-color: #393126 !important;
+  }
+  h1, h2, h3, h4, h5, h6, .post-title, .post-title a,
+  .post-body, .post-body p, .post-body li, .widget-content,
+  .widget-content a, #main-menu a, .post-snippet {
+    color: #f7f3e8 !important;
+  }
+  a, .post-title a:hover, #main-menu a:hover {
+    color: #d6a542 !important;
+  }
+  .post-meta, .post-snippet, .post-timestamp, .comment-date,
+  .footer-copyright {
+    color: #b9b3a5 !important;
+  }
+  input, textarea, select, button {
+    background: #111111 !important;
+    color: #f7f3e8 !important;
+    border-color: #4b3b20 !important;
+  }
+  blockquote, pre, code {
+    background: #101010 !important;
+    color: #e8dfcb !important;
+    border-color: #4b3b20 !important;
+  }
+}
+
 ]]></b:skin>
 <style>
   .firstcharacter{

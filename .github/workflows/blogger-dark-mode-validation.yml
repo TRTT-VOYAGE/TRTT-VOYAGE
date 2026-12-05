@@ -1,0 +1,22 @@
+name: Blogger Dark Mode Validation
+
+on:
+  pull_request:
+    paths:
+      - "blogger/TRTT-Voyage-Blogger-Theme.xml"
+      - "tests/test_blogger_dark_mode.py"
+      - ".github/workflows/blogger-dark-mode-validation.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate-theme:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate Blogger theme XML and automatic dark mode
+        run: python tests/test_blogger_dark_mode.py

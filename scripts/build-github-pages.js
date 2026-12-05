@@ -14,7 +14,7 @@ const ROOT_FILES = [
   'index.html', 'about.html', 'app.html', 'contact.html', 'disclaimer.html',
   'privacy.html', 'terms.html', 'travel-guide.html', 'latest_travel_news.html',
   'flightscoutpro-itinerary.html', 'super-app.html', 'manifest.json', 'sw.js',
-  'trtt-hub.css', 'trtt-voyage-menu.js', 'trtt-voyage-logo.svg', 'hero-flight.svg', 'roksana-vault.js', 'affiliate-links.js', 'affiliate-services.json'
+  'trtt-hub.css', 'trtt-owned-navigation.js', 'trtt-voyage-menu.js', 'trtt-voyage-logo.svg', 'hero-flight.svg', 'roksana-vault.js', 'affiliate-links.js', 'affiliate-services.json'
 ];
 const DIRECTORY_RULES = [
   ['assets/css', /^trtt-voyage-site\.css$/i],
@@ -64,6 +64,11 @@ function rewriteHtml(text) {
       if (remainder.startsWith(repository + '/')) return match;
       return attr + '=' + quote + BASE_PATH;
     });
+  if (!text.includes('trtt-owned-navigation.js')) {
+    const navTag = '<script src="' + BASE_PATH + 'trtt-owned-navigation.js" defer></script>';
+    const close = text.toLowerCase().lastIndexOf('</body>');
+    text = close >= 0 ? text.slice(0, close) + navTag + '\n' + text.slice(close) : text + '\n' + navTag;
+  }
   return text;
 }
 function rewriteCss(text) {
@@ -135,13 +140,16 @@ const xml = '<?xml version="1.0" encoding="UTF-8"?>\n' +
 fs.writeFileSync(path.join(OUT, 'sitemap.xml'), xml, 'utf8');
 fs.writeFileSync(path.join(OUT, 'robots.txt'), 'User-agent: *\nAllow: /\nSitemap: ' + BASE_URL + 'sitemap.xml\n', 'utf8');
 const files = listFiles(OUT);
-for (const required of ['index.html', 'manifest.json', 'sw.js', 'robots.txt', 'sitemap.xml', 'trtt-hub.css', 'trtt-voyage-logo.svg']) {
+for (const required of ['index.html', 'manifest.json', 'sw.js', 'robots.txt', 'sitemap.xml', 'trtt-hub.css', 'trtt-owned-navigation.js', 'trtt-voyage-logo.svg']) {
   if (!files.includes(required)) throw new Error('Required output missing: ' + required);
 }
 const index = fs.readFileSync(path.join(OUT, 'index.html'), 'utf8');
 if (!index.includes('TRTT Voyage') || !index.includes('787950 LOCKED')) throw new Error('Brand or marker validation failed.');
 if (files.some(file => BLOCKED_OUTPUT.test(file))) throw new Error('Private/admin path detected in public output.');
 validateLocalLinks(files);
+const missingNetworkNav = htmlFiles.filter(file => !fs.readFileSync(path.join(OUT, file), 'utf8').includes(BASE_PATH + 'trtt-owned-navigation.js'));
+if (missingNetworkNav.length) throw new Error('Owned-network navigation missing from ' + missingNetworkNav.length + ' public HTML page(s).');
+console.log('Owned-network navigation injected into ' + htmlFiles.length + ' public HTML page(s).');
 console.log('PASS: GitHub Pages static artifact built.');
 console.log('Base URL: ' + BASE_URL);
 console.log('Files: ' + files.length);
