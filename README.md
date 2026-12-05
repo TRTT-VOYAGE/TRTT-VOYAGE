@@ -167,4 +167,36 @@ See [FORKING.md](FORKING.md) for the safe onboarding model.
 
 ## Language and implementation policy
 
-This repository already contains multiple real implementation languages: HTML/CSS/JavaScript for web experiences and Python for automation and tooling, alongside JSON/YAML configuration. Choose the language that fits each component, preserve build/test boundaries and avoid artificial code added only to change GitHub's language statistics. Preserve upstream license notices for imported code and assets.
+TRTT Voyage blog and publishing source is part of the governed ecosystem. See [DR-DK SOVEREIGN AI OS](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS) for central governance and architecture. This cross-link does not imply external publishing, deployment or automatic synchronization.
+
+
+## 👑💎 TRTT Network Navigation
+
+Use this network index to move between verified public TRTT Voyage destinations. Private repositories and backup stores are intentionally not linked here.
+
+- [TRTT Voyage website](https://www.trttvoyage.com)
+- [DR-DK SOVEREIGN AI OS](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS)
+- [Diamond King Command Center](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND--KING--COMMAND-CENTER-CHAT-GPT6-)
+- [TRTT Voyage source repository](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-ALL-LIVE)
+- [Founder profile](https://github.com/TRTT-VOYAGE/ABU-TAHER)
+- [Learning Journey](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-LERLING-JOURNEY-FROM-DIAMOND-KING-)
+- [Free Tools & SaaS](https://github.com/TRTT-VOYAGE/DR-DK-SAAS-NEW)
+- [WhatsApp](https://whatsapp.com/channel/0029Vb8co9VDeONEz0B5e51M) · [Telegram](https://t.me/trttnews24bd) · [Facebook](https://www.facebook.com/profile.php?id=61595319351601) · [CodePen](https://codepen.io/Abu-Taher-the-styleful) · [Buy Me a Coffee](https://buymeacoffee.com/engrtaher20)
+- [Vercel project URL](https://cocvghuj-trtt-news-bot.vercel.app/) — public availability not independently verified.
+
+Cloudflare public destination URL is not listed yet.
+
+## 👑💎 TRTT Network Navigation
+
+This repository's public HTML build injects the shared TRTT owned-network navigation into every HTML page in both the Vercel build output and the privacy-filtered GitHub Pages artifact. This is source-level integration only; no deployment or Blogger publication was performed.
+
+- [TRTT Voyage website](https://www.trttvoyage.com)
+- [DR-DK SOVEREIGN AI OS](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS)
+- [Diamond King Command Center](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND--KING--COMMAND-CENTER-CHAT-GPT6-)
+- [Founder profile](https://github.com/TRTT-VOYAGE/ABU-TAHER)
+- [Learning Journey](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-LERLING-JOURNEY-FROM-DIAMOND-KING-)
+- [Free Tools & SaaS](https://github.com/TRTT-VOYAGE/DR-DK-SAAS-NEW)
+- [WhatsApp](https://whatsapp.com/channel/0029Vb8co9VDeONEz0B5e51M) · [Telegram](https://t.me/trttnews24bd) · [Facebook](https://www.facebook.com/profile.php?id=61595319351601) · [CodePen](https://codepen.io/Abu-Taher-the-styleful) · [Buy Me a Coffee](https://buymeacoffee.com/engrtaher20)
+- [Vercel project URL](https://cocvghuj-trtt-news-bot.vercel.app/) — public availability not independently verified.
+
+Cloudflare public destination URL is not listed yet. Blogger snippet: [draft only](docs/navigation/BLOGGER-OWNED-NAVIGATION-SNIPPET.md).
