@@ -73,20 +73,18 @@ async function flushPromises() {
 }
 
 async function main() {
-  const menu = [
-    { id: "home", label: "Home", href: "/" },
-    { id: "explore", label: "Explore", href: "https://www.trttvoyage.com/travel-guide.html" },
-    { id: "tools", label: "Tools", href: "https://cocvghuj-trtt-news-bot.vercel.app/?marker=787950" },
-    { id: "news", label: "News", href: "https://www.trttvoyage.com/search/label/TRTT%20News24BD" },
-    { id: "about", label: "About", href: "https://www.trttvoyage.com/about.html" }
-  ];
+  const config = JSON.parse(fs.readFileSync("blog-control.json", "utf8"));
+  assert.equal(config.marker.value, "787950");
+  assert.equal(config.menu.length, 5);
+  assert.deepEqual(config.menu.map(item => item.label), ["Home", "Explore", "News", "Tools", "About"]);
+  const menu = config.menu;
 
   const successNavs = makeContext({ menu }, false);
   await flushPromises();
   for (const nav of successNavs) {
     assert.equal(nav.children.length, 5);
     assert.deepEqual(nav.children.map(item => item.children[0].textContent),
-      ["Home", "Explore", "Tools", "News", "About"]);
+      ["Home", "Explore", "News", "Tools", "About"]);
     assert.equal(nav.children[0].children[0].href, "https://www.trttvoyage.com/");
   }
 

@@ -7,15 +7,15 @@
     "hex": "373837393530"
   },
   "theme": {
-    "primary": "#0EA5E9",
-    "accent": "#FF6B00",
-    "background": "#FFFFFF",
-    "surface": "#FFFFFF",
-    "text": "#111111",
-    "muted": "#64748b",
-    "menuBackground": "#FFFFFF",
-    "mobileBackground": "#FFFFFF",
-    "menuText": "#111111"
+    "primary": "#11152D",
+    "accent": "#D6A542",
+    "background": "#0B0B0B",
+    "surface": "#171717",
+    "text": "#FFFFFF",
+    "muted": "#B8B8B8",
+    "menuBackground": "#0B0B0B",
+    "mobileBackground": "#0B0B0B",
+    "menuText": "#FFFFFF"
   },
   "menu": [
     {
@@ -26,22 +26,22 @@
     {
       "id": "explore",
       "label": "Explore",
-      "href": "https://www.trttvoyage.com/travel-guide.html"
-    },
-    {
-      "id": "tools",
-      "label": "Tools",
-      "href": "https://cocvghuj-trtt-news-bot.vercel.app/?marker=787950"
+      "href": "/search/label/Travel"
     },
     {
       "id": "news",
       "label": "News",
-      "href": "https://www.trttvoyage.com/search/label/TRTT%20News24BD"
+      "href": "/search/label/News"
+    },
+    {
+      "id": "tools",
+      "label": "Tools",
+      "href": "https://cocvghuj-trtt-news-bot.vercel.app/super-app"
     },
     {
       "id": "about",
       "label": "About",
-      "href": "https://www.trttvoyage.com/about.html"
+      "href": "/p/about-us.html"
     }
   ]
 }

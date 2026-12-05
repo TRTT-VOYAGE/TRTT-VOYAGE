@@ -22,10 +22,10 @@ img{max-width:100%;height:auto}
 #trtt-brand{padding:28px 0 22px}
 #trtt-brand h1,#trtt-brand .title{margin:0;color:var(--trtt-white);font:700 clamp(28px,5vw,48px)/1.12 Georgia,serif}
 #trtt-brand .description{margin:10px 0 0;color:var(--trtt-pink);font-size:14px;letter-spacing:.04em}
-#trtt-menu{background:var(--trtt-midnight);border-top:1px solid rgba(255,255,255,.16)}
-#trtt-menu ul{display:flex;flex-wrap:wrap;gap:8px 22px;list-style:none;margin:0;padding:13px 0}
-#trtt-menu a{color:var(--trtt-white);font-weight:700}
-#trtt-menu a:hover{color:var(--trtt-diamond)}
+#trtt-menu{background:#0B0B0B;border-top:1px solid rgba(214,165,66,.45)}
+#trtt-menu ul{display:flex;flex-wrap:wrap;gap:8px 10px;list-style:none;margin:0;padding:13px 0}
+#trtt-menu li a{display:inline-flex;align-items:center;padding:8px 14px;border:1px solid rgba(214,165,66,.38);border-radius:999px;color:var(--trtt-white);font-weight:800;transition:background .18s ease,color .18s ease,border-color .18s ease}
+#trtt-menu li a:hover{background:var(--trtt-gold);border-color:var(--trtt-gold);color:var(--trtt-midnight);text-decoration:none}
 #trtt-hero{margin:26px auto 30px;padding:clamp(24px,5vw,48px);background:var(--trtt-midnight);border:1px solid var(--trtt-gold);border-radius:18px;color:var(--trtt-white)}
 #trtt-hero .kicker{color:var(--trtt-gold);font-size:12px;font-weight:800;letter-spacing:.18em;text-transform:uppercase}
 #trtt-hero h2{max-width:900px;margin:10px 0;color:var(--trtt-white);font:700 clamp(30px,5vw,58px)/1.08 Georgia,serif}
@@ -91,12 +91,10 @@ img{max-width:100%;height:auto}
           <b:widget-settings>
             <b:widget-setting name='sorting'>NONE</b:widget-setting>
             <b:widget-setting name='text-0'>Home</b:widget-setting><b:widget-setting name='link-0'>/</b:widget-setting>
-            <b:widget-setting name='text-1'>News</b:widget-setting><b:widget-setting name='link-1'>/search/label/News</b:widget-setting>
-            <b:widget-setting name='text-2'>Travel</b:widget-setting><b:widget-setting name='link-2'>/search/label/Travel</b:widget-setting>
-            <b:widget-setting name='text-3'>Diamond King</b:widget-setting><b:widget-setting name='link-3'>https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS</b:widget-setting>
-            <b:widget-setting name='text-4'>Tools</b:widget-setting><b:widget-setting name='link-4'>https://github.com/TRTT-VOYAGE/DR-DK-SAAS-NEW</b:widget-setting>
-            <b:widget-setting name='text-5'>Amazon Picks</b:widget-setting><b:widget-setting name='link-5'>/p/amazon-picks.html</b:widget-setting>
-            <b:widget-setting name='text-6'>About</b:widget-setting><b:widget-setting name='link-6'>/p/about-us.html</b:widget-setting>
+            <b:widget-setting name='text-1'>Explore</b:widget-setting><b:widget-setting name='link-1'>/search/label/Travel</b:widget-setting>
+            <b:widget-setting name='text-2'>News</b:widget-setting><b:widget-setting name='link-2'>/search/label/News</b:widget-setting>
+            <b:widget-setting name='text-3'>Tools</b:widget-setting><b:widget-setting name='link-3'>https://cocvghuj-trtt-news-bot.vercel.app/super-app</b:widget-setting>
+            <b:widget-setting name='text-4'>About</b:widget-setting><b:widget-setting name='link-4'>/p/about-us.html</b:widget-setting>
           </b:widget-settings>
           <b:includable id='main'><ul><b:loop values='data:links' var='link'><li><a expr:href='data:link.target'><data:link.name/></a></li></b:loop></ul></b:includable>
         </b:widget>
