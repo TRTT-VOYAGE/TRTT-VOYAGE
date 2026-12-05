@@ -41,7 +41,7 @@ class DraftOnlyPolicyTests(unittest.TestCase):
             "787950 LOCKED", "EC 261/2004", "Ghost-SIM = eSIM",
             "Sanluri", "Sardinia", "Cagliari", "Bergamo",
             "https://cocvghuj-trtt-news-bot.vercel.app",
-            "amzn.to/4shg6Hn?marker=787950",
+            "https://www.trttvoyage.com/p/amazon-picks.html",
             "aviasales.tpo.lv/Fb8U9yav?marker=787950",
             "klook.tpo.lv/TWKnemhz?marker=787950",
             "airalo.tpo.lv/ZZoQC7Mz?marker=787950",

@@ -34,6 +34,30 @@
   },
   "rewrites": [
     {
+      "source": "/api/health",
+      "destination": "/api/public-tools?route=health"
+    },
+    {
+      "source": "/api/flight-tracker",
+      "destination": "/api/public-tools?route=flight-tracker"
+    },
+    {
+      "source": "/api/telegram-join",
+      "destination": "/api/public-tools?route=telegram-join"
+    },
+    {
+      "source": "/api/vault-click",
+      "destination": "/api/public-tools?route=vault-click"
+    },
+    {
+      "source": "/api/visa-check",
+      "destination": "/api/public-tools?route=visa-check"
+    },
+    {
+      "source": "/api/command-center/health",
+      "destination": "/api/public-tools?route=command-center-health"
+    },
+    {
       "source": "/api/:path*",
       "destination": "/api/:path*"
     },

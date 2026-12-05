@@ -29,6 +29,7 @@
     if (!label || !href) {
       throw new Error("Menu item has an invalid label or URL.");
     }
+  }
 
     var listItem = document.createElement("li");
     var anchor = document.createElement("a");
@@ -54,6 +55,17 @@
       throw new Error("Menu configuration contains no links.");
     }
 
+  function installMenu(config) {
+    config = config && typeof config === "object" ? config : {};
+    var links = Array.isArray(config.menu)
+      ? config.menu
+      : (Array.isArray(config.links) ? config.links : [
+          { label: "Home", href: "/" },
+          { label: "Latest News", href: "/search/label/TRTT%20News" },
+          { label: "Europe Travel", href: "/search/label/Europe%20Travel" },
+          { label: "Travel Tools", href: "https://cocvghuj-trtt-news-bot.vercel.app/super-app.html" },
+          { label: "About", href: "/p/about-us.html" }
+        ]);
     var navs = document.querySelectorAll("#main-menu-nav");
     if (!navs || !navs.length) return;
 
@@ -78,7 +90,7 @@
         if (!response.ok) throw new Error("Menu configuration request failed.");
         return response.json();
       })
-      .then(renderMenu)
+      .then(installMenu)
       .catch(function () {
         // Fail closed: preserve the Blogger-provided navigation on any error.
       });

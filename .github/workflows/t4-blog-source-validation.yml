@@ -1,0 +1,53 @@
+name: T4 Blog Source Validation
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "blog-control.json"
+      - "index.html"
+      - "trtt-hub.css"
+      - "TRTT-Voyage-Generation-2-ULTIMATE.xml"
+      - "trtt-blog-menu.js"
+      - "scripts/validate_blogger_theme.py"
+      - "tests/test-trtt-blog-menu.js"
+      - "wiki/**"
+      - "scripts/validate_blog_wiki.py"
+      - ".github/workflows/t4-blog-source-validation.yml"
+  push:
+    branches: [main]
+    paths:
+      - "blog-control.json"
+      - "index.html"
+      - "trtt-hub.css"
+      - "TRTT-Voyage-Generation-2-ULTIMATE.xml"
+      - "trtt-blog-menu.js"
+      - "scripts/validate_blogger_theme.py"
+      - "tests/test-trtt-blog-menu.js"
+      - "wiki/**"
+      - "scripts/validate_blog_wiki.py"
+      - ".github/workflows/t4-blog-source-validation.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  source-validation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Validate Blogger theme XML and preserved widgets
+        run: python scripts/validate_blogger_theme.py
+      - name: Validate menu script and actual five-item configuration
+        run: |
+          node --check trtt-blog-menu.js
+          node tests/test-trtt-blog-menu.js
+      - name: Validate GitHub blog Wiki
+        run: python scripts/validate_blog_wiki.py

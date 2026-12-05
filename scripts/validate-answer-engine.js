@@ -19,7 +19,11 @@ const vercel = JSON.parse(read('vercel.json'));
 
 assert.equal(browser, publicBrowser, 'Root and public Answer Engine scripts must be byte-identical.');
 assert.ok(vault.includes('rv-ai-question') && vault.includes('rv-ai-ask'), 'The published Vault must include the dual-AI question interface.');
-assert.ok(vault.includes('https://cocvghuj-trtt-news-bot.vercel.app/api/answer'), 'The Vault must call the production Answer Engine API.');
+const answerFetch = vault.match(/fetch\(\s*(['"])(https:\/\/[^'"]+)\1/);
+assert.ok(answerFetch, 'The Vault must call the production Answer Engine API.');
+const expectedAnswerEndpoint = new URL('https://cocvghuj-trtt-news-bot.vercel.app/api/answer');
+const actualAnswerEndpoint = new URL(answerFetch[2]);
+assert.equal(actualAnswerEndpoint.href, expectedAnswerEndpoint.href, 'The Vault must use the exact approved Answer Engine endpoint.');
 assert.ok(vault.includes('trttnews24bd.blogspot.com') && vault.includes('trttnews24bd.com') && vault.includes('www.trttnews24bd.com'), 'Strict three-domain lock is missing.');
 assert.ok(vault.includes("name:'Signature',g:'#ff2e63',k:'#FFC300',p:'#AF7AC5'"), 'Signature colors must remain exact.');
 assert.ok(!/AIza[0-9A-Za-z_-]{20,}|sk-or-v1-[0-9a-f]{20,}/.test(vault + legacyVault), 'A provider secret appears in a Vault source file.');

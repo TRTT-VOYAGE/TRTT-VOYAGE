@@ -45,7 +45,7 @@ function makeContext(config, fetchFails) {
 
   const document = {
     readyState: "complete",
-    currentScript: { src: "https://cocvghuj-trtt-news-bot-git-main-trtt6.vercel.app/trtt-blog-menu.js" },
+    currentScript: { src: "https://cocvghuj-trtt-news-bot.vercel.app/trtt-blog-menu.js" },
     querySelectorAll(selector) {
       assert.equal(selector, "#main-menu-nav");
       return navs;
@@ -57,7 +57,7 @@ function makeContext(config, fetchFails) {
 
   const window = { location: { origin: "https://www.trttvoyage.com" } };
   const fetch = async (url, options) => {
-    assert.equal(url, "https://cocvghuj-trtt-news-bot-git-main-trtt6.vercel.app/blog-control.json");
+    assert.equal(url, "https://cocvghuj-trtt-news-bot.vercel.app/blog-control.json");
     assert.equal(options.credentials, "omit");
     assert.equal(options.mode, "cors");
     if (fetchFails) throw new Error("simulated network failure");
@@ -73,25 +73,26 @@ async function flushPromises() {
 }
 
 async function main() {
-  const menu = [
-    { id: "home", label: "Home", href: "/" },
-    { id: "news", label: "News", href: "/search/label/News" },
-    { id: "travel", label: "Travel", href: "/search/label/Travel" },
-    { id: "ai", label: "AI", href: "/search/label/AI" },
-    { id: "tools", label: "Tools", href: "https://cocvghuj-trtt-news-bot-git-main-trtt6.vercel.app/" },
-    { id: "about", label: "About", href: "/p/about-us.html" }
-  ];
+  const config = JSON.parse(fs.readFileSync("blog-control.json", "utf8"));
+  assert.equal(config.marker.value, "787950");
+  assert.equal(config.menu.length, 5);
+  assert.deepEqual(config.menu.map(item => item.label), ["Home", "Explore", "News", "Tools", "About"]);
+  const menu = config.menu;
 
   const successNavs = makeContext({ menu }, false);
   await flushPromises();
   for (const nav of successNavs) {
-    assert.equal(nav.children.length, 6);
+    assert.equal(nav.children.length, 5);
     assert.deepEqual(nav.children.map(item => item.children[0].textContent),
-      ["Home", "News", "Travel", "AI", "Tools", "About"]);
+      ["Home", "Explore", "News", "Tools", "About"]);
     assert.equal(nav.children[0].children[0].href, "https://www.trttvoyage.com/");
   }
 
-  const failedNavs = makeContext({ menu: [{ label: "Unsafe", href: "javascript:alert(1)" }] }, false);
+  const failedNavs = makeContext({ menu: [
+    { label: "Unsafe scheme", href: "javascript:alert(1)" },
+    { label: "Protocol-relative", href: "//evil.example/path" },
+    { label: "Unapproved host", href: "https://evil.example/path" }
+  ] }, false);
   await flushPromises();
   for (const nav of failedNavs) {
     assert.equal(nav.children.length, 1);
@@ -105,7 +106,7 @@ async function main() {
     assert.equal(nav.children[0].tagName, "legacy-link");
   }
 
-  console.log("PASS: six-link desktop/mobile render; unsafe config and fetch failure preserve the existing menu.");
+  console.log("PASS: five-link flat menu; approved TRTT links render; unsafe config and fetch failure preserve the existing menu.");
 }
 
 main().catch(error => {

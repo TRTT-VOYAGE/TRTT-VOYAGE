@@ -1,5 +1,7 @@
 # TRTT Voyage — Website, Publishing & Digital Tools
 
+![HTML5](https://img.shields.io/badge/HTML5-implemented-E34F26?logo=html5&logoColor=white) ![CSS3](https://img.shields.io/badge/CSS3-implemented-1572B6?logo=css3&logoColor=white) ![JavaScript](https://img.shields.io/badge/JavaScript-implemented-F7DF1E?logo=javascript&logoColor=white) ![Python](https://img.shields.io/badge/Python-implemented-3776AB?logo=python&logoColor=white) ![TypeScript](https://img.shields.io/badge/TypeScript-implemented-3178C6?logo=typescript&logoColor=white)
+
 <div align="center">
 
 **[TRTT Voyage — From Vision to Global Brand!](https://www.trttvoyage.com)**  
@@ -12,6 +14,19 @@
 **ONE TEAM. ONE VISION. ONE JOURNEY.**
 
 </div>
+
+**Diamond King hub:** [Open the nine-workspace menu source](trtt-voyage-final-menu-en.html). This is a source preview; production publication is not implied.
+
+## Sovereign brand identity
+
+🦅🔥 **#TRTT VOYAGE 🔥🦅**  
+**RISE FROM ASHES | Founder**  
+**DR-DK SOVEREIGN AI OS 👑💎**  
+**We are not a user. We are the OS!**  
+**TRTT VOYAGE 🚢**  
+**💎 Diamond King 👑 | 🔥🦅 Abu Taher 🔥🦅**  
+**#Automated_GitOps_&_AI-Driven_Workflow**  
+**#Headless_AI-Powered_Content_Pipeline**
 
 ## About TRTT Voyage
 
@@ -44,6 +59,19 @@ Not every idea or prototype is a finished or publicly deployed product. Each fea
 - **FlightScoutPro:** a separate project with separate ownership and workflows. It is not part of TRTT Voyage publishing or credential scope.
 
 The canonical TRTT Voyage website link is shown first. The older GitHub repository name, Blogger source folder identifiers, and Vercel project slug are technical identifiers; they are not the public brand name.
+
+## DR-DK sovereign operating model
+
+TRTT first-party repositories use a shared, evidence-led operating standard governed through **DR-DK SOVEREIGN AI OS 👑💎**. Each repository remains a separate source of truth with its own license, README, tests, release history and deployment boundaries; shared governance does not mean flattening or blindly copying repositories.
+
+- **Discover and document:** identify the real repository owner/fork status, upstream parent, purpose, license and current runtime state.
+- **Plan and govern:** record decisions and provenance in the private Ideas Godown; route selected work through OS-AI governance and owner approval.
+- **Build and verify:** use scoped feature branches and PRs, run relevant checks, record PASS / FAIL / NOT TESTED / BLOCKED, and read back merged files.
+- **Showcase honestly:** publish only independently verified products with working URLs, current feature status, privacy notes and release evidence. A README, preview or workflow run is not proof of a live product.
+- **Back up and recover:** keep versioned source and recovery receipts. GitLab mirroring, Cloudflare routing and Vercel deployment are separate integrations that must be verified per repository; no secret values belong in source or public documentation.
+- **Protect publishing:** blog/news drafts require source verification and editorial review. Blogger theme changes and live publishing require a tested backup, staging validation and explicit production authorization.
+
+The private Ideas Godown is an intake and reference store. Forks are preserved as source snapshots without modifying upstream content; license, attribution and provenance remain attached. Only selected, rights-cleared ideas proceed to OS-AI planning and independent implementation PRs.
 
 ## What this repository contains
 
@@ -116,3 +144,59 @@ Third-party projects and services retain their own ownership, licenses, trademar
 - The production build explicitly excludes this directory, so an editorial draft is not copied into `dist/` by `npm run build`.
 - Moving a draft into a public content path, adding it to a homepage feed, publishing it to Blogger, or deploying it requires a separate review and approval.
 - News drafts must identify primary sources, separate verified facts from analysis, and avoid claims about TRTT runtime capabilities unless independently tested.
+
+## About this repository
+
+TRTT Voyage ALL-LIVE is the source repository for the TRTT Voyage website, publishing support, browser tools, content workflows and related web assets. It is not a single monolithic SaaS runtime: its components have distinct build, data, publishing and deployment boundaries.
+
+## Forkable, multi-repository architecture
+
+**One governed repository can coordinate a fleet of repositories.** The long-term DR-DK architecture targets up to 1,000 registered repositories through reusable workflows, repository-specific permissions, policy gates, tests, audit records and rate limits. This is a roadmap target—not a verified one-click capability. A fork alone grants no cross-repository access or permission to modify other repositories.
+
+See [FORKING.md](FORKING.md) for the safe onboarding model.
+
+## Resources
+
+- [README](README.md)
+- [Code of Conduct](CODE_OF_CONDUCT.md)
+- [Contributing](CONTRIBUTING.md)
+- [Security Policy](SECURITY.md)
+- [License](LICENSE)
+- [Repository instructions](AGENTS.md)
+- [Repository metadata and Topics proposal](REPOSITORY-METADATA.md)
+
+## Language and implementation policy
+
+TRTT Voyage blog and publishing source is part of the governed ecosystem. See [DR-DK SOVEREIGN AI OS](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS) for central governance and architecture. This cross-link does not imply external publishing, deployment or automatic synchronization.
+
+
+## 👑💎 TRTT Network Navigation
+
+Use this network index to move between verified public TRTT Voyage destinations. Private repositories and backup stores are intentionally not linked here.
+
+- [TRTT Voyage website](https://www.trttvoyage.com)
+- [DR-DK SOVEREIGN AI OS](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS)
+- [Diamond King Command Center](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND--KING--COMMAND-CENTER-CHAT-GPT6-)
+- [TRTT Voyage source repository](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-ALL-LIVE)
+- [Founder profile](https://github.com/TRTT-VOYAGE/ABU-TAHER)
+- [Learning Journey](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-LERLING-JOURNEY-FROM-DIAMOND-KING-)
+- [Free Tools & SaaS](https://github.com/TRTT-VOYAGE/DR-DK-SAAS-NEW)
+- [WhatsApp](https://whatsapp.com/channel/0029Vb8co9VDeONEz0B5e51M) · [Telegram](https://t.me/trttnews24bd) · [Facebook](https://www.facebook.com/profile.php?id=61595319351601) · [CodePen](https://codepen.io/Abu-Taher-the-styleful) · [Buy Me a Coffee](https://buymeacoffee.com/engrtaher20)
+- [Vercel project URL](https://cocvghuj-trtt-news-bot.vercel.app/) — public availability not independently verified.
+
+Cloudflare public destination URL is not listed yet.
+
+## 👑💎 TRTT Network Navigation
+
+This repository's public HTML build injects the shared TRTT owned-network navigation into every HTML page in both the Vercel build output and the privacy-filtered GitHub Pages artifact. This is source-level integration only; no deployment or Blogger publication was performed.
+
+- [TRTT Voyage website](https://www.trttvoyage.com)
+- [DR-DK SOVEREIGN AI OS](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS)
+- [Diamond King Command Center](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND--KING--COMMAND-CENTER-CHAT-GPT6-)
+- [Founder profile](https://github.com/TRTT-VOYAGE/ABU-TAHER)
+- [Learning Journey](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-LERLING-JOURNEY-FROM-DIAMOND-KING-)
+- [Free Tools & SaaS](https://github.com/TRTT-VOYAGE/DR-DK-SAAS-NEW)
+- [WhatsApp](https://whatsapp.com/channel/0029Vb8co9VDeONEz0B5e51M) · [Telegram](https://t.me/trttnews24bd) · [Facebook](https://www.facebook.com/profile.php?id=61595319351601) · [CodePen](https://codepen.io/Abu-Taher-the-styleful) · [Buy Me a Coffee](https://buymeacoffee.com/engrtaher20)
+- [Vercel project URL](https://cocvghuj-trtt-news-bot.vercel.app/) — public availability not independently verified.
+
+Cloudflare public destination URL is not listed yet. Blogger snippet: [draft only](docs/navigation/BLOGGER-OWNED-NAVIGATION-SNIPPET.md).
