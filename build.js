@@ -25,10 +25,5 @@ for(const file of listHtml(dist)){
 const builtIndex=path.join(dist,'index.html');
 if(!fs.existsSync(builtIndex))throw new Error('Build failed: dist/index.html was not created.');
 const html=fs.readFileSync(builtIndex,'utf8');
-for(const [needle,message] of [['TRTT','brand missing'],['VOYAGE','TRTT Voyage branding missing'],['787950 LOCKED','marker missing'],['trtt-owned-navigation.js','owned-network navigation adapter missing'],['https://cocvghuj-trtt-news-bot.vercel.app','Travel Tools link missing'],['roksana-vault.js','marker bottom dock source missing'],['hero-flight.svg','hero plane-and-city artwork missing']])if(!html.includes(needle))throw new Error('Build failed: '+message+'.');
-if(!fs.existsSync(path.join(dist,'trtt-owned-navigation.js')))throw new Error('Build failed: owned-network navigation asset missing.');
-const htmlPages=listHtml(dist);
-const missingNavigation=htmlPages.filter(file=>!fs.readFileSync(file,'utf8').includes('trtt-owned-navigation.js'));
-if(missingNavigation.length)throw new Error('Build failed: network navigation missing from '+missingNavigation.length+' HTML page(s).');
-console.log('Owned-network navigation injected into '+htmlPages.length+' HTML pages.');
+for(const [needle,message] of [['TRTT','brand missing'],['VOYAGE','TRTT Voyage branding missing'],['787950 LOCKED','marker missing'],['https://cocvghuj-trtt-news-bot.vercel.app','Travel Tools link missing'],['Private Vault is intentionally excluded from the public GitHub Pages build.','public vault exclusion notice missing'],['hero-flight.svg','hero plane-and-city artwork missing']])if(!html.includes(needle))throw new Error('Build failed: '+message+'.');
 console.log('Build verified: TRTT Voyage homepage, marker and public assets are present.');

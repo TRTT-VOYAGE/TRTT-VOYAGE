@@ -12,6 +12,8 @@ from pathlib import Path
 from typing import Any
 from zoneinfo import ZoneInfo
 
+from config import AMAZON_LINK
+
 ROOT = Path(__file__).resolve().parent
 QUEUE_FILE = ROOT / "news" / "queue" / "30days.json"
 HISTORY_FILE = ROOT / "drafted_history.txt"
@@ -119,9 +121,10 @@ def _plain_word_count(content: str) -> int:
 
 
 def _affiliate_list() -> str:
-    """List non-Amazon travel partners plus the fixed six-item Amazon Picks page."""
+    """List the Amazon Picks hub, configured general CTA, and travel partners."""
     items = [
         ("TRTT Voyage Amazon Picks — six approved items", "https://www.trttvoyage.com/p/amazon-picks.html"),
+        ("Amazon travel essentials", AMAZON_LINK),
         ("Aviasales flight comparison", AFFILIATES["aviasales"]),
         ("Klook activities and experiences", AFFILIATES["klook"]),
         ("Airalo travel eSIM options", AFFILIATES["airalo"]),
@@ -164,11 +167,11 @@ def link_approved_amazon_mentions(content: str) -> str:
 
 
 def amazon_links_are_approved(content: str) -> bool:
-    """Allow only supplied six-item Amazon URLs; zero item links is valid."""
+    """Allow the six approved product URLs plus the configured general CTA."""
     allowed = {url for _, url in AMAZON_ITEMS}
-    found = re.findall(r'https://amzn\.to/[A-Za-z0-9]+', content)
+    allowed.add(AMAZON_LINK)
+    found = re.findall(r'https://amzn[.]to/[A-Za-z0-9]+(?:[?][A-Za-z0-9_=&%-]+)?', content)
     return all(url in allowed for url in found)
-
 
 def build_content(route: dict[str, Any] | str, date_label: str | None = None) -> str:
     """Build a researched-style planning draft; queue prices are explicitly unverified leads."""

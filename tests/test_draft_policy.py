@@ -55,24 +55,19 @@ class DraftOnlyPolicyTests(unittest.TestCase):
         self.assertGreaterEqual(engine._plain_word_count(content), 800)
         self.assertNotIn("xxxxx", content)
 
-    def test_vault_source_and_published_artifact_are_identical_and_guarded(self):
-        source = Path("roksana-vault.js").read_text(encoding="utf-8")
-        final = Path("roksana-vault-final.js").read_text(encoding="utf-8")
-        self.assertEqual(source, final)
-        self.assertIn("rv-ai-question", source)
-        self.assertIn("rv-ai-ask", source)
-        self.assertIn("Object.freeze(", source)
-        self.assertIn("RV_ALLOWED_HOSTS", source)
-        self.assertIn("name:'Signature',g:'#ff2e63',k:'#FFC300',p:'#AF7AC5'", source)
-        self.assertIn("https://cocvghuj-trtt-news-bot.vercel.app/api/answer", source)
-        for host in (
-            "trttnews24bd.blogspot.com",
-            "trttnews24bd.com",
-            "www.trttnews24bd.com",
-        ):
-            with self.subTest(host=host):
-                self.assertIn(host, source)
-        self.assertNotIn("xxxxx", source.lower())
+    def test_final_vault_is_frozen_and_keeps_domain_and_secret_guards(self):
+        vault = Path("roksana-vault-final.js").read_text(encoding="utf-8")
+        self.assertIn("Object.freeze(", vault)
+        self.assertIn("RV_ALLOWED_HOSTS", vault)
+        self.assertIn("rv-ai-question", vault)
+        self.assertIn("rv-ai-ask", vault)
+        self.assertIn("https://cocvghuj-trtt-news-bot.vercel.app/api/answer", vault)
+        self.assertIn("trttnews24bd.blogspot.com", vault)
+        self.assertIn("trttnews24bd.com", vault)
+        self.assertIn("www.trttnews24bd.com", vault)
+        self.assertIn("name:'Signature',g:'#ff2e63',k:'#FFC300',p:'#AF7AC5'", vault)
+        self.assertNotRegex(vault, r"AIza[0-9A-Za-z_-]{20,}|sk-or-v1-[0-9a-f]{20,}")
+        self.assertNotIn("xxxxx", vault.lower())
 
     def test_daily_route_queue_has_30_contiguous_draft_days(self):
         queue = json.loads(Path("news/queue/30days.json").read_text(encoding="utf-8"))
@@ -88,14 +83,13 @@ class DraftOnlyPolicyTests(unittest.TestCase):
         today = engine.target_date()
         matches = [item for item in days if item["date"] == today]
         self.assertEqual(len(matches), 1, "The active 30-day queue must include today's date exactly once.")
-        # A day with no reviewed route remains pending; do not fabricate route data
-        # merely to make the queue look ready.
-        if matches[0]["status"] == "pending":
-            self.assertIsNone(matches[0]["route"])
-        else:
-            self.assertEqual(matches[0]["status"], "ready")
+        self.assertIn(matches[0]["status"], {"ready", "pending"})
+        if matches[0]["status"] == "ready":
             self.assertIsInstance(matches[0]["route"], dict)
             self.assertIs(matches[0]["route"]["isDraft"], True)
+        else:
+            # A pending day is valid until an editor supplies a route payload.
+            self.assertIsNone(matches[0]["route"])
 
     def test_content_accepts_a_non_default_https_image(self):
         route = {

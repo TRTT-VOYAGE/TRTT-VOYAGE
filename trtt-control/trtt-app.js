@@ -1,10 +1,6 @@
-/*! TRTT UNIVERSE — THINKING ROOM MENU PLACEMENT / V106
- * Placed directly alongside the existing Blogger Menu Bar.
- * Preserves all existing Blogger menus, widgets, posts, and themes.
-/*! TRTT VOYAGE — THINKING ROOM / V106 — GOOGLE-STYLE AI ANSWER ENGINE (TEAM MAGIC ROKSANA EDITION)
- * Marker: TRTT MAGIC-787950 ROKSANA LOCKED
- * Team: Muse (CEO), Abu Taher (Publisher & Founder), Gemini & Google AI Studio (Intelligence), ChatGPT (Developer)
- * Language: English (Global Standard)
+/*! TRTT VOYAGE — THINKING ROOM / V106 — GOOGLE-STYLE AI ANSWER ENGINE
+ * Marker: TRTT MAGIC-787950 LOCKED
+ * Canonical syntax-safe implementation mirrored for the legacy app entry point.
  */
 (function () {
   "use strict";
@@ -575,9 +571,7 @@
         return s.cat === filterCat;
       }).forEach(function (s) {
         var item = node("a", "trtt-tool-card");
-        var toolUrl = safeExternalUrl(s.url);
-        if (!toolUrl) return;
-        item.href = toolUrl;
+        item.href = s.url;
         item.target = "_blank";
         item.rel = "noopener noreferrer";
 
