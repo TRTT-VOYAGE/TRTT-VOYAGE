@@ -73,21 +73,18 @@ async function flushPromises() {
 }
 
 async function main() {
-  const menu = [
-    { id: "home", label: "Home", href: "/" },
-    { id: "news", label: "News", href: "/search/label/News" },
-    { id: "travel", label: "Travel", href: "/search/label/Travel" },
-    { id: "ai", label: "AI", href: "/search/label/AI" },
-    { id: "tools", label: "Tools", href: "https://cocvghuj-trtt-news-bot.vercel.app/" },
-    { id: "about", label: "About", href: "/p/about-us.html" }
-  ];
+  const config = JSON.parse(fs.readFileSync("blog-control.json", "utf8"));
+  assert.equal(config.marker.value, "787950");
+  assert.equal(config.menu.length, 5);
+  assert.deepEqual(config.menu.map(item => item.label), ["Home", "Explore", "News", "Tools", "About"]);
+  const menu = config.menu;
 
   const successNavs = makeContext({ menu }, false);
   await flushPromises();
   for (const nav of successNavs) {
-    assert.equal(nav.children.length, 6);
+    assert.equal(nav.children.length, 5);
     assert.deepEqual(nav.children.map(item => item.children[0].textContent),
-      ["Home", "News", "Travel", "AI", "Tools", "About"]);
+      ["Home", "Explore", "News", "Tools", "About"]);
     assert.equal(nav.children[0].children[0].href, "https://www.trttvoyage.com/");
   }
 
@@ -109,7 +106,7 @@ async function main() {
     assert.equal(nav.children[0].tagName, "legacy-link");
   }
 
-  console.log("PASS: six-link desktop/mobile render; unsafe config and fetch failure preserve the existing menu.");
+  console.log("PASS: five-link flat menu; approved TRTT links render; unsafe config and fetch failure preserve the existing menu.");
 }
 
 main().catch(error => {

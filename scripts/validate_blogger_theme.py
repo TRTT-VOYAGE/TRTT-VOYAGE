@@ -33,9 +33,11 @@ except ET.ParseError as exc:
 for token in ("eval(", "location.href", "deleted='true'", 'deleted="true"', "auto-publish", "window.location", "location.replace", "location.assign"):
     if token.lower() in raw.lower():
         fail(f"Forbidden behavior token: {token}")
-for token in ("Mitti", "Way2Themes", "SoraTemplates", "LiveBlogger", "trttnews24bd.blogspot.com", "FlightScoutPro"):
+for token in ("Mitti", "Way2Themes", "SoraTemplates", "LiveBlogger", "trttnews24bd.blogspot.com", "FlightScoutPro", "cocvghuj-trtt-news-bot.vercel.app"):
     if token.lower() in raw.lower():
         fail(f"Third-party/legacy brand residue: {token}")
+if "@media (prefers-color-scheme: dark)" not in raw or "#090a0d" not in raw:
+    fail("Automatic dark-mode styles missing.")
 if "https://www.trttvoyage.com/" not in raw:
     fail("Canonical TRTT website link missing.")
 
@@ -72,12 +74,10 @@ if menu is None:
 settings = {x.attrib.get("name"): (x.text or "").strip() for x in menu.findall(B + "widget-setting")}
 expected = {
     "text-0": "Home", "link-0": "/",
-    "text-1": "News", "link-1": "/search/label/News",
-    "text-2": "Travel", "link-2": "/search/label/Travel",
-    "text-3": "AI", "link-3": "/search/label/AI",
-    "text-4": "Tools", "link-4": "https://cocvghuj-trtt-news-bot.vercel.app/super-app",
-    "text-5": "Amazon Picks", "link-5": "/p/amazon-picks.html",
-    "text-6": "About", "link-6": "/p/about-us.html",
+    "text-1": "Explore", "link-1": "/search/label/Travel",
+    "text-2": "News", "link-2": "/search/label/News",
+    "text-3": "Tools", "link-3": "https://cocvghuj-trtt-news-bot.vercel.app/super-app",
+    "text-4": "About", "link-4": "/p/about-us.html",
 }
 for key, value in expected.items():
     if settings.get(key) != value:
