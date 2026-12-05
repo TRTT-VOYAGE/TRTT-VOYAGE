@@ -67,7 +67,7 @@ function rewriteHtml(text) {
   if (!text.includes('trtt-owned-navigation.js')) {
     const navTag = '<script src="' + BASE_PATH + 'trtt-owned-navigation.js" defer></script>';
     const close = text.toLowerCase().lastIndexOf('</body>');
-    text = close >= 0 ? text.slice(0, close) + navTag + '\\n' + text.slice(close) : text + '\\n' + navTag;
+    text = close >= 0 ? text.slice(0, close) + navTag + '\n' + text.slice(close) : text + '\n' + navTag;
   }
   return text;
 }
