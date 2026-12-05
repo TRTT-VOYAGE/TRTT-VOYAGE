@@ -106,7 +106,7 @@ async function main() {
     assert.equal(nav.children[0].tagName, "legacy-link");
   }
 
-  console.log("PASS: six-link desktop/mobile render; unsafe config and fetch failure preserve the existing menu.");
+  console.log("PASS: five-link flat menu; approved TRTT links render; unsafe config and fetch failure preserve the existing menu.");
 }
 
 main().catch(error => {

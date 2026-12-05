@@ -33,9 +33,11 @@ except ET.ParseError as exc:
 for token in ("eval(", "location.href", "deleted='true'", 'deleted="true"', "auto-publish", "window.location", "location.replace", "location.assign"):
     if token.lower() in raw.lower():
         fail(f"Forbidden behavior token: {token}")
-for token in ("Mitti", "Way2Themes", "SoraTemplates", "LiveBlogger", "trttnews24bd.blogspot.com", "FlightScoutPro"):
+for token in ("Mitti", "Way2Themes", "SoraTemplates", "LiveBlogger", "trttnews24bd.blogspot.com", "FlightScoutPro", "cocvghuj-trtt-news-bot.vercel.app"):
     if token.lower() in raw.lower():
         fail(f"Third-party/legacy brand residue: {token}")
+if "@media (prefers-color-scheme: dark)" not in raw or "#090a0d" not in raw:
+    fail("Automatic dark-mode styles missing.")
 if "https://www.trttvoyage.com/" not in raw:
     fail("Canonical TRTT website link missing.")
 
